@@ -2089,6 +2089,71 @@ td.lv .lvtags .lvt{margin-left:0}
 @media (max-width:560px){.dk .dk-vsw{width:100%}.dk .dk-vsw button{flex:1;padding:8px 6px}.dk .dk-vsw button em{display:none}
   .dk .dk-qt td.pl,.dk .dk-qt th.pl{min-width:120px;max-width:140px}}
 /*DESK-CSS-END*/
+/*DESK2-CSS-START*/
+/* Dec 1 2026: analyst desk upgrade -- tools bar, tiers, watch, tags, scorecard, history, compare, prospectus drawer */
+.dk .dk2-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);background:var(--panel)}
+.dk .dk2-tools .sp{flex:1}
+.dk2-sel{display:inline-flex;flex-direction:column;gap:3px;font-family:var(--mono)}.dk2-sel span{font-size:9px;letter-spacing:.14em;color:var(--lbl)}
+.dk2-sel select{background:var(--bg);color:var(--ink);border:1px solid var(--line2);font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:6px 8px;min-height:32px}
+.dk .dk2-tg.on{border-color:var(--amber);color:var(--amber);background:var(--amber-g)}.dk .dk-btn small{opacity:.8;margin-left:3px}
+.dk .dk2-hide{display:none!important}
+.dk .dk2-filtered .dk-grip{visibility:hidden;pointer-events:none}
+.dk .dk2-w{box-shadow:inset 3px 0 0 var(--gold)}
+.dk .dk2-flag{display:inline-block;color:var(--gold);font-size:11px;margin-left:6px;vertical-align:1px}
+.dk .dk-pl .dk2-flag{display:inline}
+.dk .dk-pl button.dk2-ck{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--amber-d);color:#14100A;font-size:12px;vertical-align:middle;margin-right:6px;background:transparent}
+.dk .dk-pl button.dk2-ck.on{background:var(--amber);border-color:var(--amber)}
+.dk .dk-pl .dk2-ck + button{display:inline-block;max-width:calc(100% - 30px);vertical-align:middle}
+.dk2-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.dk2-tags i{font-style:normal;font-size:8.5px;letter-spacing:.12em;padding:1px 5px;border:1px solid var(--line2);color:var(--lbl);white-space:nowrap}
+.dk .dk2-na{color:var(--mute);font-size:9.5px;letter-spacing:.08em}
+.dk .dk2-tb{font-size:15px}.dk .dk2-wb.on{color:var(--gold);border-color:var(--gold)}
+.dk .dk-list .dk2-tier{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(224,178,74,.16),rgba(224,178,74,.03));border-top:1px solid var(--amber-d);border-bottom:1px solid var(--amber-d);padding:6px 10px;grid-template-columns:none}
+.dk .dk2-tier .dk-grip{cursor:grab}
+.dk .dk2-tl{flex:1;display:flex;align-items:baseline;gap:10px;min-width:0}.dk .dk2-tl b{font-family:var(--cond);font-size:14px;letter-spacing:.16em;color:var(--amber)}
+.dk .dk2-tl span{font-size:12px;color:var(--gold);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk .dk2-tier .dk-acts{display:flex;gap:6px}.dk .dk2-tier.ro{padding:6px 12px}
+.dk .dk2-tform{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}.dk .dk2-tform b{font-family:var(--cond);color:var(--amber);letter-spacing:.14em}
+.dk .dk2-tform input{flex:1;min-width:140px;background:var(--bg);color:var(--ink);border:1px solid var(--amber-d);font-family:var(--mono);font-size:12px;padding:6px 8px}
+.dk2-tagpick{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.dk2-tagpick button{background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:5px 8px;cursor:pointer;min-height:28px}
+.dk2-tagpick button.on{border-color:var(--amber);color:var(--amber);background:var(--amber-g)}
+.dk .dk2-score{margin:0 0 14px}.dk2-sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:8px 0 6px}
+.dk2-st{border:1px solid var(--line);padding:9px 11px;background:var(--bg)}.dk2-st i{display:block;font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--lbl)}
+.dk2-st b{display:block;font-family:var(--cond);font-size:22px;color:var(--ink);margin:3px 0 2px}.dk2-st b.up{color:var(--up)}.dk2-st b.dn{color:var(--down)}.dk2-st small{display:block;font-size:9.5px;color:var(--mute);letter-spacing:.06em;line-height:1.35}
+.dk2-calls .c{font-size:12px;padding:3px 0}.dk2-calls .up{color:var(--up)}.dk2-calls .dn{color:var(--down)}.dk .dk2-fine{font-size:10.5px;margin:6px 0 0}
+.dk .dk2-hist{margin:0 0 14px}.dk .dk2-hist .dk-calls{margin-top:10px}
+.dk2-cmpbar{position:sticky;bottom:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:10px 12px;background:var(--panel2);border:1px solid var(--amber);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+.dk2-cmpbar b{font-family:var(--cond);letter-spacing:.14em;color:var(--amber)}.dk2-cmpbar .sp{flex:1}
+.dk2-chip{background:var(--amber-g);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11px;padding:5px 9px;cursor:pointer}
+.dk2-qv{font-size:10px;letter-spacing:.12em;color:var(--lbl)}
+/* drawer */
+html.dk2-open{overflow:hidden}
+.dk2-ov{position:fixed;inset:0;z-index:8500;background:rgba(3,4,6,.66)}
+.dk2-dr{position:absolute;top:0;right:0;bottom:0;width:min(820px,100%);max-width:none;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--amber-d);box-shadow:-14px 0 44px rgba(0,0,0,.55)}
+.dk2-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line2);background:var(--panel)}
+.dk2-who{flex:1;min-width:0;font-family:var(--cond);font-size:20px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dk2-who b{color:var(--amber);margin-right:6px}
+.dk2-who small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--lbl);margin-top:2px}
+.dk2-nav,.dk2-x{width:38px;height:38px;flex:0 0 auto;background:transparent;border:1px solid var(--line2);color:var(--ink);font-size:14px;cursor:pointer}.dk2-x{font-size:22px}
+.dk2-nav:disabled{opacity:.3;cursor:default}.dk2-nav:hover:not(:disabled),.dk2-x:hover{border-color:var(--amber);color:var(--amber)}
+.dk2-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.dk2-rk{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--lbl);margin-right:6px}.dk2-rk b{color:var(--ink);font-size:13px}
+.dk2-rk .dk-d{margin-left:6px;font-weight:700}.dk2-rk .up{color:var(--up)}.dk2-rk .dn{color:var(--down)}
+.dk2-dnote,.dk2-dnoteed{flex-basis:100%;font-size:12px}.dk2-dnote i{font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--lbl)}.dk2-dnote p{margin:4px 0 0;color:var(--ink);font-style:italic}
+.dk2-dnoteed textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--amber-d);font-family:var(--mono);font-size:12px;padding:8px}
+.dk2-tabs{display:flex;gap:2px;flex-wrap:wrap;padding:6px 12px 0;border-bottom:1px solid var(--line2);background:var(--panel)}
+.dk2-tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mute);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;padding:9px 10px;cursor:pointer;min-height:38px}
+.dk2-tabs button.on{color:var(--amber);border-bottom-color:var(--amber)}.dk2-tabs button:hover{color:var(--ink)}
+.dk2-tabs .dk2-film{margin-left:auto;color:var(--gold)}.dk2-tabs .dk-mute{font-size:10px;letter-spacing:.12em;padding:10px 0}
+.dk2-body{flex:1;overflow-y:auto;padding:14px 14px 40px;-webkit-overflow-scrolling:touch}
+.dk2-body .jumpbar,.dk2-body .ptabs{display:none!important}
+.dk2-body .dk2-off{display:none!important}
+.dk2-body .qhead{flex-wrap:wrap}
+.dk2-otc .dk-btn,.dk2-dr .dk-btn{background:transparent;border:1px solid var(--line2);color:var(--lbl);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:7px 12px;cursor:pointer;min-height:34px}
+.dk2-dr .dk-btn.prim{background:var(--amber);color:#14100A;border-color:var(--amber);font-weight:700}
+.dk2-dr .dk-ic{width:34px;height:34px;background:transparent;border:1px solid var(--line2);color:var(--lbl);cursor:pointer}
+.dk2-dr .dk2-tg.on{border-color:var(--amber);color:var(--amber);background:var(--amber-g)}
+@media (max-width:700px){.dk2-dr{width:100%;border-left:0}.dk2-who{font-size:17px}.dk2-top .dk-btn{display:none}.dk .dk2-tools .sp{flex-basis:100%;height:0}}
+/*DESK2-CSS-END*/
 /*PF-CSS*/
 .pf-sel{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--lbl)}.pf-sel select{background:var(--panel);color:var(--ink);border:1px solid var(--line2);font-family:var(--mono);padding:5px 8px}
 .pf .pf-reset{margin:0 0 0 10px}.pf-note{color:var(--lbl-g);font-size:12px;margin:10px 0}
@@ -8934,6 +8999,14 @@ setTimeout(function(){ try{ mhDot(); setInterval(()=>{ if(!document.hidden && cu
    Actions: 'BELL' | 'OPEN' | 'UNI' | 'FIND' | 'CMP' | 'TOUR' | 'CLASS:2027' (any class year).
    The top-bar button shows a dot until a visitor opens the page after the newest entry (per-browser only). */
 const WN_LOG=[
+ {d:'2026-12-01',tag:'TOOLS',t:'Analyst Desk: tier breaks on your big board',
+  b:'Drop a <b>tier break</b> above any player on your Analyst Desk board, name the tier if you like (Franchise, All-Star, Starter), and drag the break to move it. Tiers save with your board and show on The Floor and the Quote Board.'},
+ {d:'2026-12-01',tag:'TOOLS',t:'Analyst Desk: open a full prospectus without leaving your board',
+  b:'Click any name on the Analyst Desk and his whole prospectus opens in a side panel, with tabs for Overview, Stats, Game Log, Price, Scouting and Market Talk, plus Film Lab. Step through your board with the arrows or the arrow keys, and move him, add him, watch him or write your note right from the panel.'},
+ {d:'2026-12-01',tag:'TOOLS',t:'Analyst Desk: stat views, filters, watch list, tags and compare',
+  b:'Pick <b>Basic, Advanced, Per 40, Shooting or Pre-draft</b> stats for every board row and the Quote Board. Filter by position, games played or note tag, keep a private watch list, tag players (Shooter, Defender, Need Film and more), and tick two to four players to open them on the Compare screen.'},
+ {d:'2026-12-01',tag:'TOOLS',t:'Analyst Desk: scorecard and board history',
+  b:'A live <b>scorecard</b> grades your board against the market: your top 10 against the consensus top 10 on live price, and how your bull and bear calls are doing since you made them. <b>Board history</b> keeps your board as of each day, so you can see your own risers and fallers over time.'},
  {d:'2026-12-01',tag:'NEW FEATURE',t:'Trade any player from a ticket, with daily price charts',
   b:'Click any player in the Portfolio Builder, or the new <b>TRADE</b> button on a prospect page, to open a trade ticket: today&rsquo;s move, a daily price chart you can scrub, and buy or sell <b>any dollar amount</b>. Your account value has its own chart now, and every prospect page opens with a <b>PRICE CHART</b> (one week, one month, this season, or his whole career).'},
  {d:'2026-12-01',tag:'NEW FEATURE',t:'Short selling in the Portfolio Builder',
@@ -9350,6 +9423,7 @@ function deskSave(){
   const bd=deskB(slot); if(!bd){ deskSave(); return; }
   DESK.inflight=true; DESK.sending=slot; DESK.saveState='saving';
   const body={picks:bd.picks.slice()}; if(bd.virtual) body.name=bd.name;
+  if(typeof dk2MetaOut==='function') body.meta=dk2MetaOut(bd);
   deskFetch('/boards/'+DESK_YEAR+'/'+slot,{method:'PUT', body:body}).then(function(b){
     DESK.sending=null; deskSetBoards(b.boards);
     DESK.saved=b.saved||b.updated; DESK.saveState=Object.keys(DESK.dirty).length?'saving':'saved';
@@ -9877,7 +9951,8 @@ function deskQuote(picks, bname, cmpPicks){
     const d=drag; drag=null; d.row.classList.remove('drag');
     if(!d.moved){ DESK.dragging=false; return; }
     DESK.dragging=false;
-    DESK.picks=[...d.list.children].filter(function(r){ return r.classList.contains('dk-row'); }).map(function(r){ return r.dataset.tkr; });
+    const kids=[...d.list.children].filter(function(r){ return r.classList.contains('dk-row'); });
+    if(!(typeof dk2DragDone==='function' && dk2DragDone(kids))) DESK.picks=kids.map(function(r){ return r.dataset.tkr; });
     deskChanged();
   }
   document.addEventListener('pointerup',end); document.addEventListener('pointercancel',end);
@@ -9897,6 +9972,619 @@ document.addEventListener('keydown',function(e){
 });
 window.addEventListener('hashchange',deskLoadHash);
 deskLoadHash();
+/*DESK2-START*/
+/* ================= ANALYST DESK UPGRADE (Dec 1 2026) ==========================================
+   Loaded inside the DESK script, after the original functions; the function declarations below REPLACE
+   the originals of the same name (deskSetBoards, deskBoardView, deskRowBoard, deskRowMkt, deskFloorBoard,
+   deskViewSw, deskStatInner, deskQStats, deskQuote, deskNoteEd, deskNoteSave, deskPopShow, deskPopHide, deskClearHash).
+   1. PROSPECTUS DRAWER: clicking a name opens his full prospect page in a side drawer, with tabs
+      (Overview / Stats / Game Log / Price / Scouting / Market Talk), Film Lab, prev / next through the board
+      (arrow keys too), and the board actions (move, add, watch, note + tags, compare) right in the drawer.
+   2. STAT VIEWS: Basic / Advanced / Per 40 / Shooting / Pre-draft, on every board row and the Quote Board.
+   3. TIER BREAKS: a draggable divider above any player; tiers are named (optional) and saved with the board.
+   4. SCORECARD: your top 10 vs the market's top 10 on live price, and your bull / bear calls since you made them.
+   5. BOARD HISTORY: the last save of each day is kept; compare your board now with any earlier day.
+   6. FILTERS + WATCH LIST: position, games played, note tag, watch list only.
+   7. COMPARE: tick 2-4 players and open them on the Compare screen.
+   8. NOTE TAGS: up to 5 scouting tags per player, shown with your note and filterable.
+   Server: board meta {tiers:[{at,name}], watch:[TKR]}, note tags, /boards/<y>/<slot>/history (accounts Worker). */
+var DK2_TAGS=['SHOOTER','DEFENDER','PLAYMAKER','SLASHER','RIM PROTECTOR','REBOUNDER','ATHLETE','MOTOR','HIGH IQ','UPSIDE','RAW','MEDICAL','NEED FILM'];
+var DK2_SV=[['basic','BASIC'],['adv','ADVANCED'],['p40','PER 40'],['shoot','SHOOTING'],['pre','PRE-DRAFT']];
+var DK2={sv:(function(){ try{ var v=localStorage.getItem('dsx_desk_sv'); return DK2_SV.some(function(x){ return x[0]===v; })?v:'basic'; }catch(_){ return 'basic'; } })(),
+  flt:{pos:'',min:0,watch:false,tag:''}, cmp:false, sel:[], hist:{}, histOpen:false, histDay:null, tierEdit:null, ntags:[], dr:null, scoreLoad:false};
+
+/* ---------- board meta ---------- */
+function dk2Meta(b){ b=b||deskCur(); if(!b) return {tiers:[],watch:[]}; if(!b.meta||typeof b.meta!=='object') b.meta={tiers:[],watch:[]}; if(!Array.isArray(b.meta.tiers)) b.meta.tiers=[]; if(!Array.isArray(b.meta.watch)) b.meta.watch=[]; return b.meta; }
+function dk2FixTiers(meta,n){ var seen={}; meta.tiers=(meta.tiers||[]).filter(function(t){ if(!t||!Number.isInteger(t.at)||t.at<0||t.at>=Math.max(1,n)||seen[t.at]) return false; seen[t.at]=1; return true; }).sort(function(a,b){ return a.at-b.at; });
+  if(meta.tiers.length===1&&meta.tiers[0].at===0&&!meta.tiers[0].name) meta.tiers=[]; return meta.tiers; }
+function dk2MetaOut(b){ var m=dk2Meta(b); dk2FixTiers(m,(b.picks||[]).length); return {tiers:m.tiers.map(function(t){ return {at:t.at,name:t.name||''}; }), watch:m.watch.filter(function(k){ return !!deskP(k); })}; }
+function dk2Watch(k){ var b=deskCur(); return !!(b&&dk2Meta(b).watch.indexOf(k)>=0); }
+/* tier number of each position: {i: {n, at, name}} for the positions where a divider is drawn */
+function dk2TierAt(tiers,n){
+  var out={}, br=(tiers||[]).filter(function(t){ return t.at>0&&t.at<n; }).map(function(t){ return t.at; }).sort(function(a,b){ return a-b; });
+  if(!br.length) return out;
+  var names={}; (tiers||[]).forEach(function(t){ names[t.at]=t.name||''; });
+  out[0]={n:1,at:0,name:names[0]||''}; br.forEach(function(a,i){ out[a]={n:i+2,at:a,name:names[a]||''}; });
+  return out;
+}
+function dk2TierOf(tiers,n){ var T=dk2TierAt(tiers,n), cur=null, o=[]; for(var i=0;i<n;i++){ if(T[i]) cur=T[i].n; o.push(cur); } return o; }
+
+/* ---------- boards from the server (adds meta) ---------- */
+function deskSetBoards(list, fresh){
+  const old={}; (DESK.boards||[]).forEach(function(x){ old[x.slot]=x; });
+  let bs=(list||[]).map(function(x){
+    const o=old[x.slot], keep=!fresh && o && (DESK.dirty[x.slot] || DESK.sending===x.slot);
+    return {slot:x.slot, name:x.name, main:!!x.main, updated:x.updated, share:x.share, public:!!x.public,
+      picks: keep ? o.picks : (x.picks||[]).filter(function(t){ return !!deskP(t); }),
+      meta: keep ? o.meta : JSON.parse(JSON.stringify(x.meta||{tiers:[],watch:[]}))};
+  });
+  if(!bs.length) bs=[{slot:1, name:'My Board', main:true, updated:null, picks:(!fresh && old[1] && old[1].virtual)?old[1].picks:[], meta:(!fresh&&old[1]&&old[1].meta)||{tiers:[],watch:[]}, virtual:true}];
+  DESK.boards=bs;
+  if(!deskB(DESK.slot)) DESK.slot=(bs.filter(function(x){ return x.main; })[0]||bs[0]).slot;
+  DESK.picks=deskCur().picks;
+}
+
+/* ---------- stat views ---------- */
+function dk2Num(v,d){ return v==null||isNaN(v)?'&mdash;':(+v).toFixed(d==null?1:d); }
+function deskStatInner(p){
+  var sv=DK2.sv, g=deskLine(p);
+  if(sv==='pre'){ var L=p.line||{}; if(L.pts==null&&L.reb==null) return '<i class="pre">NO PRE-DRAFT LINE</i>';
+    return '<i class="pre" title="'+deskEsc(p.predraftLevel||'Pre-draft line')+'">PRE-DRAFT</i> '+[['PTS',L.pts],['REB',L.reb],['AST',L.ast],['STL',L.stl],['BLK',L.blk]].filter(function(a){ return a[1]!=null; }).map(function(a){ return '<b>'+dk2Num(a[1])+'</b> '+a[0]; }).join(' &middot; ')+(p.fg!=null?' &middot; '+dk2Num(p.fg)+' FG%':''); }
+  if(!g) return '<i class="pre">NO STATS ON FILE</i>';
+  var t=g.tot, live=g.src==='live', lab=live?'<i>'+deskSeason().replace(/^20/,'')+' &middot; '+g.gp+' GP</i> ':'<i class="pre" title="'+deskEsc(g.lvl||'Pre-draft line')+'">PRE-DRAFT</i> ';
+  if(sv==='adv'||sv==='p40'||sv==='shoot'){
+    if(!t) return lab+(live?'<span class="dk2-na">'+(sv==='adv'?'ADVANCED':sv==='p40'?'PER-40':'SHOOTING')+' NEEDS HIS BOX SCORES</span> &middot; ':'')+'<b>'+dk2Num(g.pts)+'</b> PTS &middot; <b>'+dk2Num(g.reb)+'</b> REB &middot; <b>'+dk2Num(g.ast)+'</b> AST';
+    var gp=t.gp, p40=function(v){ return t.min?v/t.min*40:null; };
+    if(sv==='adv'){ var ts=(t.fga||t.fta)?t.pts/(2*(t.fga+0.44*t.fta))*100:null, efg=t.fga?(t.fgm+0.5*t.tpm)/t.fga*100:null;
+      return lab+'<b>'+dk2Num(ts)+'</b> TS% &middot; <b>'+dk2Num(efg)+'</b> eFG% &middot; <b>'+dk2Num(t.fga?t.tpa/t.fga*100:null)+'</b> 3PA RATE &middot; <b>'+dk2Num(t.fga?t.fta/t.fga:null,2)+'</b> FT RATE &middot; <b>'+(t.to?dk2Num(t.ast/t.to,2):'&mdash;')+'</b> AST/TO &middot; <b>'+dk2Num(t.gs/gp)+'</b> GmSc'; }
+    if(sv==='p40') return lab+'<b>'+dk2Num(p40(t.pts))+'</b> PTS &middot; <b>'+dk2Num(p40(t.reb))+'</b> REB &middot; <b>'+dk2Num(p40(t.ast))+'</b> AST &middot; <b>'+dk2Num(p40(t.stl))+'</b> STL &middot; <b>'+dk2Num(p40(t.blk))+'</b> BLK &middot; <b>'+dk2Num(p40(t.to))+'</b> TO <i>PER 40</i>';
+    var ma=function(m,a){ return dk2Num(m/gp)+'-'+dk2Num(a/gp)+' <b>'+(a?dk2Num(100*m/a):'&mdash;')+'%</b>'; };
+    return lab+'FG '+ma(t.fgm,t.fga)+' &middot; 3P '+ma(t.tpm,t.tpa)+' &middot; FT '+ma(t.ftm,t.fta);
+  }
+  var bits=['<b>'+dk2Num(g.pts)+'</b> PTS','<b>'+dk2Num(g.reb)+'</b> REB','<b>'+dk2Num(g.ast)+'</b> AST'];
+  if(g.fgp!=null) bits.push(dk2Num(g.fgp)+' FG%'); if(g.tpp!=null) bits.push(dk2Num(g.tpp)+' 3P%');
+  return lab+bits.join(' &middot; ');
+}
+function deskQStats(p, src){
+  const o={};
+  if(src==='pre'){ const L=p.line||{}; o.gp=p.gp; o.min=p.mp; o.pts=L.pts; o.reb=L.reb; o.ast=L.ast; o.stl=L.stl; o.blk=L.blk; o.to=L.to; o.tpm=L.tpm; o.fgp=p.fg; o.tpp=null; o.ftp=p.ft; return o; }
+  const t=deskTot(p.tkr);
+  if(t){ const g=t.gp, pc=function(m,a){ return a?100*m/a:null; }, f40=function(v){ return t.min?v/t.min*40:null; };
+    o.gp=g; o.min=t.min/g; o.pts=t.pts/g; o.reb=t.reb/g; o.ast=t.ast/g; o.stl=t.stl/g; o.blk=t.blk/g; o.to=t.to/g; o.tpm=t.tpm/g;
+    o.fgp=pc(t.fgm,t.fga); o.tpp=pc(t.tpm,t.tpa); o.ftp=pc(t.ftm,t.fta);
+    o.fgm=t.fgm/g; o.fga=t.fga/g; o.tpa=t.tpa/g; o.ftm=t.ftm/g; o.fta=t.fta/g;
+    o.ts=(t.fga||t.fta)?t.pts/(2*(t.fga+0.44*t.fta))*100:null; o.efg=t.fga?(t.fgm+0.5*t.tpm)/t.fga*100:null;
+    o.tpar=t.fga?t.tpa/t.fga*100:null; o.ftr=t.fga?t.fta/t.fga:null;
+    o.ato=t.to?t.ast/t.to:null; o.gs=t.gs/g; o.p40=f40(t.pts); o.r40=f40(t.reb); o.a40=f40(t.ast); o.s40=f40(t.stl); o.b40=f40(t.blk); o.t40=f40(t.to); o.m40=f40(t.tpm); o.sb40=f40(t.stl+t.blk); o.pro=t.pro;
+    return o; }
+  let e=null; try{ e=LV.entry(p.tkr, DESK_YEAR); }catch(_){}
+  if(e && e.gp && e.st && !e.intl){ const x=e.st; o.gp=e.gp; o.min=x.min; o.pts=x.pts; o.reb=x.reb; o.ast=x.ast; o.stl=x.stl; o.blk=x.blk; o.to=x.to; o.tpm=x.tpm; o.fgp=x.fg; o.ftp=x.ft; o.ato=x.to?x.ast/x.to:null; }
+  return o;
+}
+var DK2_QSET={
+  basic:['pts','reb','ast','stl','blk','to','tpm','fgp','tpp','ftp'],
+  adv:['ts','efg','tpar','ftr','ato','gs','sb40'],
+  p40:['p40','r40','a40','s40','b40','t40','m40'],
+  shoot:['fgm','fga','fgp','tpm','tpa','tpp','ftm','fta','ftp'],
+  pre:['pts','reb','ast','stl','blk','to','tpm','fgp','ftp']};
+var DK2_QX={
+  tier:{k:'tier', lab:'TIER', t:'Tier on this board', asc:1, f:'i'},
+  fgm:{k:'fgm', lab:'FGM', t:'Field goals made per game', f:'1'}, fga:{k:'fga', lab:'FGA', t:'Field-goal attempts per game', f:'1'},
+  tpa:{k:'tpa', lab:'3PA', t:'Three-point attempts per game', f:'1'}, ftm:{k:'ftm', lab:'FTM', t:'Free throws made per game', f:'1'}, fta:{k:'fta', lab:'FTA', t:'Free-throw attempts per game', f:'1'},
+  tpar:{k:'tpar', lab:'3PA RATE', t:'Share of his shots that are threes', f:'%'}, ftr:{k:'ftr', lab:'FT RATE', t:'Free-throw attempts per field-goal attempt', f:'2'},
+  r40:{k:'r40', lab:'REB/40', t:'Rebounds per 40 minutes', f:'1'}, a40:{k:'a40', lab:'AST/40', t:'Assists per 40 minutes', f:'1'}, s40:{k:'s40', lab:'STL/40', t:'Steals per 40 minutes', f:'1'},
+  b40:{k:'b40', lab:'BLK/40', t:'Blocks per 40 minutes', f:'1'}, t40:{k:'t40', lab:'TO/40', t:'Turnovers per 40 minutes', asc:1, f:'1'}, m40:{k:'m40', lab:'3PM/40', t:'Threes made per 40 minutes', f:'1'}};
+function dk2Col(k){ return DK2_QX[k]||DK_QCOLS.filter(function(c){ return c.k===k; })[0]; }
+function deskQuote(picks, bname, cmpPicks, tiers){
+  const sv=DK2.sv, src=sv==='pre'?'pre':'season', on={}, mine={};
+  picks.forEach(function(t,i){ on[t]=i+1; });
+  (cmpPicks||[]).forEach(function(t,i){ mine[t]=i+1; });
+  const TO=dk2TierOf(tiers||[], picks.length), hasT=TO.some(function(x){ return x!=null; });
+  const base=['you'].concat(cmpPicks?['cmp']:[]).concat(hasT?['tier']:[]).concat(['mkt','d','name','live','ipo','gp','min']);
+  const cols=base.concat(DK2_QSET[sv]||DK2_QSET.basic).map(dk2Col).filter(Boolean);
+  if(!cols.some(function(c){ return c.k===DESK.qs.k; })) DESK.qs={k:'you', dir:1, src:src};
+  const fl=dk2FltFn();
+  const rows=deskPool().filter(fl).map(function(p){
+    const x=deskQStats(p,src); let e=null; try{ e=LV.entry(p.tkr, DESK_YEAR); }catch(_){}
+    x.p=p; x.you=on[p.tkr]||null; x.cmp=mine[p.tkr]||null; x.mkt=p.crank; x.d=x.you?p.crank-x.you:null; x.name=p.name;
+    x.tier=x.you?TO[x.you-1]:null;
+    x.ipo=p.price; x.live=(e&&e.gp&&e.price!=null&&!e.intl)?e.price:null;
+    return x;
+  });
+  const K=DESK.qs.k, dir=DESK.qs.dir;
+  rows.sort(function(a,b){
+    const va=a[K], vb=b[K], na=(va==null||va===''||(typeof va==='number'&&isNaN(va))), nb=(vb==null||vb===''||(typeof vb==='number'&&isNaN(vb)));
+    if(na&&nb) return a.mkt-b.mkt; if(na) return 1; if(nb) return -1;
+    if(K==='name') return dir*String(va).localeCompare(String(vb));
+    return (va===vb) ? a.mkt-b.mkt : dir*(va-vb);
+  });
+  const fm=function(c,v){
+    if(v==null || (typeof v==='number'&&isNaN(v))) return '<span class="mut">&mdash;</span>';
+    if(c.f==='i') return String(Math.round(v)); if(c.f==='1') return (+v).toFixed(1); if(c.f==='2') return (+v).toFixed(2); if(c.f==='%') return (+v).toFixed(1);
+    if(c.f==='$') return '$'+(+v).toFixed(2);
+    if(c.f==='d') return v>0?'<span class="up">+'+v+'</span>':v<0?'<span class="dn">'+v+'</span>':'<span class="mut">EVEN</span>';
+    return String(v);
+  };
+  const head=cols.map(function(c){ const s=c.k===K, arrow=s?(dir>0?' &#9650;':' &#9660;'):'';
+    return `<th class="${c.f==='name'?'pl':'n'}${s?' s':''}" aria-sort="${s?(dir>0?'ascending':'descending'):'none'}"><button type="button" data-dkqs="${c.k}" title="${c.t}. Click to sort.">${c.lab}${arrow}</button></th>`; }).join('');
+  const body=rows.map(function(x){ const p=x.p, tg=dk2TagsOf(p.tkr);
+    return `<tr class="${x.you?'':'off'}">`+cols.map(function(c){
+      if(c.f==='name') return `<td class="pl"><button type="button" data-dkopen="${p.tkr}" title="Open his prospectus">${deskEsc(p.name)}</button><small>$${p.tkr} &middot; ${deskEsc(p.pos||'')} &middot; ${deskEsc(p.school||'')}</small>${tg.length?'<span class="dk2-tags">'+tg.map(function(t){ return '<i>'+t+'</i>'; }).join('')+'</span>':''}</td>`;
+      return `<td class="n${c.k===K?' s':''}${c.k==='you'?' rk':''}">${fm(c,x[c.k])}</td>`; }).join('')+'</tr>';
+  }).join('');
+  const nOn=picks.length, nSeason=rows.filter(function(x){ return src==='season' && x.gp; }).length;
+  const svl=(DK2_SV.filter(function(x){ return x[0]===sv; })[0]||DK2_SV[0])[1];
+  return `<section class="dk-pane dk-quote" id="dkQuote"><header><h3>QUOTE BOARD &middot; ${deskEsc(bname).toUpperCase()}</h3><span class="dk2-qv">${svl} STATS &middot; CHANGE WITH THE STATS MENU</span></header>
+    <p class="dk-qnote">${rows.length} player${rows.length===1?'':'s'}${dk2FltOn()?' match your filters':' in the '+DESK_YEAR+' class'}. Click any column to sort; click again to flip it. ${nOn<deskPool().length?'Players not on this board are dimmed with no rank. ':''}${src==='season'?`${nSeason} have played this season; averages from their box scores, regular season only. Blank = no games yet${sv!=='basic'?' (or no box scores for him yet)':''}.`:'Pre-draft lines come from each player&rsquo;s prospect profile.'}</p>
+    <div class="dk-qwrap"><table class="dk-qt"><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td class="dk-empty" colspan="'+cols.length+'">No player matches your filters.</td></tr>'}</tbody></table></div></section>`;
+}
+
+/* ---------- filters ---------- */
+function dk2PosGrp(p){ var s=String(p.pos||'').toUpperCase(), g={};
+  if(/PG|SG|^G$|^G\/|\/G$|COMBO/.test(s)) g.g=1;
+  if(/SF|G\/F|F\/G|WING|^F$|SG\/SF/.test(s)) g.w=1;
+  if(/PF|C|F\/C|BIG/.test(s)) g.b=1;
+  return g; }
+function dk2Gp(p){ var g=deskLine(p); return g&&g.src==='live'?g.gp:0; }
+function dk2TagsOf(k){ var V=deskView(); if(V.v==='fboard'){ var F=DESK.fb&&DESK.fb.data, n=F&&F.notes&&F.notes[k]; return (n&&n.tags)||[]; } var m=DESK.notes&&DESK.notes[k]; return (m&&m.tags)||[]; }
+function dk2FltOn(){ var f=DK2.flt; return !!(f.pos||f.min||f.watch||f.tag); }
+function dk2FltFn(){ var f=DK2.flt; return function(p){
+  if(f.pos){ var g=dk2PosGrp(p); if(!g[f.pos]) return false; }
+  if(f.min&&dk2Gp(p)<f.min) return false;
+  if(f.watch&&!dk2Watch(p.tkr)) return false;
+  if(f.tag&&dk2TagsOf(p.tkr).indexOf(f.tag)<0) return false;
+  return true; }; }
+function dk2Tools(mine){
+  var f=DK2.flt, opt=function(v,l,cur){ return '<option value="'+v+'"'+(String(cur)===String(v)?' selected':'')+'>'+l+'</option>'; };
+  var cnt=DK2.sel.length;
+  return '<div class="dk2-tools" role="group" aria-label="Board tools">'+
+    '<label class="dk2-sel"><span>STATS</span><select id="dk2Sv" aria-label="Which stats to show">'+DK2_SV.map(function(x){ return opt(x[0],x[1],DK2.sv); }).join('')+'</select></label>'+
+    '<label class="dk2-sel"><span>POSITION</span><select id="dk2Pos" aria-label="Filter by position">'+opt('','ALL',f.pos)+opt('g','GUARDS',f.pos)+opt('w','WINGS',f.pos)+opt('b','BIGS',f.pos)+'</select></label>'+
+    '<label class="dk2-sel"><span>GAMES</span><select id="dk2Min" aria-label="Minimum games this season">'+opt(0,'ANY',f.min)+opt(1,'1+',f.min)+opt(5,'5+',f.min)+opt(10,'10+',f.min)+'</select></label>'+
+    '<label class="dk2-sel"><span>TAG</span><select id="dk2Tag" aria-label="Filter by note tag">'+opt('','ANY',f.tag)+DK2_TAGS.map(function(t){ return opt(t,t,f.tag); }).join('')+'</select></label>'+
+    (mine?'<button type="button" class="dk-btn dk2-tg'+(f.watch?' on':'')+'" data-dk2="watchonly" aria-pressed="'+f.watch+'">&#9873; WATCH LIST'+(mine?' <small>'+dk2Meta().watch.length+'</small>':'')+'</button>':'')+
+    (dk2FltOn()?'<button type="button" class="dk-btn" data-dk2="fclear">CLEAR FILTERS</button>':'')+
+    '<span class="sp"></span>'+
+    '<button type="button" class="dk-btn dk2-tg'+(DK2.cmp?' on':'')+'" data-dk2="cmp" aria-pressed="'+DK2.cmp+'">&#8644; COMPARE'+(cnt?' <small>'+cnt+'</small>':'')+'</button>'+
+    (mine?'<button type="button" class="dk-btn dk2-tg'+(DK2.histOpen?' on':'')+'" data-dk2="hist" aria-pressed="'+DK2.histOpen+'">&#9719; BOARD HISTORY</button>':'')+
+    '</div>';
+}
+function deskViewSw(){
+  return `<div class="dk-vsw" role="tablist" aria-label="Board view"><button type="button" role="tab" aria-selected="${DESK.view!=='quote'}" class="${DESK.view!=='quote'?'on':''}" data-dkview="list">BOARD</button><button type="button" role="tab" aria-selected="${DESK.view==='quote'}" class="${DESK.view==='quote'?'on':''}" data-dkview="quote">QUOTE BOARD <em>EVERY PLAYER &middot; SORT ANY STAT</em></button></div>`+dk2Tools(deskView().v==='mine');
+}
+
+/* ---------- rows ---------- */
+function dk2Ck(k){ if(!DK2.cmp) return ''; var on=DK2.sel.indexOf(k)>=0; return '<button type="button" class="dk2-ck'+(on?' on':'')+'" data-dk2ck="'+k+'" aria-pressed="'+on+'" aria-label="Pick for compare">'+(on?'&#10003;':'')+'</button>'; }
+function dk2NoteBits(k){ var nt=DESK.notes[k]; if(!nt) return ''; var tg=(nt.tags||[]); return (tg.length?'<span class="dk2-tags">'+tg.map(function(t){ return '<i>'+t+'</i>'; }).join('')+'</span>':'')+(nt.text?'<span class="dk-nt" title="'+deskEsc(nt.text)+'">&ldquo;'+deskEsc(nt.text)+'&rdquo;</span>':''); }
+function deskRowBoard(p,i,n){
+  const y=i+1, m=p.crank, d=m-y, cls=d>0?'up':(d<0?'dn':'eq');
+  const dl=d>0?('+'+d):(d<0?String(d):'EVEN');
+  const nt=DESK.notes[p.tkr], open=DESK.noteOpen===p.tkr, w=dk2Watch(p.tkr), ok=dk2FltFn()(p);
+  const row=`<li class="dk-row${ok?'':' dk2-hide'}${w?' dk2-w':''}" data-tkr="${p.tkr}"><span class="dk-grip" title="Drag to move" aria-hidden="true">&#8942;&#8942;</span><span class="dk-rk">${y}</span>
+    <span class="dk-pl">${dk2Ck(p.tkr)}<button type="button" data-dkopen="${p.tkr}" title="Open his prospectus">${deskEsc(p.name)}</button>${w?'<b class="dk2-flag" title="On your watch list">&#9873;</b>':''}<small>$${p.tkr} &middot; ${deskEsc(p.pos||'')} &middot; ${deskEsc(p.school||'')}</small>${deskStatSpan(p)}${!open?dk2NoteBits(p.tkr):''}</span>
+    <span class="dk-sub">$${p.tkr} &middot; ${deskEsc(p.pos||'')} &middot; ${deskEsc(p.school||'')}</span>
+    <span class="dk-d ${cls}" title="Market (consensus) rank ${m}"><b>${dl}</b><span>MKT #${m}</span></span>
+    <span class="dk-acts">${i>0?`<button type="button" class="dk-ic dk2-tb" data-dk2tadd="${i}" aria-label="Start a new tier above ${deskEsc(p.name)}" title="Tier break above this player">&#8868;</button>`:''}<button type="button" class="dk-ic dk2-wb${w?' on':''}" data-dk2w="${p.tkr}" aria-pressed="${w}" aria-label="${w?'Take '+deskEsc(p.name)+' off':'Put '+deskEsc(p.name)+' on'} your watch list" title="Watch list">&#9873;</button><button type="button" class="dk-ic nt${nt?' has':''}${open?' on':''}" data-dknote="${p.tkr}" aria-label="${nt?'Edit your note on':'Add a note on'} ${deskEsc(p.name)}" title="${nt?'Edit your note':'Add a note'}">&#9998;</button><button type="button" class="dk-ic" data-dkmv="${i}" data-dir="-1" aria-label="Move ${deskEsc(p.name)} up" ${i===0?'disabled':''}>&#9650;</button><button type="button" class="dk-ic" data-dkmv="${i}" data-dir="1" aria-label="Move ${deskEsc(p.name)} down" ${i===n-1?'disabled':''}>&#9660;</button><button type="button" class="dk-ic" data-dkrm="${p.tkr}" aria-label="Remove ${deskEsc(p.name)} from your board">&times;</button></span></li>`;
+  return row+(open?deskNoteEd(p):'');
+}
+function dk2TierRow(T,edit,ro){
+  var lab='TIER '+T.n, nm=T.name;
+  if(edit&&!ro) return '<li class="dk-row dk2-tier" data-tier="'+T.at+'"><form class="dk2-tform" id="dk2TierForm" data-at="'+T.at+'" autocomplete="off"><b>'+lab+'</b><input id="dk2TierName" maxlength="30" value="'+deskEsc(nm)+'" placeholder="Name this tier (optional)" aria-label="Tier name"><button type="submit" class="dk-btn prim">SAVE</button><button type="button" class="dk-btn" data-dk2="tcancel">CANCEL</button></form></li>';
+  return '<li class="dk-row dk2-tier'+(ro?' ro':'')+'" data-tier="'+T.at+'">'+(!ro&&T.at>0?'<span class="dk-grip" title="Drag the tier break" aria-hidden="true">&#8942;&#8942;</span>':'')+
+    '<span class="dk2-tl"><b>'+lab+'</b>'+(nm?'<span>'+deskEsc(nm)+'</span>':'')+'</span>'+
+    (ro?'':'<span class="dk-acts"><button type="button" class="dk-ic" data-dk2tren="'+T.at+'" aria-label="Name '+lab+'" title="Name this tier">&#9998;</button>'+(T.at>0?'<button type="button" class="dk-ic" data-dk2trm="'+T.at+'" aria-label="Remove the break above '+lab+'" title="Remove this tier break">&times;</button>':'')+'</span>')+'</li>';
+}
+function dk2List(P,tiers,rowFn,ro){
+  var T=dk2TierAt(tiers,P.length);
+  return P.map(function(p,i){ return (T[i]?dk2TierRow(T[i],DK2.tierEdit===T[i].at,ro):'')+rowFn(p,i,P.length); }).join('');
+}
+function deskRowMkt(p){
+  const w=dk2Watch(p.tkr), ok=dk2FltFn()(p); if(!ok) return '';
+  return `<li class="dk-row${w?' dk2-w':''}" data-tkr="${p.tkr}"><span class="dk-rk">#${p.crank}</span>
+    <span class="dk-pl">${dk2Ck(p.tkr)}<button type="button" data-dkopen="${p.tkr}" title="Open his prospectus">${deskEsc(p.name)}</button>${w?'<b class="dk2-flag">&#9873;</b>':''}<small>$${p.tkr} &middot; ${deskEsc(p.pos||'')} &middot; ${deskEsc(p.school||'')}</small>${deskStatSpan(p)}${dk2NoteBits(p.tkr)}</span>
+    <span class="dk-acts"><button type="button" class="dk-ic dk2-wb${w?' on':''}" data-dk2w="${p.tkr}" aria-pressed="${w}" aria-label="Watch list" title="Watch list">&#9873;</button><button type="button" class="dk-ic add" data-dkadd="${p.tkr}" aria-label="Add ${deskEsc(p.name)} to your board">+ ADD</button></span></li>`;
+}
+
+/* ---------- note editor with tags ---------- */
+function deskNoteEd(p){
+  const n=DESK.noteDraft.length;
+  return `<li class="dk-noteli" data-noteof="${p.tkr}"><form class="dk-noteed" id="dkNoteForm" autocomplete="off">
+    <label for="dkNote">YOUR NOTE ON ${deskEsc(p.name).toUpperCase()} <em>${DESK.me&&DESK.me.user&&DESK.me.user.private?'PRIVATE (YOUR ACCOUNT IS HIDDEN)':'PUBLIC WITH ANY OF YOUR PUBLIC BOARDS'}</em></label>
+    <div class="dk2-tagpick" role="group" aria-label="Tags (up to 5)">${DK2_TAGS.map(function(t){ var on=DK2.ntags.indexOf(t)>=0; return '<button type="button" class="'+(on?'on':'')+'" data-dk2ntag="'+t+'" aria-pressed="'+on+'">'+t+'</button>'; }).join('')}</div>
+    <textarea id="dkNote" maxlength="600" rows="3" placeholder="What you see in him: strengths, swing skills, the comp, what would change your mind.">${deskEsc(DESK.noteDraft)}</textarea>
+    <div class="dk-notebar"><span class="dk-cnt" id="dkNoteCnt">${n}/600</span>${DESK.noteErr?`<span class="dk-err">${deskEsc(DESK.noteErr)}</span>`:''}<span class="sp"></span>
+      ${DESK.notes[p.tkr]?'<button type="button" class="dk-btn warn" data-dk="notedel">DELETE NOTE</button>':''}<button type="button" class="dk-btn" data-dk="notecancel">CANCEL</button><button type="submit" class="dk-btn prim"${DESK.noteBusy?' disabled':''}>${DESK.noteBusy?'SAVING&hellip;':'SAVE NOTE'}</button></div></form></li>`;
+}
+function dk2SaveNote(k,text,tags){
+  return deskFetch('/notes/'+DESK_YEAR+'/'+k,{method:'PUT', body:{text:text, tags:tags}}).then(function(j){
+    if(j.text||(j.tags&&j.tags.length)) DESK.notes[k]={text:j.text||'', tags:j.tags||[], updated:j.updated}; else delete DESK.notes[k]; return j; });
+}
+function deskNoteSave(text){
+  const k=DESK.noteOpen; if(!k || DESK.noteBusy) return;
+  DESK.noteBusy=true; DESK.noteErr=''; deskKeep();
+  dk2SaveNote(k, text, DK2.ntags.slice()).then(function(){ DESK.noteOpen=null; DESK.noteDraft=''; DK2.ntags=[]; })
+  .catch(function(e){ DESK.noteErr=e.message||'That note did not save.'; if(e.status===401){ DESK.me={user:null, classes:(DESK.me||{}).classes}; deskFlag(false); } })
+  .then(function(){ DESK.noteBusy=false; deskKeep(); dk2ActPaint(); if(DESK.noteOpen){ const ta=document.getElementById('dkNote'); if(ta) ta.focus(); } });
+}
+
+/* ---------- scorecard ---------- */
+function dk2Ret(p,base){ var e=null; try{ e=LV.entry(p.tkr,DESK_YEAR); }catch(_){} if(!(e&&e.gp&&e.price!=null&&!e.intl)) return null; var b=base!=null?base:p.price; return b>0?e.price/b-1:null; }
+function dk2Avg(list,fn){ var v=list.map(fn).filter(function(x){ return x!=null&&isFinite(x); }); return v.length?{a:v.reduce(function(s,x){ return s+x; },0)/v.length,n:v.length}:null; }
+function dk2Pc(x){ return x==null?'&mdash;':(x>=0?'+':'')+(x*100).toFixed(1)+'%'; }
+function dk2PriceOn(k,day){ if(!window.DSXH) return null; var s=DSXH.series(DESK_YEAR,k), v=null; for(var i=0;i<s.length&&s[i].d<=day;i++) v=s[i].p; return v; }
+/* the day a call was first on the board: the oldest snapshot day where he sat 3+ spots above (bull) or below (bear) the market */
+function dk2CallDay(k,bull){
+  var H=DK2.hist[DESK.slot]; if(!H||!H.days) return null; var first=null, p=deskP(k); if(!p) return null;
+  H.days.forEach(function(s){ var i=(s.picks||[]).indexOf(k); if(i<0) return; var d=p.crank-(i+1); if(bull?d>=3:d<=-3){ if(!first||s.day<first) first=s.day; } });
+  return first;
+}
+function dk2Score(P){
+  var on=false; try{ on=LV.classOn(DESK_YEAR); }catch(_){}
+  if(!on||!P.length) return '';
+  if(!DK2.scoreLoad){ DK2.scoreLoad=true; var jobs=[]; if(window.DSXH) jobs.push(DSXH.get(DESK_YEAR)); jobs.push(dk2LoadHist(DESK.slot)); Promise.all(jobs).then(function(){ if(currentRouteKey==='DESK') deskKeep(); }); }
+  var pool=deskPool().slice().sort(function(a,b){ return a.crank-b.crank; }), N=Math.min(10,P.length);
+  var me=dk2Avg(P.slice(0,N),function(p){ return dk2Ret(p); }), mk=dk2Avg(pool.slice(0,N),function(p){ return dk2Ret(p); });
+  var allv=pool.map(function(p){ return dk2Ret(p); }).filter(function(x){ return x!=null&&isFinite(x); }).sort(function(a,b){ return a-b; }), med=allv.length?allv[Math.floor(allv.length/2)]:null;
+  var calls=P.map(function(p,i){ return {p:p,d:p.crank-(i+1)}; }), today=window.DSXH?DSXH.etDay():'';
+  function since(x,bull){ var day=dk2CallDay(x.p.tkr,bull), base=null; if(day&&day<today) base=dk2PriceOn(x.p.tkr,day); x.day=base!=null?day:null; x.r=dk2Ret(x.p,base); return x; }
+  var bulls=calls.filter(function(x){ return x.d>=3; }).map(function(x){ return since(x,true); }), bears=calls.filter(function(x){ return x.d<=-3; }).map(function(x){ return since(x,false); });
+  var ab=dk2Avg(bulls,function(x){ return x.r; }), ar=dk2Avg(bears,function(x){ return x.r; });
+  var spread=(ab&&ar)?ab.a-ar.a:null, edge=(me&&mk)?me.a-mk.a:null;
+  var all3=bulls.concat(bears).filter(function(x){ return x.r!=null; });
+  var good=function(x){ return x.d>0?x.r:-x.r; };
+  all3.sort(function(a,b){ return good(b)-good(a); });
+  var best=all3[0], worst=all3.length>1?all3[all3.length-1]:null;
+  var tile=function(l,v,cls,sub){ return '<div class="dk2-st"><i>'+l+'</i><b class="'+(cls||'')+'">'+v+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'; };
+  var rc=function(x){ return x==null?'':(x>=0?'up':'dn'); };
+  var callLine=function(x,lab){ if(!x) return ''; var gd=good(x); return '<div class="c"><b>'+lab+'</b> '+deskEsc(x.p.name)+' <span class="dk-d '+(x.d>0?'up':'dn')+'">'+(x.d>0?'BULL +':'BEAR ')+x.d+'</span> <span class="'+(gd>=0?'up':'dn')+'">'+dk2Pc(x.r)+(x.day?' SINCE '+DSXC.day(x.day).toUpperCase():' SINCE IPO')+'</span></div>'; };
+  return '<div class="dk-card dk2-score"><h3>SCORECARD <em>LIVE &middot; YOUR BOARD VS THE MARKET</em></h3>'+
+    '<div class="dk2-sts">'+tile('YOUR TOP '+N,dk2Pc(me&&me.a),rc(me&&me.a),me?me.n+' WITH A LIVE PRICE':'NO LIVE PRICES YET')+tile('MARKET TOP '+N,dk2Pc(mk&&mk.a),rc(mk&&mk.a),'DSX CONSENSUS ORDER')+
+      tile('YOUR EDGE',edge==null?'&mdash;':(edge>=0?'+':'')+(edge*100).toFixed(1)+' PTS',rc(edge),'YOUR TOP '+N+' VS THE MARKET&rsquo;S')+
+      tile('BULL CALLS',dk2Pc(ab&&ab.a),rc(ab&&ab.a),bulls.length+' PLAYERS 3+ SPOTS ABOVE MKT')+tile('BEAR CALLS',dk2Pc(ar&&ar.a),rc(ar&&ar.a),bears.length+' PLAYERS 3+ SPOTS BELOW MKT')+
+      tile('CALL SPREAD',spread==null?'&mdash;':(spread>=0?'+':'')+(spread*100).toFixed(1)+' PTS',rc(spread),'BULLS MINUS BEARS (+ = YOUR CALLS ARE RIGHT)')+'</div>'+
+    (best||worst?'<div class="dk2-calls">'+callLine(best,'BEST CALL')+callLine(worst,'WORST CALL')+'</div>':'')+
+    '<p class="dk-mute dk2-fine">Returns are the live price (this season, updated every morning) against the IPO price, or against his price on the day you first made the call once your board history has it. Median player in the class: '+dk2Pc(med)+'. Early-season samples swing a lot.</p></div>';
+}
+
+/* ---------- board history ---------- */
+function dk2LoadHist(slot,force){
+  var b=deskB(slot); if(!b||b.virtual) return Promise.resolve(null);
+  if(DK2.hist[slot]&&!force&&!DK2.hist[slot].err) return Promise.resolve(DK2.hist[slot]);
+  return deskFetch('/boards/'+DESK_YEAR+'/'+slot+'/history').then(function(j){ DK2.hist[slot]={days:j.days||[], at:Date.now()}; return DK2.hist[slot]; })
+    .catch(function(e){ DK2.hist[slot]={err:e, days:[]}; return null; });
+}
+function dk2HistPane(P){
+  if(!DK2.histOpen) return '';
+  var cur=deskCur(); if(cur.virtual) return '<div class="dk-card dk2-hist"><h3>BOARD HISTORY</h3><p class="dk-mute">Your board&rsquo;s history starts with its first save.</p></div>';
+  var H=DK2.hist[DESK.slot];
+  if(!H){ dk2LoadHist(DESK.slot).then(function(){ deskKeep(); }); return '<div class="dk-card dk2-hist"><h3>BOARD HISTORY</h3><p class="dk-mute">LOADING&hellip;</p></div>'; }
+  var today=new Date().toISOString().slice(0,10), past=(H.days||[]).filter(function(d){ return d.day<today; });
+  if(!past.length) return '<div class="dk-card dk2-hist"><h3>BOARD HISTORY <em>'+deskEsc(cur.name).toUpperCase()+'</em></h3><p class="dk-mute">History starts today: the DSX keeps the last save of each day. Come back after you change your board on another day and you&rsquo;ll see your risers and fallers here.</p></div>';
+  var want=DK2.histDay&&past.some(function(d){ return d.day===DK2.histDay; })?DK2.histDay:(function(){ var wk=new Date(Date.now()-7*864e5).toISOString().slice(0,10); var c=past.filter(function(d){ return d.day<=wk; }); return (c[0]||past[past.length-1]).day; })();
+  var snap=past.filter(function(d){ return d.day===want; })[0], old={}; (snap.picks||[]).forEach(function(k,i){ old[k]=i+1; });
+  var now={}; P.forEach(function(p,i){ now[p.tkr]=i+1; });
+  var mv=P.filter(function(p){ return old[p.tkr]; }).map(function(p){ return {p:p,d:old[p.tkr]-now[p.tkr],o:old[p.tkr],n:now[p.tkr]}; });
+  var up=mv.filter(function(x){ return x.d>0; }).sort(function(a,b){ return b.d-a.d; }).slice(0,8), dn=mv.filter(function(x){ return x.d<0; }).sort(function(a,b){ return a.d-b.d; }).slice(0,8);
+  var add=P.filter(function(p){ return !old[p.tkr]; }), rem=(snap.picks||[]).filter(function(k){ return !now[k]&&deskP(k); }).map(deskP);
+  var li=function(x){ return '<div class="c"><b>'+deskEsc(x.p.name)+'</b> <span class="dk-d '+(x.d>0?'up':'dn')+'">'+(x.d>0?'&#9650; '+x.d:'&#9660; '+(-x.d))+'</span> <span class="dk-mute">#'+x.o+' &rarr; #'+x.n+'</span></div>'; };
+  var dd=past.map(function(d){ return '<option value="'+d.day+'"'+(d.day===want?' selected':'')+'>'+DSXC.day(d.day).toUpperCase()+'</option>'; }).join('');
+  return '<div class="dk-card dk2-hist"><h3>BOARD HISTORY <em>'+deskEsc(cur.name).toUpperCase()+'</em></h3>'+
+    '<label class="dk2-sel"><span>COMPARE NOW WITH</span><select id="dk2HistDay" aria-label="Compare with your board on">'+dd+'</select></label> <span class="dk-mute">'+past.length+' earlier day'+(past.length===1?'':'s')+' saved</span>'+
+    '<div class="dk-calls"><div><h4>RISERS ON YOUR BOARD</h4>'+(up.length?up.map(li).join(''):'<div class="c dk-mute">None</div>')+'</div><div><h4>FALLERS ON YOUR BOARD</h4>'+(dn.length?dn.map(li).join(''):'<div class="c dk-mute">None</div>')+'</div></div>'+
+    ((add.length||rem.length)?'<p class="dk-mute">'+(add.length?'ADDED: '+add.map(function(p){ return deskEsc(p.name); }).join(', ')+'. ':'')+(rem.length?'REMOVED: '+rem.map(function(p){ return deskEsc(p.name); }).join(', ')+'.':'')+'</p>':'')+'</div>';
+}
+
+/* ---------- compare bar ---------- */
+function dk2CmpBar(){
+  if(!DK2.cmp) return '';
+  var chips=DK2.sel.map(function(k){ var p=deskP(k); return p?'<button type="button" class="dk2-chip" data-dk2ck="'+k+'" aria-label="Remove '+deskEsc(p.name)+'">'+deskEsc(p.name)+' &times;</button>':''; }).join('');
+  return '<div class="dk2-cmpbar" role="region" aria-label="Compare"><b>COMPARE</b>'+(chips||'<span class="dk-mute">Tick 2 to 4 players</span>')+'<span class="sp"></span><button type="button" class="dk-btn prim" data-dk2="cmpgo"'+(DK2.sel.length<2?' disabled':'')+'>COMPARE '+DK2.sel.length+' &rarr;</button><button type="button" class="dk-btn" data-dk2="cmp">DONE</button></div>';
+}
+function dk2CmpGo(){
+  if(DK2.sel.length<2||typeof cmpBuild!=='function') return;
+  cmpBuild(); var ids=DK2.sel.map(function(k){ var p=deskP(k); return p?cmpId(DESK_YEAR,p):null; }).filter(function(id){ return id&&CMP_BY[id]; }).slice(0,typeof CMP_MAX!=='undefined'?CMP_MAX:4);
+  if(ids.length<2) return; CMP_SEL=ids; cmpReturnKey='DESK'; dk2Close(); route('CMP'); window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ---------- MY DESK (rebuilt with tiers, tools, scorecard, history, compare) ---------- */
+function deskBoardView(){
+  const u=DESK.me.user, open=deskOpen(), pool=deskPool(), picks=DESK.picks||[];
+  const on={}; picks.forEach(function(t){ on[t]=1; });
+  const rest=pool.filter(function(p){ return !on[p.tkr]; }).sort(function(a,b){ return a.crank-b.crank; });
+  const q=DESK.q.trim().toLowerCase();
+  const restShown=q?rest.filter(function(p){ return (p.name+' '+p.tkr+' '+(p.school||'')+' '+(p.pos||'')).toLowerCase().indexOf(q)>=0; }):rest;
+  const info=(DESK.me.classes||{})[DESK_YEAR]||{};
+  const st=DESK.saveState==='saving'?'<b>SAVING&hellip;</b>':DESK.saveState==='saved'?`<span class="ok">SAVED ${deskTime(DESK.saved)}</span>`:DESK.saveState==='error'?`<span class="bad">NOT SAVED</span> <button type="button" class="dk-btn" data-dk="save">RETRY</button>`:DESK.saveState==='locked'?'<span class="bad">LOCKED &mdash; NOT SAVED</span>':'';
+  const tag=open?'<span class="tag">OPEN</span>':'<span class="tag lock">LOCKED</span>';
+  const lockTxt=open?(info.lockAt?('LOCKS '+new Date(info.lockAt).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}).toUpperCase()):'LOCKS WHEN THE '+DESK_YEAR+' DRAFT STARTS'):'FROZEN AS OF THE DRAFT';
+  const P=picks.map(deskP).filter(Boolean);
+  const cur=deskCur(), real=deskReal(), many=real.length>1, meta=dk2Meta(cur);
+  dk2FixTiers(meta,P.length);
+  const deltas=P.map(function(p,i){ return {p:p, d:p.crank-(i+1)}; });
+  const bull=deltas.filter(function(x){ return x.d>0; }).sort(function(a,b){ return b.d-a.d; }).slice(0,3);
+  const bear=deltas.filter(function(x){ return x.d<0; }).sort(function(a,b){ return a.d-b.d; }).slice(0,3);
+  const call=function(x){ return `<div class="c"><b>${deskEsc(x.p.name)}</b><span class="dk-d ${x.d>0?'up':'dn'}"><b style="display:inline">${x.d>0?'+':''}${x.d}</b> <span>YOU #${P.indexOf(x.p)+1} &middot; MKT #${x.p.crank}</span></span></div>`; };
+  const calls=P.length?`<div class="dk-calls"><div><h4>YOUR BIGGEST BULL CALLS &middot; HIGHER THAN THE MARKET</h4>${bull.length?bull.map(call).join(''):'<div class="c dk-mute">None yet</div>'}</div>
+    <div><h4>YOUR BIGGEST BEAR CALLS &middot; LOWER THAN THE MARKET</h4>${bear.length?bear.map(call).join(''):'<div class="c dk-mute">None yet</div>'}</div></div>`:'';
+  const arm=function(k){ return DESK.arm===k; };
+  const tabs=DESK.boards.map(function(x){
+    const o=x.slot===DESK.slot;
+    return `<button type="button" class="dk-tab${o?' on':''}${x.main?' main':''}" role="tab" aria-selected="${o}" data-dkslot="${x.slot}" title="${x.main?'Your MAIN board (the one graded on the leaderboard)':'Switch to this board'}">${x.main?'<i aria-label="Main board">&#9733;</i>':''}<span>${deskEsc(x.name)}</span><small>${x.picks.length}</small></button>`;
+  }).join('');
+  const canNew=open && real.length && real.length<DESK_MAX && !cur.virtual;
+  const newForm=DESK.newOpen&&canNew?`<form class="dk-newb" id="dkNewForm" autocomplete="off"><b>NEW BOARD ${real.length+1} OF ${DESK_MAX}</b>
+      <input type="text" id="dkNewName" maxlength="30" value="${deskEsc('Board '+(real.length+1))}" aria-label="New board name">
+      <select id="dkNewFrom" aria-label="Start the new board from"><option value="copy">START FROM A COPY OF &ldquo;${deskEsc(cur.name).toUpperCase()}&rdquo;</option><option value="market">START FROM THE MARKET ORDER</option><option value="empty">START EMPTY</option></select>
+      <button type="submit" class="dk-btn prim"${DESK.busy?' disabled':''}>CREATE BOARD</button><button type="button" class="dk-btn" data-dk="newcancel">CANCEL</button>
+      ${DESK.newErr?`<p class="dk-err">${deskEsc(DESK.newErr)}</p>`:''}</form>`:'';
+  const bname=DESK.bRen?`<form class="dk-bren" id="dkBoardNameForm" autocomplete="off"><input type="text" id="dkBoardName" maxlength="30" value="${deskEsc(cur.name)}" aria-label="Board name"><button type="submit" class="dk-btn prim"${DESK.busy?' disabled':''}>SAVE</button><button type="button" class="dk-btn" data-dk="bcancel">CANCEL</button>${DESK.bErr?`<p class="dk-err">${deskEsc(DESK.bErr)}</p>`:''}</form>`
+    :`<h3 class="dk-bname">${deskEsc(cur.name)}</h3>`;
+  const mainTag=cur.main?(many?'<span class="dk-maintag" title="Only your MAIN board is graded on the leaderboard after the draft locks">&#9733; MAIN BOARD</span>':'')
+    :(open?`<button type="button" class="dk-btn star" data-dk="mainboard"${DESK.busy?' disabled':''} title="Only your MAIN board is graded on the leaderboard after the draft locks">&#9733; MAKE THIS MY MAIN BOARD</button>`:'');
+  const nT=dk2FixTiers(meta,P.length).filter(function(t){ return t.at>0; }).length;
+  const bhead=`<div class="dk-tabs" role="tablist" aria-label="Your ${DESK_YEAR} boards">${tabs}${canNew&&!DESK.newOpen?`<button type="button" class="dk-tab add" data-dk="newboard" title="You can keep up to ${DESK_MAX} boards for the class">+ NEW BOARD <small>${real.length}/${DESK_MAX}</small></button>`:''}</div>
+    ${newForm}
+    <div class="dk-bhead">${bname}${DESK.bRen?'':mainTag}<span class="st"><b>${P.length}</b> RANKED &middot; ${nT?(nT+1)+' TIERS &middot; ':''}${rest.length} UNRANKED${P.length && P.length<DESK_MIN?' &middot; RANK AT LEAST '+DESK_MIN+' TO BE GRADED':''}</span><span class="sp"></span>
+      ${DESK.bRen||cur.virtual?'':deskShareBtns(cur)}
+      ${DESK.bRen||cur.virtual?'':`<button type="button" class="dk-btn" data-dk="bren">RENAME BOARD</button>`}
+      ${open&&!cur.virtual&&!DESK.bRen?`<button type="button" class="dk-btn warn${arm('delboard')?' arm':''}" data-dk="delboard"${DESK.busy?' disabled':''}>${arm('delboard')?'CONFIRM: DELETE &ldquo;'+deskEsc(cur.name).toUpperCase()+'&rdquo;':'DELETE BOARD'}</button>`:''}</div>
+    <p class="dk-hint">Click a name to open his prospectus (arrow keys step through your board). &#8868; starts a new tier above a player; drag a tier break to move it. &#9873; adds a player to your watch list. &#9998; adds your note and tags.</p>
+    ${many?`<p class="dk-mainnote">&#9733; Your MAIN board is the one graded on the leaderboard once the ${DESK_YEAR} draft locks. Your other boards get their own report card but aren&rsquo;t ranked.</p>`:''}`;
+  const flt=dk2FltOn();
+  return `<div class="dk-mine"><div class="dk-acct"><div class="who"><small>MARKET ANALYST</small>${deskEsc(u.name)}</div>
+      <div class="meta">MEMBER SINCE ${deskDay(u.since)} &middot; SIGNED IN WITH ${(u.providers||[]).map(function(x){ return x.toUpperCase(); }).join(' + ')}</div><div class="sp"></div>
+      <button type="button" class="dk-btn" data-dk="rename">CHANGE NAME</button><button type="button" class="dk-btn" data-dk="logout">SIGN OUT</button></div>
+    <div class="dk-cls"><h2>${DESK_YEAR} CLASS &middot; YOUR BOARDS</h2>${tag}<span class="st">${lockTxt}</span><span class="st">${st}</span></div>
+    ${bhead}
+    ${open?`<div class="dk-tools">
+      <button type="button" class="dk-btn${P.length?' warn'+(arm('market')?' arm':''):' prim'}" data-dk="market">${P.length?(arm('market')?'CONFIRM: REPLACE THIS BOARD':'RESET TO MARKET ORDER'):'START FROM THE MARKET ORDER'}</button>
+      ${rest.length&&P.length?'<button type="button" class="dk-btn" data-dk="addall">ADD THE REST IN MARKET ORDER</button>':''}
+      ${P.length?`<button type="button" class="dk-btn warn${arm('clear')?' arm':''}" data-dk="clear">${arm('clear')?'CONFIRM: CLEAR THIS BOARD':'CLEAR BOARD'}</button>`:''}</div>`:''}
+    ${calls}
+    ${dk2Score(P)}
+    ${deskViewSw()}
+    ${dk2HistPane(P)}
+    ${DESK.view==='quote'?deskQuote(P.map(function(p){ return p.tkr; }), cur.name, null, meta.tiers):`<div class="dk-grid">
+      <section class="dk-pane dk-board"><header><h3>${deskEsc(cur.name).toUpperCase()}</h3><span>${open?(flt?'FILTERED &middot; CLEAR FILTERS TO DRAG':'DRAG OR USE THE ARROWS &middot; +/&minus; VS MARKET'):'READ-ONLY'}</span></header>
+        ${P.length?`<ol class="dk-list${flt?' dk2-filtered':''}" id="dkList">${dk2List(P,open?meta.tiers:meta.tiers,deskRowBoard,!open)}</ol>`:`<div class="dk-empty">This board is empty. Start from the market order and move players up or down, or add players one at a time from the market list.</div>`}</section>
+      <section class="dk-pane dk-mkt"><header><h3>THE MARKET</h3><span>DSX CONSENSUS &middot; NOT ON YOUR BOARD</span></header>
+        ${rest.length?`<input type="text" id="dkQ" placeholder="Search name, ticker, school" value="${deskEsc(DESK.q)}" aria-label="Search the market list">`:''}
+        ${(function(){ var h=restShown.map(deskRowMkt).join(''); return h?`<ol class="dk-list">${h}</ol>`:`<div class="dk-empty">${rest.length?'No match.':'Every player in the class is on your board.'}</div>`; })()}</section>
+    </div>`}
+    ${dk2CmpBar()}
+    <div class="dk-card dk-danger"><h3>ACCOUNT</h3>
+      <p class="dk-mute">${u.private?'Your account is <b>hidden</b>: none of your boards or notes show on The Floor.':'Your public boards (&#9733; MAIN by default) and your notes on their players show on The Floor under your analyst name. Your watch list is never shown.'}</p>
+      <p><button type="button" class="dk-btn${u.private?' prim':''}" data-dk="privacy"${DESK.busy?' disabled':''}>${u.private?'SHOW MY PUBLIC BOARDS ON THE FLOOR':'HIDE ALL MY BOARDS FROM THE FLOOR'}</button></p>${deskPrivacy()}
+      <p style="margin-top:12px"><button type="button" class="dk-btn warn${arm('delete')?' arm':''}" data-dk="delete">${arm('delete')?'CONFIRM: DELETE MY ACCOUNT, BOARDS AND NOTES':'DELETE MY ACCOUNT'}</button></p></div></div>`;
+}
+
+/* ---------- THE FLOOR board (tiers, tags, filters, compare) ---------- */
+function deskFloorBoard(key,slot){
+  const id=key+'/'+slot, F=DESK.fb;
+  if(!F || F.id!==id || (!F.loading && Date.now()-F.at>60000 && !F.err)){
+    DESK.fb={id:id, loading:true, at:Date.now(), data:F&&F.id===id?F.data:null};
+    deskFetch('/floor/'+DESK_YEAR+'/'+key+'/'+slot).then(function(j){ DESK.fb={id:id, data:j, at:Date.now()}; })
+      .catch(function(e){ DESK.fb={id:id, err:e, at:Date.now()}; })
+      .then(function(){ const V=deskView(); if(currentRouteKey==='DESK' && V.v==='fboard' && V.key+'/'+V.slot===id) deskKeep(); });
+  }
+  const back=`<p class="dk-fback"><button type="button" class="dk-btn" data-dkgo="#desk/floor">&larr; ALL PUBLIC BOARDS</button></p>`;
+  const d=DESK.fb.data;
+  if(!d){
+    if(DESK.fb.err) return back+`<div class="dk-card"><h3>BOARD NOT AVAILABLE</h3><p>${DESK.fb.err.status===404?'This board is private, was deleted, or the link is wrong.':'The Floor can&rsquo;t be reached right now.'}</p></div>`;
+    return back+`<div class="dk-card"><p class="dk-mute">LOADING THE BOARD&hellip;</p></div>`;
+  }
+  const A=d.analyst, bd=d.board, P=(bd.picks||[]).map(deskP).filter(Boolean), notes=d.notes||{}, tiers=bd.tiers||[];
+  const mine=(DESK.boards||[]).filter(function(x){ return x.main && !x.virtual; })[0], myIdx={};
+  if(mine && A.key!==deskMyKey()) mine.picks.forEach(function(t,i){ myIdx[t]=i+1; });
+  const cmp=!!mine && A.key!==deskMyKey() && mine.picks.length>0;
+  const deltas=P.map(function(p,i){ return {p:p, d:p.crank-(i+1)}; });
+  const bull=deltas.filter(function(x){ return x.d>0; }).sort(function(a,b){ return b.d-a.d; }).slice(0,3);
+  const bear=deltas.filter(function(x){ return x.d<0; }).sort(function(a,b){ return a.d-b.d; }).slice(0,3);
+  const call=function(x){ return `<div class="c"><b>${deskEsc(x.p.name)}</b><span class="dk-d ${x.d>0?'up':'dn'}"><b style="display:inline">${x.d>0?'+':''}${x.d}</b> <span>#${P.indexOf(x.p)+1} &middot; MKT #${x.p.crank}</span></span></div>`; };
+  const tabs=(d.boards||[]).length>1?`<div class="dk-tabs">${d.boards.map(function(b){ return `<button type="button" class="dk-tab${b.slot===bd.slot?' on':''}${b.main?' main':''}" data-dkgo="#desk/floor/${A.key}/${b.slot}">${b.main?'<i>&#9733;</i>':''}<span>${deskEsc(b.name)}</span><small>${b.count}</small></button>`; }).join('')}</div>`:'';
+  const fl=dk2FltFn();
+  const rowFn=function(p,i){
+    const y=i+1, m=p.crank, dd=m-y, cls=dd>0?'up':(dd<0?'dn':'eq'), dl=dd>0?('+'+dd):(dd<0?String(dd):'EVEN'), n=notes[p.tkr];
+    const yo=cmp?(myIdx[p.tkr]?`<span class="dk-you" title="Where your MAIN board has him">YOU #${myIdx[p.tkr]}</span>`:'<span class="dk-you mut" title="Not on your MAIN board">YOU &mdash;</span>'):'';
+    const tg=(n&&n.tags)||[];
+    return `<li class="dk-row ro${n?' hasn':''}${fl(p)?'':' dk2-hide'}" data-tkr="${p.tkr}"><span class="dk-rk">${y}</span>
+      <span class="dk-pl">${dk2Ck(p.tkr)}<button type="button" data-dkopen="${p.tkr}" title="Open his prospectus">${deskEsc(p.name)}</button><small>$${p.tkr} &middot; ${deskEsc(p.pos||'')} &middot; ${deskEsc(p.school||'')}</small>${deskStatSpan(p)}${tg.length?'<span class="dk2-tags">'+tg.map(function(t){ return '<i>'+t+'</i>'; }).join('')+'</span>':''}${n&&n.text?`<span class="dk-fnote">${deskEsc(n.text)}</span>`:''}</span>
+      ${yo}<span class="dk-d ${cls}" title="Market (consensus) rank ${m}"><b>${dl}</b><span>MKT #${m}</span></span></li>`;
+  };
+  const nN=Object.keys(notes).length, nT=dk2TierAt(tiers,P.length), nTiers=Object.keys(nT).length;
+  return back+`<div class="dk-acct dk-fhead"><div class="who"><small>MARKET ANALYST${A.official?' &middot; <span class="off">OFFICIAL DSX BOARD</span>':''}</small>${deskEsc(A.name)}</div>
+      <div class="meta">MEMBER SINCE ${deskDay(A.since)} &middot; UPDATED ${deskAgo(bd.updated)}</div><div class="sp"></div>
+      <button type="button" class="dk-btn" data-dk="fcopy">COPY LINK</button></div>
+    ${tabs}<div class="dk-bhead${tabs?'':' solo'}"><h3 class="dk-bname">${deskEsc(bd.name)}</h3>${bd.main?'<span class="dk-maintag" title="The board this analyst is graded on">&#9733; MAIN BOARD</span>':''}
+      <span class="st"><b>${P.length}</b> RANKED${nTiers?' &middot; <b>'+nTiers+'</b> TIERS':''} &middot; <b>${nN}</b> NOTE${nN===1?'':'S'}</span><span class="sp"></span>${cmp?'<span class="st">YOU = YOUR &#9733; MAIN BOARD</span>':''}</div>
+    ${P.length?`<div class="dk-calls"><div><h4>BIGGEST BULL CALLS &middot; HIGHER THAN THE MARKET</h4>${bull.length?bull.map(call).join(''):'<div class="c dk-mute">None</div>'}</div>
+      <div><h4>BIGGEST BEAR CALLS &middot; LOWER THAN THE MARKET</h4>${bear.length?bear.map(call).join(''):'<div class="c dk-mute">None</div>'}</div></div>`:''}
+    ${deskViewSw()}
+    ${DESK.view==='quote'?deskQuote(bd.picks||[], bd.name, cmp?mine.picks:null, tiers):`<section class="dk-pane dk-board dk-fboard${cmp?' cmp':''}"><header><h3>${deskEsc(bd.name).toUpperCase()}</h3><span>READ-ONLY &middot; CLICK A NAME FOR HIS PROSPECTUS</span></header>
+      ${P.length?`<ol class="dk-list">${dk2List(P,tiers,rowFn,true)}</ol>`:'<div class="dk-empty">This board is empty.</div>'}</section>`}
+    ${dk2CmpBar()}`;
+}
+
+/* ---------- PROSPECTUS DRAWER ---------- */
+var DK2_DTABS=[['overview','OVERVIEW'],['stats','STATS'],['log','GAME LOG'],['price','PRICE'],['scouting','SCOUTING'],['talk','MARKET TALK'],['all','EVERYTHING']];
+function deskPopShow(k){ dk2Open(k); }
+function deskPopHide(){ /* the old floating card is gone; the drawer closes only from its own controls */ }
+function dk2Seq(k){
+  var V=deskView();
+  if(V.v==='fboard'){ var F=DESK.fb&&DESK.fb.data; var pk=(F&&F.board&&F.board.picks)||[]; if(pk.indexOf(k)>=0) return {list:pk.filter(function(t){ return deskP(t)&&dk2FltFn()(deskP(t)); }), lab:'THEIR BOARD'}; }
+  var picks=DESK.picks||[];
+  if(V.v==='mine'&&picks.indexOf(k)>=0) return {list:picks.filter(function(t){ return deskP(t)&&dk2FltFn()(deskP(t)); }), lab:'YOUR BOARD'};
+  var on={}; picks.forEach(function(t){ on[t]=1; });
+  return {list:deskPool().filter(function(p){ return !on[p.tkr]&&dk2FltFn()(p); }).sort(function(a,b){ return a.crank-b.crank; }).map(function(p){ return p.tkr; }), lab:'THE MARKET'};
+}
+function dk2Open(k){
+  var p=deskP(k); if(!p) return;
+  var tab=DK2.dr?DK2.dr.tab:'overview';
+  DK2.dr={k:k, tab:tab, note:false, ndraft:null, ntags:null, from:DK2.dr?DK2.dr.from:document.activeElement};
+  var ov=document.getElementById('dk2Dr');
+  if(!ov){ ov=document.createElement('div'); ov.id='dk2Dr'; ov.className='dk2-ov'; document.body.appendChild(ov);
+    ov.innerHTML='<div class="dk2-dr dk" role="dialog" aria-modal="true" aria-labelledby="dk2DrT"><div class="dk2-top" id="dk2Top"></div><div class="dk2-act" id="dk2Act"></div><div class="dk2-tabs" id="dk2Tabs" role="tablist" aria-label="Prospectus sections"></div><div class="dk2-body" id="dk2Body"></div></div>';
+    document.documentElement.classList.add('dk2-open'); }
+  dk2TopPaint(); dk2ActPaint();
+  var body=document.getElementById('dk2Body'); body.scrollTop=0;
+  if(deskPage(p)){
+    var y=window.scrollY;
+    if(CURCLASS!==DESK_YEAR){ CURCLASS=DESK_YEAR; reindex(); try{ renderTape(); }catch(_){} }
+    var real=document.getElementById('main');
+    real.id='dk2MainHold'; body.id='main';
+    try{ player(p); }catch(e){ console.error(e); body.innerHTML='<p class="dk-mute">This prospectus could not be drawn.</p>'; }
+    finally{ body.id='dk2Body'; real.id='main'; }
+    window.scrollTo(0,y);
+    dk2Group(); dk2TabsPaint();
+    if(!DK2.mo){ DK2.mo=new MutationObserver(function(){ clearTimeout(DK2.moT); DK2.moT=setTimeout(function(){ if(DK2.dr){ dk2Group(); dk2TabsPaint(); } },120); }); }
+    DK2.mo.disconnect(); DK2.mo.observe(body,{childList:true,subtree:true});
+  } else {
+    if(DK2.mo) DK2.mo.disconnect();
+    body.innerHTML='<div class="dk2-otc">'+deskPopHTML(k).replace(/<button type="button" class="dk-px"[^>]*>[\s\S]*?<\/button>/,'')+'</div>';
+    document.getElementById('dk2Tabs').innerHTML='<span class="dk-mute">OTC LISTING &middot; NO FULL PROSPECTUS YET</span>';
+  }
+  setTimeout(function(){ var x=document.querySelector('#dk2Dr .dk2-x'); if(x&&!document.querySelector('#dk2Dr :focus')) try{ x.focus({preventScroll:true}); }catch(_){} },30);
+}
+function dk2Close(){
+  if(!DK2.dr) return; var f=DK2.dr.from; DK2.dr=null;
+  if(DK2.mo) DK2.mo.disconnect();
+  var ov=document.getElementById('dk2Dr'); if(ov) ov.remove(); document.documentElement.classList.remove('dk2-open');
+  try{ if(f&&f.isConnected&&f.focus) f.focus({preventScroll:true}); }catch(_){}
+}
+function dk2Grp(t){ t=(t||'').toUpperCase(); if(/^PRICE (CHART|HISTORY)/.test(t)) return 'price'; return typeof ptGroup==='function'?ptGroup(t):'overview'; }
+function dk2Group(){
+  var body=document.getElementById('dk2Body'); if(!body||!DK2.dr) return;
+  var cards=body.querySelectorAll('.card'), n={all:1};
+  cards.forEach(function(c){ if(c.parentElement&&c.parentElement.closest&&c.parentElement.closest('.card')) return; var h=c.querySelector(':scope > h3'), g=h?dk2Grp(((h.firstChild&&h.firstChild.textContent)||h.textContent).trim()):'overview'; c.setAttribute('data-dk2g',g); n[g]=(n[g]||0)+1; });
+  DK2.dr.n=n; if(DK2.dr.tab!=='all'&&!n[DK2.dr.tab]) DK2.dr.tab=n.overview?'overview':'all';
+  body.setAttribute('data-dk2tab',DK2.dr.tab);
+  cards.forEach(function(c){ var g=c.getAttribute('data-dk2g'); if(g) c.classList.toggle('dk2-off', DK2.dr.tab!=='all'&&g!==DK2.dr.tab); });
+}
+function dk2TabsPaint(){
+  var el=document.getElementById('dk2Tabs'); if(!el||!DK2.dr) return; var n=DK2.dr.n||{all:1}, k=DK2.dr.k;
+  var film=(typeof filmList==='function'&&filmList(k))?'<button type="button" class="dk2-film" data-dk2film="'+k+'">&#9654; FILM LAB</button>':'';
+  var html=DK2_DTABS.filter(function(t){ return n[t[0]]; }).map(function(t){ var on=t[0]===DK2.dr.tab; return '<button type="button" role="tab" aria-selected="'+on+'" class="'+(on?'on':'')+'" data-dk2dtab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+film;
+  if(el.getAttribute('data-sig')!==html){ el.setAttribute('data-sig',html); el.innerHTML=html; }
+}
+function dk2TopPaint(){
+  var el=document.getElementById('dk2Top'); if(!el||!DK2.dr) return;
+  var k=DK2.dr.k, p=deskP(k), S=dk2Seq(k), i=S.list.indexOf(k), n=S.list.length;
+  el.innerHTML='<button type="button" class="dk2-nav" data-dk2step="-1"'+(i<=0?' disabled':'')+' aria-label="Previous player">&#9664;</button>'+
+    '<div class="dk2-who" id="dk2DrT"><b>$'+p.tkr+'</b> '+deskEsc(p.name)+'<small>'+(i>=0?(i+1)+' OF '+n+' &middot; '+S.lab:S.lab)+' &middot; &larr; &rarr; KEYS</small></div>'+
+    '<button type="button" class="dk2-nav" data-dk2step="1"'+(i<0||i>=n-1?' disabled':'')+' aria-label="Next player">&#9654;</button>'+
+    (deskPage(p)?'<button type="button" class="dk-btn" data-dkpfull="'+k+'">FULL PAGE</button>':'')+
+    '<button type="button" class="dk2-x" data-dk2="close" aria-label="Close the prospectus">&times;</button>';
+}
+function dk2ActPaint(){
+  var el=document.getElementById('dk2Act'); if(!el||!DK2.dr) return;
+  var k=DK2.dr.k, p=deskP(k), V=deskView(), mine=V.v==='mine'&&DESK.me&&DESK.me.user&&DESK.me.user.name&&DESK.boards, open=deskOpen();
+  var h='';
+  if(V.v==='fboard'){ var F=DESK.fb&&DESK.fb.data, pk=(F&&F.board&&F.board.picks)||[], r=pk.indexOf(k), nt=F&&F.notes&&F.notes[k];
+    h+='<span class="dk2-rk">'+(r>=0?'THEIR <b>#'+(r+1)+'</b> &middot; ':'')+'MKT <b>#'+p.crank+'</b></span>';
+    if(nt) h+='<div class="dk2-dnote"><i>'+deskEsc(F.analyst.name).toUpperCase()+'&rsquo;S NOTE</i>'+((nt.tags||[]).length?'<span class="dk2-tags">'+nt.tags.map(function(t){ return '<i>'+t+'</i>'; }).join('')+'</span>':'')+(nt.text?'<p>'+deskEsc(nt.text)+'</p>':'')+'</div>';
+  } else if(mine){
+    var picks=DESK.picks||[], i=picks.indexOf(k), w=dk2Watch(k), nt2=DESK.notes[k];
+    h+='<span class="dk2-rk">'+(i>=0?'YOUR <b>#'+(i+1)+'</b> &middot; ':'NOT ON YOUR BOARD &middot; ')+'MKT <b>#'+p.crank+'</b>'+(i>=0?' <span class="dk-d '+(p.crank-(i+1)>0?'up':p.crank-(i+1)<0?'dn':'eq')+'">'+(p.crank-(i+1)>0?'+':'')+(p.crank-(i+1)===0?'EVEN':p.crank-(i+1))+'</span>':'')+'</span>';
+    if(open){
+      if(i>=0) h+='<button type="button" class="dk-ic" data-dk2dmv="-1"'+(i===0?' disabled':'')+' aria-label="Move up">&#9650;</button><button type="button" class="dk-ic" data-dk2dmv="1"'+(i===picks.length-1?' disabled':'')+' aria-label="Move down">&#9660;</button><button type="button" class="dk-btn" data-dk2="drm">REMOVE</button>';
+      else h+='<button type="button" class="dk-btn prim" data-dk2="dadd">+ ADD TO MY BOARD</button>';
+      h+='<button type="button" class="dk-btn dk2-tg'+(w?' on':'')+'" data-dk2w="'+k+'" aria-pressed="'+w+'">&#9873; '+(w?'WATCHING':'WATCH')+'</button>';
+    }
+    h+='<button type="button" class="dk-btn dk2-tg'+(DK2.dr.note?' on':'')+'" data-dk2="dnote">&#9998; '+(nt2?'YOUR NOTE':'ADD NOTE')+'</button>';
+    if(DK2.dr.note){
+      if(DK2.dr.ndraft==null){ DK2.dr.ndraft=(nt2&&nt2.text)||''; DK2.dr.ntags=((nt2&&nt2.tags)||[]).slice(); }
+      h+='<form class="dk2-dnoteed" id="dk2NoteForm" autocomplete="off"><div class="dk2-tagpick">'+DK2_TAGS.map(function(t){ var on=DK2.dr.ntags.indexOf(t)>=0; return '<button type="button" class="'+(on?'on':'')+'" data-dk2dtag="'+t+'" aria-pressed="'+on+'">'+t+'</button>'; }).join('')+'</div>'+
+        '<textarea id="dk2NoteTa" maxlength="600" rows="3" placeholder="What you see in him.">'+deskEsc(DK2.dr.ndraft)+'</textarea><div class="dk-notebar">'+(DK2.dr.nerr?'<span class="dk-err">'+deskEsc(DK2.dr.nerr)+'</span>':'')+'<span class="sp"></span><button type="submit" class="dk-btn prim">'+(DK2.dr.nbusy?'SAVING&hellip;':'SAVE NOTE')+'</button></div></form>';
+    } else if(nt2) h+='<div class="dk2-dnote">'+((nt2.tags||[]).length?'<span class="dk2-tags">'+nt2.tags.map(function(t){ return '<i>'+t+'</i>'; }).join('')+'</span>':'')+(nt2.text?'<p>'+deskEsc(nt2.text)+'</p>':'')+'</div>';
+  } else h+='<span class="dk2-rk">MKT <b>#'+p.crank+'</b></span>';
+  var sel=DK2.sel.indexOf(k)>=0;
+  h+='<button type="button" class="dk-btn dk2-tg'+(sel?' on':'')+'" data-dk2ck="'+k+'" aria-pressed="'+sel+'">&#8644; '+(sel?'IN COMPARE':'COMPARE')+'</button>';
+  el.innerHTML=h;
+}
+function dk2Step(dir){ if(!DK2.dr) return; var S=dk2Seq(DK2.dr.k), i=S.list.indexOf(DK2.dr.k), j=i+dir; if(i<0||j<0||j>=S.list.length) return; dk2Open(S.list[j]); }
+function deskClearHash(){ dk2Close(); try{ if(/^#desk/.test(location.hash)) history.replaceState(history.state,'',location.pathname+location.search); }catch(_){} }
+
+/* ---------- events ---------- */
+/* a player leaves position i: breaks below him move up one; a break pushed to the very top disappears */
+function dk2ShiftTiers(i){ if(i<0) return; var m=dk2Meta(); m.tiers.forEach(function(x){ if(x.at>i){ x.at--; if(x.at===0) x.drop=1; } }); m.tiers=m.tiers.filter(function(x){ return !x.drop; }); }
+function dk2Changed(){ deskChanged(); dk2ActPaint(); dk2TopPaint(); }
+/* capture: runs before the original desk handlers (tier bookkeeping when a player is removed, note tags) */
+document.addEventListener('click',function(ev){
+  var t=ev.target; if(!t.closest||currentRouteKey!=='DESK') return;
+  var rm=t.closest('[data-dkrm]');
+  if(rm&&deskOpen()){ dk2ShiftTiers((DESK.picks||[]).indexOf(rm.dataset.dkrm)); }
+  if(t.closest('[data-dk="notedel"]')) DK2.ntags=[];
+  var cl=t.closest('[data-dk="clear"]'); if(cl&&DESK.arm==='clear'){ dk2Meta().tiers=[]; }
+  var nb=t.closest('[data-dknote]'); if(nb){ var k=nb.dataset.dknote; if(DESK.noteOpen!==k) DK2.ntags=((DESK.notes[k]||{}).tags||[]).slice(); }
+},true);
+document.addEventListener('click',function(ev){
+  var t=ev.target; if(!t.closest) return;
+  var inDr=!!t.closest('#dk2Dr');
+  if(currentRouteKey!=='DESK'&&!inDr) return;
+  if(t.id==='dk2Dr'){ dk2Close(); return; }
+  var b;
+  if((b=t.closest('[data-dk2]'))){ var a=b.dataset.dk2;
+    if(a==='close'){ dk2Close(); return; }
+    if(a==='watchonly'){ DK2.flt.watch=!DK2.flt.watch; deskKeep(); return; }
+    if(a==='fclear'){ DK2.flt={pos:'',min:0,watch:false,tag:''}; deskKeep(); return; }
+    if(a==='cmp'){ DK2.cmp=!DK2.cmp; if(!DK2.cmp) DK2.sel=[]; deskKeep(); return; }
+    if(a==='cmpgo'){ dk2CmpGo(); return; }
+    if(a==='hist'){ DK2.histOpen=!DK2.histOpen; if(DK2.histOpen) dk2LoadHist(DESK.slot,true).then(function(){ deskKeep(); }); deskKeep(); return; }
+    if(a==='tcancel'){ DK2.tierEdit=null; deskKeep(); return; }
+    if(a==='dnote'){ if(!DK2.dr) return; DK2.dr.note=!DK2.dr.note; DK2.dr.ndraft=null; DK2.dr.nerr=''; dk2ActPaint(); if(DK2.dr.note){ var ta=document.getElementById('dk2NoteTa'); if(ta) ta.focus(); } return; }
+    if(a==='dadd'&&DK2.dr&&deskOpen()){ if(DESK.picks.indexOf(DK2.dr.k)<0) DESK.picks.push(DK2.dr.k); dk2Changed(); return; }
+    if(a==='drm'&&DK2.dr&&deskOpen()){ var i=DESK.picks.indexOf(DK2.dr.k); if(i>=0){ dk2ShiftTiers(i); DESK.picks.splice(i,1); dk2Changed(); } return; }
+    return; }
+  if((b=t.closest('[data-dk2step]'))){ dk2Step(+b.dataset.dk2step); return; }
+  if((b=t.closest('[data-dk2dtab]'))){ DK2.dr.tab=b.dataset.dk2dtab; dk2Group(); dk2TabsPaint(); document.getElementById('dk2Body').scrollTop=0; return; }
+  if((b=t.closest('[data-dk2film]'))){ if(typeof openFilm==='function') openFilm(b.dataset.dk2film); return; }
+  if((b=t.closest('[data-dkpfull]'))&&inDr){ var kk=b.dataset.dkpfull; dk2Close(); deskOpenPage(kk,false); return; }
+  if((b=t.closest('[data-dk2dmv]'))&&DK2.dr&&deskOpen()){ var i2=DESK.picks.indexOf(DK2.dr.k), j=i2+(+b.dataset.dk2dmv); if(i2<0||j<0||j>=DESK.picks.length) return; var x=DESK.picks[i2]; DESK.picks[i2]=DESK.picks[j]; DESK.picks[j]=x; dk2Changed(); return; }
+  if((b=t.closest('[data-dk2dtag]'))&&DK2.dr){ var g=b.dataset.dk2dtag, L=DK2.dr.ntags, ix=L.indexOf(g); var ta2=document.getElementById('dk2NoteTa'); if(ta2) DK2.dr.ndraft=ta2.value; if(ix>=0) L.splice(ix,1); else if(L.length<5) L.push(g); dk2ActPaint(); return; }
+  if((b=t.closest('[data-dk2ck]'))){ var ck=b.dataset.dk2ck, si=DK2.sel.indexOf(ck); if(si>=0) DK2.sel.splice(si,1); else if(DK2.sel.length<4) DK2.sel.push(ck); if(DK2.sel.length) DK2.cmp=true; deskKeep(); dk2ActPaint(); return; }
+  if((b=t.closest('[data-dk2w]'))&&deskOpen()){ var wk=b.dataset.dk2w, W=dk2Meta().watch, wi=W.indexOf(wk); if(wi>=0) W.splice(wi,1); else W.push(wk); dk2Changed(); return; }
+  if((b=t.closest('[data-dk2ntag]'))){ var nt=b.dataset.dk2ntag, NL=DK2.ntags, ni=NL.indexOf(nt); if(ni>=0) NL.splice(ni,1); else if(NL.length<5) NL.push(nt); deskKeep(); return; }
+  if(!deskOpen()) return;
+  if((b=t.closest('[data-dk2tadd]'))){ var at=+b.dataset.dk2tadd, M=dk2Meta(); if(!M.tiers.some(function(x){ return x.at===at; })) M.tiers.push({at:at,name:''}); deskChanged(); return; }
+  if((b=t.closest('[data-dk2trm]'))){ var at2=+b.dataset.dk2trm, M2=dk2Meta(); M2.tiers=M2.tiers.filter(function(x){ return x.at!==at2; }); deskChanged(); return; }
+  if((b=t.closest('[data-dk2tren]'))){ DK2.tierEdit=+b.dataset.dk2tren; deskKeep(); var ti=document.getElementById('dk2TierName'); if(ti){ ti.focus(); ti.select(); } return; }
+});
+document.addEventListener('submit',function(ev){
+  var f=ev.target; if(!f) return;
+  if(f.id==='dk2TierForm'){ ev.preventDefault(); var at=+f.getAttribute('data-at'), v=(document.getElementById('dk2TierName')||{}).value||'', M=dk2Meta(); v=v.trim().replace(/\s+/g,' ').slice(0,30);
+    if(v&&!/^[A-Za-z0-9][A-Za-z0-9 .,'&#()\/!?+_-]{0,29}$/.test(v)){ alertless(); return; }
+    var t=M.tiers.filter(function(x){ return x.at===at; })[0]; if(t) t.name=v; else M.tiers.push({at:at,name:v}); DK2.tierEdit=null; deskChanged(); return; }
+  if(f.id==='dk2NoteForm'&&DK2.dr){ ev.preventDefault(); var k=DK2.dr.k, ta=document.getElementById('dk2NoteTa'), text=ta?ta.value:''; DK2.dr.nbusy=true; DK2.dr.nerr=''; DK2.dr.ndraft=text; dk2ActPaint();
+    dk2SaveNote(k,text,DK2.dr.ntags.slice()).then(function(){ if(DK2.dr&&DK2.dr.k===k){ DK2.dr.note=false; DK2.dr.ndraft=null; } })
+      .catch(function(e){ if(DK2.dr) DK2.dr.nerr=e.message||'That note did not save.'; })
+      .then(function(){ if(DK2.dr) DK2.dr.nbusy=false; dk2ActPaint(); deskKeep(); }); return; }
+  function alertless(){ var i=document.getElementById('dk2TierName'); if(i){ i.setCustomValidity('Letters, numbers and simple punctuation, up to 30.'); i.reportValidity(); setTimeout(function(){ i.setCustomValidity(''); },2000); } }
+});
+document.addEventListener('change',function(ev){
+  var t=ev.target; if(!t||currentRouteKey!=='DESK') return;
+  if(t.id==='dk2Sv'){ DK2.sv=t.value; try{ localStorage.setItem('dsx_desk_sv',DK2.sv); }catch(_){} DESK.qs.src=DK2.sv==='pre'?'pre':'season'; deskKeep(); return; }
+  if(t.id==='dk2Pos'){ DK2.flt.pos=t.value; deskKeep(); return; }
+  if(t.id==='dk2Min'){ DK2.flt.min=+t.value; deskKeep(); return; }
+  if(t.id==='dk2Tag'){ DK2.flt.tag=t.value; deskKeep(); return; }
+  if(t.id==='dk2HistDay'){ DK2.histDay=t.value; deskKeep(); return; }
+});
+document.addEventListener('input',function(ev){ if(ev.target&&ev.target.id==='dk2NoteTa'&&DK2.dr) DK2.dr.ndraft=ev.target.value; });
+window.addEventListener('keydown',function(e){
+  if(!DK2.dr) return;
+  if(e.key==='Escape'){ if(document.getElementById('filmLab')&&document.getElementById('filmLab').offsetParent) return; e.preventDefault(); e.stopImmediatePropagation(); dk2Close(); return; }
+  var tg=e.target&&e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT') return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); e.stopImmediatePropagation(); dk2Step(e.key==='ArrowRight'?1:-1); }
+},true);
+/* drag: tier breaks travel with the list (called from the original drag code) */
+function dk2DragDone(kids){
+  var M=dk2Meta(), names={}; M.tiers.forEach(function(x){ names[x.at]=x.name||''; });
+  var picks=[], tiers=[], seen={};
+  kids.forEach(function(r){ if(r.dataset.tier!=null){ var old=+r.dataset.tier, at=old===0?0:picks.length, nm=names[old]||'';
+      if(seen[at]==null){ seen[at]=tiers.length; tiers.push({at:at,name:nm}); } else if(nm&&!tiers[seen[at]].name) tiers[seen[at]].name=nm; }   /* two breaks with nobody between them merge; a named one keeps its name */
+    else if(r.dataset.tkr) picks.push(r.dataset.tkr); });
+  DESK.picks=picks; M.tiers=tiers; return true;
+}
+/*DESK2-END*/
 /*DESK-JS-END*/
 </script>
 <script>/*DEEPLINK-JS-START*/
