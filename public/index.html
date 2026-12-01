@@ -2103,6 +2103,83 @@ td.lv .lvtags .lvt{margin-left:0}
 .pf-short{display:none}@media (max-width:640px){#pfBtn .pf-full{display:none}#pfBtn .pf-short{display:inline}}
 .pf-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.pf-tabs button{background:transparent;border:1px solid var(--amber-d);color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:8px 14px;cursor:pointer}.pf-tabs button[aria-pressed="true"]{background:var(--amber);color:#14100A;font-weight:700}
 /*PF-CSS-END*/
+/*TRADE-CSS-START*/
+/* Dec 1 2026: trade ticket, charts, portfolio account header, leagues */
+.ch{position:relative}.ch-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;min-height:28px}
+.ch-px{font-family:var(--cond);font-size:26px;font-weight:700;color:var(--ink);line-height:1}.ch-ch{font-family:var(--mono);font-size:12px}.ch-ch.up{color:var(--up)}.ch-ch.down{color:var(--down)}
+.ch-dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--lbl)}
+.ch-plot{position:relative}.ch-svg{display:block;width:100%;height:170px;cursor:crosshair;touch-action:pan-y}
+.ch-area.up{fill:rgba(47,174,114,.10)}.ch-area.down{fill:rgba(255,71,87,.10)}
+.ch-ipo{stroke:rgba(224,178,74,.7);stroke-width:1;stroke-dasharray:5 5}.ch-x{stroke:var(--mute);stroke-width:1}
+.ch-dot{position:absolute;width:9px;height:9px;border-radius:50%;margin:-4.5px 0 0 -4.5px;pointer-events:none;box-shadow:0 0 0 3px rgba(0,0,0,.5)}
+.ch-leg{font-size:9.5px;letter-spacing:.12em;color:var(--mute);margin-top:4px}.ch-leg i{display:inline-block;width:22px;border-top:1px dashed rgba(224,178,74,.7);vertical-align:middle;margin-right:7px}
+.ch-empty{color:var(--mute);font-size:12px;padding:30px 0;text-align:center;border:1px dashed var(--line2)}
+.ch-rg{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.ch-rg button{background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;padding:5px 11px;cursor:pointer;min-height:30px}
+.ch-rg button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:var(--amber-g)}.ch-rg button:hover{color:var(--ink)}
+/* portfolio */
+.pf-acct{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);padding:14px;margin:12px 0 4px}
+.pf-av i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--lbl)}.pf-av b{display:block;font-family:var(--cond);font-size:34px;color:var(--ink);margin:4px 0 6px}
+.pf-av span{display:block;font-size:12px;margin-top:3px}.pf-av .up{color:var(--up)}.pf-av .down{color:var(--down)}.pf-av .mut{color:var(--mute)}
+.pf-row{cursor:pointer}.pf-row:hover td{background:rgba(224,178,74,.05)}.pf-tb td.al{min-width:0}
+.pf-trade{background:transparent;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:6px 12px;cursor:pointer;min-height:30px}.pf-trade:hover{background:var(--amber);color:#14100A}
+.pf-own,.pf-shtag{display:inline-block;font-size:8.5px;letter-spacing:.12em;padding:1px 5px;border:1px solid var(--up);color:var(--up);vertical-align:2px}
+.pf-shtag{border-color:var(--down);color:var(--down)}.pf-warn{color:var(--down)}
+@media (max-width:700px){.pf-acct{grid-template-columns:1fr}.pf-av b{font-size:30px}}
+/* trade ticket */
+html.tk-open{overflow:hidden}
+.tk-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,4,6,.72);display:flex;justify-content:flex-end}
+.tk{position:relative;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-left:1px solid var(--amber-d);padding:18px 18px 26px;box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+.tk-x{position:absolute;top:8px;right:8px;width:38px;height:38px;background:transparent;border:1px solid var(--line2);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}
+.tk-hd{padding-right:44px}.tk-t{font-family:var(--cond);font-size:20px;color:var(--ink)}.tk-t b{color:var(--amber);margin-right:6px}
+.tk-m{font-size:10px;letter-spacing:.1em;color:var(--lbl);margin:4px 0 6px}
+.tk-page{background:transparent;border:none;color:var(--amber);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tk-px{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 2px}.tk-px b{font-family:var(--cond);font-size:38px;color:var(--ink);line-height:1}.tk-px span{font-size:12px}.tk-px .up{color:var(--up)}.tk-px .down{color:var(--down)}.tk-px .mut{color:var(--mute)}
+.tk-chart{margin:8px 0 12px}.tk-chart .ch-px{font-size:18px}.tk-chart .ch:not(.hov) .ch-px{display:none}
+.tk-pos{border:1px solid var(--line2);padding:9px 11px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}.tk-pos i{flex-basis:100%;font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--lbl)}
+.tk-pos .up{color:var(--up)}.tk-pos .down{color:var(--down)}.tk-pos small{flex-basis:100%;color:var(--mute);font-size:10.5px;line-height:1.45}
+.tk-sides{display:flex;gap:6px;margin-bottom:10px}.tk-sides button{flex:1;background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;padding:10px 0;cursor:pointer;min-height:42px}
+.tk-sides button[aria-pressed="true"].s-buy,.tk-sides button[aria-pressed="true"].s-cover{background:var(--up);border-color:var(--up);color:#06130C}
+.tk-sides button[aria-pressed="true"].s-sell,.tk-sides button[aria-pressed="true"].s-short{background:var(--down);border-color:var(--down);color:#1A0507}
+.tk-amt{display:flex;align-items:center;gap:8px;border:1px solid var(--amber-d);padding:6px 10px;background:var(--bg)}.tk-amt span{font-size:9.5px;letter-spacing:.14em;color:var(--lbl);flex:0 0 auto}
+.tk-amt i{font-style:normal;font-family:var(--cond);font-size:26px;color:var(--mute)}.tk-amt input{flex:1;min-width:0;background:transparent;border:none;color:var(--ink);font-family:var(--cond);font-size:28px;text-align:right;padding:4px 0}.tk-amt input:focus{outline:none}.tk-amt:focus-within{border-color:var(--amber)}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.tk-chips button{background:transparent;border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:11px;padding:7px 10px;cursor:pointer;min-height:34px}.tk-chips button:hover:not(:disabled){border-color:var(--amber);color:var(--amber)}.tk-chips button:disabled{opacity:.35;cursor:default}
+.tk-est{font-size:11.5px;color:var(--lbl-g);min-height:18px;margin:2px 0 8px}
+.tk-err{color:var(--down);font-size:12px;line-height:1.45;margin:0 0 9px}.tk-ok{color:var(--up);font-size:12px;line-height:1.45;margin:0 0 9px}
+.tk-go{width:100%;border:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;padding:14px 10px;cursor:pointer;min-height:48px}
+.tk-go.s-buy,.tk-go.s-cover{background:var(--up);color:#06130C}.tk-go.s-sell,.tk-go.s-short{background:var(--down);color:#1A0507}.tk-go[aria-disabled="true"]{opacity:.45}
+.tk-fine{font-size:10.5px;color:var(--mute);line-height:1.5;margin:10px 0 0}
+@media (max-width:640px){.tk-ov{align-items:flex-end}.tk{width:100%;height:auto;max-height:94vh;border-left:none;border-top:1px solid var(--amber-d)}.tk-px b{font-size:32px}}
+/* prospect page */
+.pch-card .pch{padding:4px 2px 2px}.pch-trade{margin-top:12px;background:var(--amber-g);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;padding:9px 14px;cursor:pointer;min-height:38px}.pch-trade:hover{background:var(--amber);color:#14100A}
+.tradebtn{display:inline-flex;align-items:center;justify-content:center;margin-left:8px;background:transparent;border:1.5px solid var(--up);color:var(--up);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;padding:9px 14px;cursor:pointer;min-height:38px;align-self:center}.tradebtn:hover{background:var(--up);color:#06130C}
+/* leagues */
+.lg-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lg-card{text-align:left;background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:12px 14px;cursor:pointer;font-family:var(--mono)}.lg-card:hover{border-color:var(--amber)}
+.lg-card b{display:block;font-family:var(--cond);font-size:17px;color:var(--amber);margin-bottom:4px}.lg-card span{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--lbl);margin-top:2px}
+.lg-forms{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;margin-top:16px}@media (max-width:760px){.lg-forms{grid-template-columns:1fr}}
+.lg-box{background:var(--panel);border:1px solid var(--line);padding:4px 14px 14px;margin:10px 0}.lg-box .pf-h{margin-top:12px}
+.lg-f{display:block;margin:0 0 10px}.lg-f>span{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--lbl);margin-bottom:5px}
+.lg-f input{width:100%;max-width:340px;background:var(--bg);color:var(--ink);border:1px solid var(--line2);font-family:var(--mono);font-size:13px;padding:8px 10px}
+.lg-yrs{display:flex;flex-wrap:wrap;gap:6px 12px}.lg-yr{font-size:12px;color:var(--ink);cursor:pointer;white-space:nowrap}.lg-yr input{accent-color:var(--amber)}
+.lg-yrs-edit{margin:14px 0;font-size:10px;letter-spacing:.12em;color:var(--lbl);align-items:center}
+.lg-btn{background:var(--amber);color:#14100A;border:none;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;padding:10px 16px;cursor:pointer;min-height:40px}.lg-btn:disabled{opacity:.5}
+.lg-mini{background:transparent;border:1px solid var(--amber-d);color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:6px 10px;cursor:pointer;min-height:30px}.lg-mini:hover:not(:disabled){background:var(--amber-g)}.lg-mini:disabled{opacity:.4}
+.lg-danger{border-color:rgba(255,71,87,.5);color:var(--down)}
+.lg-hd h2{font-family:var(--cond);font-size:26px;color:var(--amber);margin:12px 0 4px}.lg-meta{font-size:10.5px;letter-spacing:.1em;color:var(--lbl)}.lg-inv{margin:8px 0 4px;font-size:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lg-inv b{color:var(--gold);letter-spacing:.2em;font-size:15px}
+.lg-tabs{margin-top:14px}.lg-sort{font-size:9.5px;letter-spacing:.14em;color:var(--lbl);margin:0 0 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lg-sort button{background:transparent;border:1px solid var(--line2);color:var(--mute);font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:5px 9px;cursor:pointer}.lg-sort button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber)}
+.lg-team{cursor:pointer}.lg-team:hover td{background:rgba(224,178,74,.05)}.lg-team.mine td.pl b{color:var(--gold)}.lg-best{white-space:normal!important;max-width:220px}
+.lg-det>td{background:var(--bg);padding:10px!important;text-align:left!important}.lg-ros{background:var(--panel)}.lg-ros sup{color:var(--mute);margin-left:2px}
+.lg-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lg-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 6px}
+.lg-inl{display:flex;gap:6px}.lg-inl input,.lg-renf input{background:var(--bg);color:var(--ink);border:1px solid var(--line2);font-family:var(--mono);font-size:12px;padding:6px 8px;min-width:0;width:200px}
+.lg-renf{display:flex;gap:6px;align-items:center}
+.lg-ok{color:var(--up)}
+.lg-edit .lg-picked{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.lg-chip{background:var(--amber-g);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11px;padding:5px 9px;cursor:pointer}
+.lg-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:5px;max-height:380px;overflow-y:auto;border:1px solid var(--line);padding:6px;background:var(--bg)}
+.lg-pp{text-align:left;background:var(--panel);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:12px;padding:7px 9px;cursor:pointer}.lg-pp small{display:block;color:var(--mute);font-size:9.5px;margin-top:2px}
+.lg-pp.on{border-color:var(--up);background:rgba(47,174,114,.12)}.lg-pp:disabled{opacity:.4;cursor:default}
+/*TRADE-CSS-END*/
 /*NL-CSS-START*/
 .nl-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:0}
 .nl-form input[type=email]{flex:1 1 220px;min-width:0;max-width:360px;background:#0A0C11;color:var(--ink);border:1px solid var(--line2);font-family:var(--mono);font-size:13px;padding:9px 11px;border-radius:0}
@@ -2415,7 +2492,7 @@ function tapeTog(force){
 /*TAPETOG-JS-END*/
 /*JUMP-JS-START*/
 /* prospectus quick-jump buttons: one per section that exists on this page (filled after every redraw of #main) */
-var JUMPS=[['SEASON',/^CURRENT SEASON/],['GAME LOG',/^GAME LOG/],['PRICE',/^PRICE HISTORY/],['STATS',/^(ADVANCED STATS|PRE-DRAFT STAT LINE)/],['SHOT PROFILE',/^SHOT PROFILE/],
+var JUMPS=[['SEASON',/^CURRENT SEASON/],['GAME LOG',/^GAME LOG/],['CHART',/^PRICE CHART/],['PRICE',/^PRICE HISTORY/],['STATS',/^(ADVANCED STATS|PRE-DRAFT STAT LINE)/],['SHOT PROFILE',/^SHOT PROFILE/],
   ['COMPS',/^COMPARABLE IPO/],['CAREER',/^ROOKIE SEASON/],['BOARDS',/COVERAGE$/],['SCOUTING',/^SCOUTING REPORT/]];
 function jumpTarget(i){
   var hs=document.querySelectorAll('#main .card > h3');
@@ -2533,6 +2610,51 @@ function phCard(p){
   return `<div class="card" data-ph="${p.tkr}">${phInner(p)}</div>`;
 }
 /*PHIST-JS-END*/
+/*PCH-JS-START*/
+/* ================= PRICE CHART on prospect pages + TRADE button (Dec 1 2026) ==================
+   A Robinhood-style adjustable chart right under the price: 1W / 1M / SEASON from the daily stored
+   live prices (dsx-live /hist/<year>.json), and CAREER = IPO -> every priced season -> live (the
+   PRICE HISTORY card's steps). Hover or drag on the line to read any day. Prices are unchanged. */
+var PCH={rg:{}};
+function pchRanges(p){ var r=['1W','1M','SEASON']; if(!(typeof CM==='function'&&CM().predraft)&&typeof phSteps==='function'&&!p.watch) r.push('CAREER'); return r; }
+function pchCard(p){
+  if(!p||p.watch||!p.tkr||!window.DSXC) return '';
+  var y=CURCLASS, tk=p.tkr;
+  setTimeout(function(){ pchMount(y,p); },0);
+  var trade=pchTradeOk(y,p)?'<button type="button" class="pch-trade" onclick="pfTrade(\''+y+'\',\''+tk+'\')">TRADE '+tk+' IN YOUR PORTFOLIO &rarr;</button>':'';
+  return '<div class="card pch-card" data-pch="'+tk+'"><h3>PRICE CHART <em>DAILY LIVE PRICE &middot; HOVER OR DRAG TO READ ANY DAY</em></h3><div class="pch"><div class="ch" data-pchbox="'+y+'/'+tk+'"><div class="ch-empty">Loading the price chart&hellip;</div></div><div class="pch-rg"></div></div>'+trade+'</div>';
+}
+function pchTradeOk(y,p){ return !!(p&&p.tkr&&p.price>0&&CLASSES[y]&&CLASSES[y].top&&CLASSES[y].top.indexOf(p)>=0&&typeof pfTrade==='function'); }
+function tradeBtn(p){ var y=CURCLASS; if(!pchTradeOk(y,p)) return ''; return '<button type="button" class="tradebtn" onclick="pfTrade(\''+y+'\',\''+p.tkr+'\')" title="Buy, sell or short '+p.tkr+' in your portfolio"><span>TRADE</span></button>'; }
+function pchPts(y,p,rg){
+  if(rg==='CAREER'){
+    var st=[]; try{ st=phSteps(p)||[]; }catch(e){ st=[]; }
+    return st.filter(function(s){ return s&&s.v!=null&&!s.gap; }).map(function(s){ return {p:s.v,l:(s.l||'').replace(/&middot;/g,'·').replace(/<[^>]+>/g,''),r:s.rk||null}; });
+  }
+  return DSXC.cut(DSXH.series(y,p.tkr),rg);
+}
+function pchMount(y,p){
+  var box=document.querySelector('[data-pchbox="'+y+'/'+p.tkr+'"]'); if(!box) return;
+  DSXH.get(y).then(function(){
+    var box2=document.querySelector('[data-pchbox="'+y+'/'+p.tkr+'"]'); if(!box2||CURCLASS!==y) return;
+    var key=y+'/'+p.tkr, rgs=pchRanges(p), daily=DSXH.series(y,p.tkr);
+    var rg=PCH.rg[key]||PCH.rg._last||(daily.length>=2?'1M':(rgs.indexOf('CAREER')>=0?'CAREER':'1M'));
+    if(rgs.indexOf(rg)<0) rg=rgs[0];
+    var bar=box2.parentNode.querySelector('.pch-rg'); if(bar) bar.innerHTML=DSXC.bar(rgs,rg,'data-pchrg');
+    var pts=pchPts(y,p,rg);
+    DSXC.draw(box2,pts,{ipo:(rg==='CAREER'||!(p.price>0))?null:p.price,name:p.name,
+      empty:DSXH.has(y)?(rg==='CAREER'?'No priced seasons yet.':'No live price for '+p.name+' this season yet (no games).'):'The daily price chart is not available right now.'});
+    box2.setAttribute('data-pchrgnow',rg);
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-pchrg]'); if(!b) return;
+  var card=b.closest('[data-pch]'); if(!card) return; var box=card.querySelector('[data-pchbox]'); if(!box) return;
+  var yk=box.getAttribute('data-pchbox').split('/'), y=yk[0], tk=yk[1];
+  var p=(CLASSES[y]&&CLASSES[y].top||[]).concat(CLASSES[y]&&CLASSES[y].otc||[]).filter(function(x){ return x.tkr===tk; })[0]; if(!p) return;
+  PCH.rg[y+'/'+tk]=b.getAttribute('data-pchrg'); PCH.rg._last=b.getAttribute('data-pchrg'); pchMount(y,p);
+});
+/*PCH-JS-END*/
 /*PTABS-JS-START*/
 /* prospect page tabs. EVERYTHING = the whole page as before (default). Other tabs show a group of the same cards.
    Cards are grouped by their heading text on every pass (cards that fill in late, like NBA ADVANCED, are regrouped when their heading arrives);
@@ -3667,7 +3789,7 @@ function player(p){
     :NORATE()?'':`<div class="rate"><div class="r ${p.rating>=4?'up':p.rating<=2?'down':''}">${RATE[p.rating]}</div>
       <div class="bars">${[1,2,3,4,5].map(k=>`<i class="${k<=p.rating?'f':''}"></i>`).join('')}</div>
       <div class="l">MODEL RATING</div></div>`}
-    ${typeof filmBtn==='function'?filmBtn(p):''}</div><!--/qact-->
+    ${typeof filmBtn==='function'?filmBtn(p):''}${typeof tradeBtn==='function'?tradeBtn(p):''}</div><!--/qact-->
     <div class="jumpbar" aria-label="Jump to a section"></div>
     ${HASS(p)?`<div class="qpx settled">
       <div class="chain">${[{l:'IPO',v:px(p)}].concat(p.seasons.map((S,si)=>
@@ -3683,6 +3805,7 @@ function player(p){
     ${p.watch?'':LV.box(p)}
   </div>
   <p class="tagline">${p.tag}</p>
+${typeof pchCard==='function'?pchCard(p):''}
 
 ${CM().predraft ? `
   <div class="card" data-cs="${p.tkr}">${csInner(p)}</div>
@@ -8811,6 +8934,14 @@ setTimeout(function(){ try{ mhDot(); setInterval(()=>{ if(!document.hidden && cu
    Actions: 'BELL' | 'OPEN' | 'UNI' | 'FIND' | 'CMP' | 'TOUR' | 'CLASS:2027' (any class year).
    The top-bar button shows a dot until a visitor opens the page after the newest entry (per-browser only). */
 const WN_LOG=[
+ {d:'2026-12-01',tag:'NEW FEATURE',t:'Trade any player from a ticket, with daily price charts',
+  b:'Click any player in the Portfolio Builder, or the new <b>TRADE</b> button on a prospect page, to open a trade ticket: today&rsquo;s move, a daily price chart you can scrub, and buy or sell <b>any dollar amount</b>. Your account value has its own chart now, and every prospect page opens with a <b>PRICE CHART</b> (one week, one month, this season, or his whole career).'},
+ {d:'2026-12-01',tag:'NEW FEATURE',t:'Short selling in the Portfolio Builder',
+  b:'Think a player is overpriced? <b>Short him</b> from the trade ticket. A short makes money when his price falls and closes automatically if the price doubles from your short price. A player already at the $1,000 top of his class can&rsquo;t be shorted, since his price can&rsquo;t go any higher.'},
+ {d:'2026-12-01',tag:'NEW FEATURE',t:'Leagues: score the rookie drafts you held with friends',
+  b:'The Portfolio Builder&rsquo;s new <b>LEAGUES</b> tab lets a group of friends enter the rookie drafts they really held, one tab per draft class. Every roster is priced from the IPO price to the price now on real results, with standings by value and by return. Sign in, create a league, and send your friends the invite link.'},
+ {d:'2026-11-24',tag:'NEW FEATURE',t:'Sign up for the free DSX newsletter',
+  b:'A newsletter signup now sits at the bottom of every page: enter your email to get Draft Stock Exchange updates in your inbox. It is free, with no paywall, and you can unsubscribe any time. On the Closing Bell the signup appears as a card just above the fine print.'},
  {d:'2026-11-24',tag:'GAME LOGS',t:'Game logs now show the newest game first',
   b:'The Game Log table on every prospect page now lists the most recent game at the top, so last night&rsquo;s box score is the first row you see. The per-game average row sits right under the column headers and stays in view while you scroll. Postseason games (play-in, playoffs, conference and NCAA tournaments) sit above the regular season. The points-by-game chart above the table still runs oldest to newest, left to right.'},
  {d:'2026-11-23',tag:'PROSPECT PAGES',t:'Price history, season by season, on every prospect page',
@@ -9882,17 +10013,226 @@ document.addEventListener('click',function(ev){
     const t=navParse(location.hash);
     if(t && !(t.k==='MKT' && t.c===CURCLASS && currentRouteKey==='MKT')) navGo(t);
     const k=currentRouteKey;
-    history.replaceState(navState(k),'', NAV_OWN[k] ? location.href : navUrl(k));
+    history.replaceState(navState(k),'', (NAV_OWN[k] || /^#portfolio/.test(location.hash)) ? location.href : navUrl(k));
   }catch(err){ console.error(err); }
   NAV.boot=false;
 })();
 /*DEEPLINK-JS-END*/</script>
 
 <script>
-/*PF-JS*/
+/*PFLG-JS-START*/
+/* ================= LEAGUES (Dec 1 2026) =====================================================
+   Portfolio Builder > LEAGUES. A private group of friends (join by a 6-letter code or an invite link)
+   enters the rookie drafts they really held, one tab per draft class. Every team is priced from the
+   IPO price to the price now, so the group can see whose draft has held up best, on real results.
+   Price now = live price (games this season), else the player's last season close, else his IPO price.
+   Data lives in the dsx-accounts Worker (D1) at DESK_API/leagues; sign-in is the Analyst Desk sign-in.
+   Hashes: #portfolio/leagues, #portfolio/league/<id>, #portfolio/join/<CODE>. */
 (function(){
-var STEP=250, KEY='dsx_pf_v2', OLD='dsx_pf_v1', ALLN=150;
-var PF={year:null,auto:true,mode:'class',q:'',st:null}; window.PF=PF;
+var LG={view:'list',id:null,tab:'all',sort:'v',open:{},edit:null,err:'',flash:'',busy:false,list:null,cur:null,signed:null,arm:'',ren:null,join:'',pendingJoin:null,newYears:{},newName:'',newTeam:'',addTeam:''};
+window.LG=LG;
+var API=(typeof DESK_API==='string'?DESK_API:'https://api.thedraftstockexchange.com');
+function C(){ return window.DSXC; }
+function esc(s){ return C().esc(s); }
+function lgFetch(path,method,body){
+  var o={method:method||'GET',credentials:'include',cache:'no-store'};
+  if(body!==undefined){ o.headers={'Content-Type':'application/json'}; o.body=JSON.stringify(body); }
+  return fetch(API+path,o).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.message||j.error||('HTTP '+r.status)); e.status=r.status; e.j=j; throw e; } return j; }); });
+}
+function keyOf(p){ try{ return LV.key(p); }catch(_){ return p.tkr; } }
+var PM={};
+function pmap(y){ if(PM[y]) return PM[y]; var m={}, D=CLASSES[y]||{}; (D.top||[]).concat(D.otc||[]).forEach(function(p){ m[keyOf(p)]=p; }); PM[y]=m; return m; }
+function nowOf(y,p){
+  var l=window.DSXH?DSXH.live(y,keyOf(p)):null; if(l!=null) return {v:l,src:'live'};
+  var S=p.seasons||[]; if(S.length&&S[S.length-1].price!=null) return {v:S[S.length-1].price,src:'close'};
+  return {v:p.price||0,src:'ipo'};
+}
+function usd(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+function pc(r){ return C().pc(r); }
+function rc(r){ return C().rc(r); }
+function slotOf(p){ return p.slot||(p.pick?(function(){ var a=String(p.pick).split('.'); return a.length===2?(+a[0]-1)*30+(+a[1]):999; })():999); }
+function setHash(){ var h=LG.view==='league'&&LG.id?'#portfolio/league/'+LG.id:'#portfolio/leagues'; if(window.pfHash) window.pfHash(h); }
+function rerender(){ if(currentRouteKey==='PF'&&PF.mode==='lg') lgRender(true); }
+function fail(e){ LG.busy=false; if(e&&e.status===401){ LG.signed=false; LG.err=''; } else LG.err=(e&&e.message)||'Something went wrong. Try again.'; rerender(); }
+function loadList(){
+  LG.busy=true;
+  return lgFetch('/leagues').then(function(j){ LG.signed=true; LG.list=j.leagues||[]; LG.years=j.years||[]; LG.busy=false;
+    if(LG.pendingJoin){ var c=LG.pendingJoin; LG.pendingJoin=null; doJoin(c); return; } rerender(); }).catch(fail);
+}
+function loadLeague(id){
+  LG.busy=true;
+  return lgFetch('/leagues/'+id).then(function(j){ LG.signed=true; LG.cur=j; LG.busy=false; rerender(); })
+    .catch(function(e){ if(e&&e.status===404){ LG.view='list'; LG.id=null; LG.err=e.message; setHash(); LG.busy=false; loadList(); return; } fail(e); });
+}
+function apply(j,flash){ LG.cur=j; LG.busy=false; LG.err=''; LG.flash=flash||''; rerender(); }
+function doJoin(code){
+  LG.busy=true; LG.err='';
+  lgFetch('/leagues/join','POST',{code:code}).then(function(j){ LG.view='league'; LG.id=j.league.id; LG.tab='all'; setHash(); apply(j,'You joined '+j.league.name+'. Make your team or claim one below.'); LG.list=null; })
+    .catch(function(e){ if(e&&e.status===401){ LG.signed=false; LG.pendingJoin=code; LG.busy=false; rerender(); return; } fail(e); });
+}
+window.lgEnter=function(){ LG.err=''; LG.flash=''; setHash(); if(LG.view==='league'&&LG.id) loadLeague(LG.id); else { LG.view='list'; loadList(); } };
+window.lgFromHash=function(kind,arg){
+  LG.err=''; LG.flash='';
+  if(kind==='league'&&arg){ LG.view='league'; LG.id=arg; LG.cur=null; loadLeague(arg); }
+  else if(kind==='join'&&arg){ LG.view='list'; LG.pendingJoin=arg.toUpperCase(); loadList(); }
+  else { LG.view='list'; loadList(); }
+};
+
+/* ---------------- scoring ---------------- */
+function teamScore(t,ys){
+  var ipo=0, now=0, n=0, best=null, live=0, rows=[];
+  ys.forEach(function(y){
+    var M=pmap(y);
+    ((t.rosters||{})[y]||[]).forEach(function(k){
+      var p=M[k]; if(!p) return; var a=p.price||0, b=nowOf(y,p);
+      ipo+=a; now+=b.v; n++; if(b.src==='live') live++;
+      var r={y:y,k:k,p:p,ipo:a,now:b.v,src:b.src,gain:b.v-a,ret:a>0?b.v/a-1:null}; rows.push(r);
+      if(!best||r.gain>best.gain) best=r;
+    });
+  });
+  rows.sort(function(x,z){ return z.now-x.now; });
+  return {ipo:ipo,now:now,n:n,ret:ipo>0?now/ipo-1:null,best:best,rows:rows,live:live};
+}
+
+/* ---------------- render ---------------- */
+function head(){
+  return '<div class="cmp-title"><button type="button" id="pfBack" class="cmp-back">&larr; BACK TO THE BOARD</button><h1>PORTFOLIO BUILDER</h1>'+
+    '<p><b>Leagues</b> are for friends who held a real rookie draft (a league draft, a group chat draft, a 2K-style GM league). Enter each team&rsquo;s picks once, one tab per draft class, and every roster is priced from the <b>IPO price</b> to the <b>price now</b> on real results. No simulations: whoever drafted best is on top.</p></div>'+(window.pfTabs?window.pfTabs():'');
+}
+function msgs(){ return (LG.err?'<p class="pf-note pf-warn" role="alert">'+esc(LG.err)+'</p>':'')+(LG.flash?'<p class="pf-note lg-ok" role="status">'+esc(LG.flash)+'</p>':''); }
+function yearsAll(){ return (LG.years&&LG.years.length?LG.years:[2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013]); }
+function listView(){
+  if(LG.signed===false) return '<div class="lg-box"><h3 class="pf-h">SIGN IN TO USE LEAGUES</h3><p class="pf-note">Leagues are shared with your friends, so they live on your free DSX analyst account (Google or Discord, no password).'+(LG.pendingJoin?' After you sign in, come back to your invite link to join the league.':'')+'</p><button type="button" class="lg-btn" data-lg="signin">SIGN IN / CREATE ACCOUNT</button></div>';
+  if(LG.list==null) return '<p class="pf-note">Loading your leagues&hellip;</p>';
+  var mine=LG.list.length?'<div class="lg-cards">'+LG.list.map(function(l){
+      return '<button type="button" class="lg-card" data-lgopen="'+esc(l.id)+'"><b>'+esc(l.name)+'</b><span>'+l.years.join(' &middot; ')+' CLASS'+(l.years.length>1?'ES':'')+'</span><span>'+l.teams+' TEAM'+(l.teams===1?'':'S')+(l.commish?' &middot; COMMISSIONER':'')+(l.locked?' &middot; LOCKED':'')+'</span></button>'; }).join('')+'</div>'
+    :'<p class="pf-note">You are not in a league yet. Create one below, or join a friend&rsquo;s with the code they send you.</p>';
+  var ys=yearsAll().map(function(y){ return '<label class="lg-yr"><input type="checkbox" data-lgyr="'+y+'"'+(LG.newYears[y]?' checked':'')+'> '+y+'</label>'; }).join('');
+  return '<h3 class="pf-h">YOUR LEAGUES</h3>'+mine+
+    '<div class="lg-forms"><form class="lg-box" id="lgJoinF"><h3 class="pf-h">JOIN A LEAGUE</h3><label class="lg-f"><span>LEAGUE CODE</span><input id="lgCode" maxlength="8" autocomplete="off" placeholder="e.g. K7Q2MX" value="'+esc(LG.join)+'"></label><button type="submit" class="lg-btn">JOIN</button></form>'+
+    '<form class="lg-box" id="lgNewF"><h3 class="pf-h">CREATE A LEAGUE</h3><label class="lg-f"><span>LEAGUE NAME</span><input id="lgName" maxlength="30" value="'+esc(LG.newName)+'" placeholder="e.g. Group Chat Draft League"></label>'+
+    '<div class="lg-f"><span>DRAFT CLASSES YOU HELD A DRAFT FOR</span><div class="lg-yrs">'+ys+'</div></div>'+
+    '<label class="lg-f"><span>YOUR TEAM NAME (optional)</span><input id="lgTeam" maxlength="30" value="'+esc(LG.newTeam)+'" placeholder="e.g. Cory&rsquo;s Squad"></label><button type="submit" class="lg-btn">CREATE LEAGUE</button></form></div>';
+}
+function leagueView(){
+  var J=LG.cur; if(!J) return '<p class="pf-note">Loading the league&hellip;</p>';
+  var L=J.league, ys=L.years.map(String), tab=(LG.tab!=='all'&&ys.indexOf(String(LG.tab))<0)?'all':String(LG.tab), useYs=tab==='all'?ys:[tab];
+  var mineT=J.teams.filter(function(t){ return t.mine; })[0], canAll=L.commish&&!L.locked;
+  var link=location.origin+location.pathname+'#portfolio/join/'+L.code;
+  var teams=J.teams.map(function(t){ return {t:t,s:teamScore(t,useYs)}; });
+  teams.sort(function(a,b){ return LG.sort==='r'?((b.s.ret==null?-9:b.s.ret)-(a.s.ret==null?-9:a.s.ret)):(b.s.now-a.s.now); });
+  var tabs='<div class="pf-tabs lg-tabs" role="group" aria-label="Draft class"><button type="button" data-lgtab="all" aria-pressed="'+(tab==='all')+'">ALL CLASSES</button>'+ys.map(function(y){ return '<button type="button" data-lgtab="'+y+'" aria-pressed="'+(tab===y)+'">'+y+' DRAFT</button>'; }).join('')+'</div>';
+  var rows=teams.map(function(o,i){
+    var t=o.t, s=o.s, open=!!LG.open[t.id], canEdit=!L.locked&&(L.commish||t.mine), ren=LG.ren===t.id;
+    var act=[];
+    if(canEdit&&tab!=='all') act.push('<button type="button" class="lg-mini" data-lgedit="'+esc(t.id)+'">EDIT '+tab+' ROSTER</button>');
+    if(!t.manager&&!mineT) act.push('<button type="button" class="lg-mini" data-lgclaim="'+esc(t.id)+'">THIS IS MY TEAM</button>');
+    if(L.commish||t.mine) act.push('<button type="button" class="lg-mini" data-lgren="'+esc(t.id)+'">RENAME</button>');
+    if(L.commish&&!L.locked) act.push('<button type="button" class="lg-mini lg-danger" data-lgdel="'+esc(t.id)+'">'+(LG.arm==='del:'+t.id?'CLICK AGAIN TO REMOVE':'REMOVE')+'</button>');
+    var detail=open?'<tr class="lg-det"><td colspan="7">'+(s.rows.length?'<table class="pf-tb lg-ros"><thead><tr><th class="pl">PLAYER</th><th>CLASS</th><th>IPO</th><th>NOW</th><th>RETURN</th></tr></thead><tbody>'+s.rows.map(function(r){
+        return '<tr><td class="pl"><b>'+esc(r.p.tkr||'OTC')+'</b> '+esc(r.p.name)+'<small>'+esc([r.p.pick?'PICK '+r.p.pick:'',r.p.nba&&r.p.nba!=='—'?r.p.nba:''].filter(Boolean).join(' · '))+'</small></td><td>'+r.y+'</td><td>$'+f2(r.ipo)+'</td><td>$'+f2(r.now)+(r.src==='live'?'':'<sup title="'+(r.src==='close'?'no games this season: last season close':'no NBA price yet: IPO price')+'">'+(r.src==='close'?'C':'I')+'</sup>')+'</td><td class="'+(r.ret==null?(r.now>0?'up':'mut'):rc(r.ret))+'">'+(r.ret==null?(r.now>0?'FROM UNLISTED':'—'):pc(r.ret))+'</td></tr>'; }).join('')+'</tbody></table>':'<p class="pf-note">No players entered'+(tab==='all'?'':' for the '+tab+' draft')+' yet.</p>')+
+        (act.length?'<div class="lg-acts">'+act.join('')+'</div>':'')+'</td></tr>':'';
+    return '<tr class="lg-team'+(t.mine?' mine':'')+'" data-lgteam="'+esc(t.id)+'"><td class="r">'+(i+1)+'</td><td class="pl">'+(ren?'<form class="lg-renf" data-lgrenf="'+esc(t.id)+'"><input id="lgRenI" maxlength="30" value="'+esc(t.name)+'" aria-label="Team name"><button type="submit" class="lg-mini">SAVE</button></form>':'<b>'+esc(t.name)+'</b>')+'<small>'+(t.manager?esc(t.manager):'no manager yet')+(t.mine?' &middot; YOU':'')+'</small></td>'+
+      '<td>'+s.n+'</td><td>'+usd(s.ipo)+'</td><td><b>'+usd(s.now)+'</b></td><td class="'+rc(s.ret)+'">'+pc(s.ret)+'</td><td class="pl lg-best">'+(s.best?esc(s.best.p.name)+' <span class="'+(s.best.gain>=0?'up':'down')+'">'+(s.best.gain>=0?'+':'-')+usd(Math.abs(s.best.gain))+'</span>':'—')+'</td></tr>'+detail;
+  }).join('');
+  var edit=LG.edit?editor():'';
+  var tools=[];
+  if(!mineT) tools.push('<form class="lg-inl" id="lgMineF"><input id="lgMineI" maxlength="30" placeholder="Your team name" aria-label="Your team name"><button type="submit" class="lg-mini">MAKE MY TEAM</button></form>');
+  if(L.commish){
+    tools.push('<form class="lg-inl" id="lgAddF"><input id="lgAddI" maxlength="30" placeholder="Friend&rsquo;s team name" aria-label="Add a team" value="'+esc(LG.addTeam)+'"><button type="submit" class="lg-mini"'+(L.locked?' disabled':'')+'>ADD A TEAM</button></form>');
+    tools.push('<button type="button" class="lg-mini" data-lglock="'+(L.locked?0:1)+'">'+(L.locked?'UNLOCK ROSTERS':'LOCK ROSTERS')+'</button>');
+    tools.push('<button type="button" class="lg-mini lg-danger" data-lgdelall="1">'+(LG.arm==='delall'?'CLICK AGAIN TO DELETE THE LEAGUE':'DELETE LEAGUE')+'</button>');
+  } else tools.push('<button type="button" class="lg-mini lg-danger" data-lgleave="1">'+(LG.arm==='leave'?'CLICK AGAIN TO LEAVE':'LEAVE LEAGUE')+'</button>');
+  var classTools=L.commish?'<div class="lg-yrs lg-yrs-edit"><span>CLASSES:</span>'+yearsAll().map(function(y){ return '<label class="lg-yr"><input type="checkbox" data-lgsety="'+y+'"'+(ys.indexOf(String(y))>=0?' checked':'')+'> '+y+'</label>'; }).join('')+'</div>':'';
+  return '<div class="lg-hd"><button type="button" class="cmp-back" data-lg="list">&larr; ALL LEAGUES</button><h2>'+esc(L.name)+'</h2>'+
+      '<div class="lg-meta">'+(L.commishName?'COMMISSIONER '+esc(L.commishName)+' &middot; ':'')+L.members+' MEMBER'+(L.members===1?'':'S')+(L.locked?' &middot; <b>ROSTERS LOCKED</b>':'')+'</div>'+
+      '<div class="lg-inv">INVITE: code <b>'+esc(L.code)+'</b> <button type="button" class="lg-mini" data-lgcopy="'+esc(link)+'">COPY INVITE LINK</button></div></div>'+
+    tabs+
+    '<div class="lg-sort">SORT BY <button type="button" data-lgsort="v" aria-pressed="'+(LG.sort==='v')+'">VALUE NOW</button><button type="button" data-lgsort="r" aria-pressed="'+(LG.sort==='r')+'">RETURN VS IPO</button></div>'+
+    '<div class="pf-wrap"><table class="pf-tb lg-st"><thead><tr><th class="r">#</th><th class="pl">TEAM</th><th>PLAYERS</th><th>IPO COST</th><th>VALUE NOW</th><th>RETURN</th><th class="pl">BEST PICK</th></tr></thead><tbody>'+(rows||'<tr><td colspan="7" class="mut pf-empty">No teams yet. Make your team, or (commissioner) add every team from your draft.</td></tr>')+'</tbody></table></div>'+
+    '<p class="pf-note">Click a team to see its roster'+(tab==='all'?'. Pick a draft tab to edit rosters.':'.')+' NOW = live price (games this season); <sup>C</sup> = no games this season, last season&rsquo;s close; <sup>I</sup> = no NBA price yet, IPO price.</p>'+
+    edit+'<div class="lg-tools">'+tools.join('')+'</div>'+classTools;
+}
+function editor(){
+  var E=LG.edit, J=LG.cur, y=String(E.year), M=pmap(y), t=J.teams.filter(function(x){ return x.id===E.team; })[0]; if(!t) return '';
+  var taken={}; J.teams.forEach(function(o){ if(o.id!==t.id) ((o.rosters||{})[y]||[]).forEach(function(k){ taken[k]=o.name; }); });
+  var q=(E.q||'').toLowerCase();
+  var all=Object.keys(M).map(function(k){ return {k:k,p:M[k]}; }).sort(function(a,b){ return slotOf(a.p)-slotOf(b.p); });
+  var list=all.filter(function(o){ return !q||(o.p.name+' '+(o.p.tkr||'')+' '+(o.p.nba||'')).toLowerCase().indexOf(q)>=0; });
+  var picked=E.picks.map(function(k){ var p=M[k]; return p?'<button type="button" class="lg-chip" data-lgpick="'+esc(k)+'" aria-label="Remove '+esc(p.name)+'">'+esc(p.name)+' &times;</button>':''; }).join('');
+  return '<div class="lg-box lg-edit"><h3 class="pf-h">'+esc(t.name)+' &middot; '+y+' DRAFT ROSTER</h3>'+
+    '<p class="pf-note">Click players to add or remove them. A player can only be on one team per draft. '+E.picks.length+' picked.</p>'+
+    '<div class="lg-picked">'+(picked||'<span class="mut">Nobody yet.</span>')+'</div>'+
+    '<input id="lgEq" class="pf-q" type="search" placeholder="Search the '+y+' class" value="'+esc(E.q||'')+'" aria-label="Search the class">'+
+    '<div class="lg-pool">'+list.map(function(o){ var on=E.picks.indexOf(o.k)>=0, tk=taken[o.k];
+      return '<button type="button" class="lg-pp'+(on?' on':'')+'" data-lgpick="'+esc(o.k)+'"'+(tk?' disabled':'')+' aria-pressed="'+on+'"><b>'+esc(o.p.name)+'</b><small>'+esc([o.p.pick?'PICK '+o.p.pick:'',o.p.nba&&o.p.nba!=='—'?o.p.nba:'',tk?'ON '+tk:''].filter(Boolean).join(' · '))+'</small></button>'; }).join('')+'</div>'+
+    '<div class="lg-acts"><button type="button" class="lg-btn" data-lgsave="1"'+(LG.busy?' disabled':'')+'>SAVE ROSTER</button><button type="button" class="lg-mini" data-lgcancel="1">CANCEL</button></div></div>';
+}
+function lgRender(keep){
+  var y=window.scrollY, m=document.getElementById('main'); if(!m) return;
+  if(LG.signed===null&&!LG.busy&&LG.view==='list'&&LG.list==null) loadList();
+  m.innerHTML='<div class="cmp pf lg">'+head()+msgs()+(LG.view==='league'&&LG.signed!==false?leagueView():listView())+'</div>';
+  if(keep) window.scrollTo({top:y,behavior:'instant'});
+}
+window.lgRender=lgRender;
+
+/* ---------------- events ---------------- */
+function lgOn(){ return currentRouteKey==='PF'&&PF.mode==='lg'; }
+function saveYears(ys){ LG.busy=true; lgFetch('/leagues/'+LG.id,'PUT',{years:ys}).then(function(j){ apply(j,'Classes updated.'); }).catch(fail); }
+document.addEventListener('click',function(e){
+  var t=e.target; if(!t.closest||!lgOn()) return;
+  var b;
+  if(t.closest('[data-lg="signin"]')){ try{ route('DESK'); window.scrollTo({top:0,behavior:'instant'}); }catch(err){ console.error(err); } return; }
+  if(t.closest('[data-lg="list"]')){ LG.view='list'; LG.id=null; LG.cur=null; LG.edit=null; LG.err=''; LG.flash=''; LG.arm=''; setHash(); loadList(); rerender(); return; }
+  if((b=t.closest('[data-lgopen]'))){ LG.view='league'; LG.id=b.dataset.lgopen; LG.cur=null; LG.tab='all'; LG.open={}; LG.edit=null; LG.err=''; LG.flash=''; setHash(); loadLeague(LG.id); rerender(); return; }
+  if((b=t.closest('[data-lgyr]'))){ LG.newYears[b.dataset.lgyr]=b.checked; return; }
+  if((b=t.closest('[data-lgsety]'))){ var cur=LG.cur.league.years.map(Number), y=+b.dataset.lgsety, nx=b.checked?cur.concat([y]):cur.filter(function(x){ return x!==y; }); if(!nx.length){ b.checked=true; LG.err='A league needs at least one draft class.'; rerender(); return; } saveYears(nx); return; }
+  if((b=t.closest('[data-lgtab]'))){ LG.tab=b.dataset.lgtab; LG.edit=null; rerender(); return; }
+  if((b=t.closest('[data-lgsort]'))){ LG.sort=b.dataset.lgsort; rerender(); return; }
+  if((b=t.closest('[data-lgcopy]'))){ var link=b.dataset.lgcopy; try{ navigator.clipboard.writeText(link).then(function(){ LG.flash='Invite link copied: '+link; rerender(); },function(){ LG.flash='Invite link: '+link; rerender(); }); }catch(_){ LG.flash='Invite link: '+link; rerender(); } return; }
+  if((b=t.closest('[data-lgedit]'))){ var tm=LG.cur.teams.filter(function(x){ return x.id===b.dataset.lgedit; })[0]; LG.edit={team:tm.id,year:LG.tab,picks:((tm.rosters||{})[LG.tab]||[]).slice(),q:''}; rerender(); setTimeout(function(){ var el=document.querySelector('.lg-edit'); if(el) el.scrollIntoView({block:'start',behavior:'instant'}); },0); return; }
+  if((b=t.closest('[data-lgpick]'))){ if(b.disabled) return; var k=b.dataset.lgpick, E=LG.edit, i=E.picks.indexOf(k); if(i>=0) E.picks.splice(i,1); else if(E.picks.length<40) E.picks.push(k); rerender(); return; }
+  if(t.closest('[data-lgcancel]')){ LG.edit=null; rerender(); return; }
+  if(t.closest('[data-lgsave]')){ var E2=LG.edit; LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams/'+E2.team+'/roster/'+E2.year,'PUT',{picks:E2.picks}).then(function(j){ LG.edit=null; LG.open[E2.team]=true; apply(j,'Roster saved.'); })
+      .catch(function(e){ if(e&&e.status===409&&e.j&&e.j.taken){ var M=pmap(String(E2.year)); LG.busy=false; LG.err='Already on another team: '+e.j.taken.map(function(k){ return M[k]?M[k].name:k; }).join(', ')+'. Reload to see the latest rosters.'; rerender(); return; } fail(e); }); return; }
+  if((b=t.closest('[data-lgclaim]'))){ LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams/'+b.dataset.lgclaim,'PUT',{claim:true}).then(function(j){ apply(j,'That team is yours now.'); }).catch(fail); return; }
+  if((b=t.closest('[data-lgren]'))){ LG.ren=b.dataset.lgren; rerender(); setTimeout(function(){ var i=document.getElementById('lgRenI'); if(i) i.focus(); },0); return; }
+  if((b=t.closest('[data-lgdel]'))){ var id=b.dataset.lgdel; if(LG.arm!=='del:'+id){ LG.arm='del:'+id; rerender(); return; } LG.arm=''; LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams/'+id,'DELETE').then(function(j){ apply(j,'Team removed.'); }).catch(fail); return; }
+  if((b=t.closest('[data-lglock]'))){ LG.busy=true; lgFetch('/leagues/'+LG.id,'PUT',{locked:b.dataset.lglock==='1'}).then(function(j){ apply(j,j.league.locked?'Rosters locked. Nobody can change a roster until you unlock.':'Rosters unlocked.'); }).catch(fail); return; }
+  if(t.closest('[data-lgdelall]')){ if(LG.arm!=='delall'){ LG.arm='delall'; rerender(); return; } LG.arm=''; LG.busy=true; lgFetch('/leagues/'+LG.id,'DELETE').then(function(){ LG.view='list'; LG.id=null; LG.cur=null; LG.flash='League deleted.'; setHash(); loadList(); }).catch(fail); return; }
+  if(t.closest('[data-lgleave]')){ if(LG.arm!=='leave'){ LG.arm='leave'; rerender(); return; } LG.arm=''; LG.busy=true; lgFetch('/leagues/'+LG.id+'/leave','POST',{}).then(function(){ LG.view='list'; LG.id=null; LG.cur=null; LG.flash='You left the league.'; setHash(); loadList(); }).catch(fail); return; }
+  if((b=t.closest('[data-lgteam]'))&&!t.closest('form')){ var tid=b.dataset.lgteam; LG.open[tid]=!LG.open[tid]; rerender(); return; }
+  if(LG.arm&&!t.closest('button')){ LG.arm=''; rerender(); }
+});
+document.addEventListener('submit',function(e){
+  var f=e.target; if(!lgOn()||!f||!f.closest) return;
+  if(f.id==='lgJoinF'){ e.preventDefault(); var c=(document.getElementById('lgCode').value||'').trim(); LG.join=c; if(!c){ LG.err='Enter the 6-letter code your friend sent you.'; rerender(); return; } doJoin(c); return; }
+  if(f.id==='lgNewF'){ e.preventDefault(); var nm=document.getElementById('lgName').value, tm=document.getElementById('lgTeam').value, ys=Object.keys(LG.newYears).filter(function(y){ return LG.newYears[y]; }).map(Number);
+    LG.newName=nm; LG.newTeam=tm;
+    if(!nm.trim()){ LG.err='Give your league a name.'; rerender(); return; }
+    if(!ys.length){ LG.err='Tick the draft classes your league drafted.'; rerender(); return; }
+    LG.busy=true; lgFetch('/leagues','POST',{name:nm,years:ys,team:tm.trim()||undefined}).then(function(j){ LG.newName=''; LG.newTeam=''; LG.newYears={}; LG.view='league'; LG.id=j.league.id; LG.tab=String(j.league.years[0]); setHash(); apply(j,'League created. Send your friends the invite link, or add their teams yourself and enter every roster.'); }).catch(fail); return; }
+  if(f.id==='lgMineF'){ e.preventDefault(); var n2=document.getElementById('lgMineI').value; LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams','POST',{name:n2,mine:true}).then(function(j){ apply(j,'Your team is in. Pick a draft tab and edit your roster.'); }).catch(fail); return; }
+  if(f.id==='lgAddF'){ e.preventDefault(); var n3=document.getElementById('lgAddI').value; LG.addTeam=n3; LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams','POST',{name:n3,mine:false}).then(function(j){ LG.addTeam=''; apply(j,'Team added. Pick a draft tab and enter its roster.'); }).catch(fail); return; }
+  if(f.dataset&&f.dataset.lgrenf){ e.preventDefault(); var id=f.dataset.lgrenf, n4=document.getElementById('lgRenI').value; LG.busy=true; lgFetch('/leagues/'+LG.id+'/teams/'+id,'PUT',{name:n4}).then(function(j){ LG.ren=null; apply(j,'Team renamed.'); }).catch(fail); return; }
+});
+document.addEventListener('input',function(e){ if(e.target&&e.target.id==='lgEq'&&LG.edit&&lgOn()){ LG.edit.q=e.target.value; rerender(); var i=document.getElementById('lgEq'); if(i){ i.focus(); try{ i.setSelectionRange(LG.edit.q.length,LG.edit.q.length); }catch(_){} } } });
+})();
+/*PFLG-JS-END*/
+/*PF-JS*/
+/* ================= PORTFOLIO BUILDER v3 (Dec 1 2026) ======================================
+   From a collaborator's feedback: a Robinhood-style trade flow. Click any player (market, holdings,
+   or the TRADE button on a prospect page) and a ticket opens: big price, today's move, an adjustable
+   daily chart (1W / 1M / ALL), and BUY / SELL / SHORT / COVER for any dollar amount (quick chips too).
+   Portfolio header = account value, all-time and today's move, and a value chart rebuilt from the
+   trade log + the daily price history (GET <dsx-live>/hist/<year>.json).
+   LEAGUES tab (pflg.js): private friend groups that enter the rookie drafts they really held.
+   Prices are NOT changed here: every price is the live price from live.json, exactly as before.
+   Storage: localStorage dsx_pf_v2 per class / ALL: {cash, hold:{key:{s,c,t,sh?}}, i0, t0, tx:[{t,k,a,d,p}]}
+   (sh:1 = short: c = cash put up, s = shares shorted; value = 2c - s*price, closed automatically at 0). */
+(function(){
+var KEY='dsx_pf_v2', OLD='dsx_pf_v1', ALLN=150, TXMAX=600, CHIPS=[100,250,500,1000], TOPPX=1000;
+var PF={year:null,auto:true,mode:'class',q:'',st:null,tk:null,rg:'1M',arm:''}; window.PF=PF;
 function isAll(){ return PF.mode==='all'; }
 function budget(){ return isAll()?25000:5000; }
 function cap(){ return isAll()?2500:3000; }
@@ -9901,25 +10241,106 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ ret
 function rd(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(_){ return {}; } }
 function years(){ return Object.keys(CLASSES).filter(function(y){ return CLASSES[y]&&CLASSES[y].top&&CLASSES[y].top.length; }).sort(function(a,b){ return b-a; }); }
 function pickYear(){ var ys=years(); for(var i=0;i<ys.length;i++){ try{ if(LV.classOn(ys[i])) return ys[i]; }catch(_){} } return CLASSES['2026']?'2026':ys[0]; }
-function items(){
-  var out=[]; (isAll()?years():[PF.year]).forEach(function(y){
-    CLASSES[y].top.forEach(function(p){ if(p&&p.tkr&&p.price>0) out.push({p:p,y:y,k:isAll()?y+'|'+p.tkr:p.tkr}); });
+function itemsFor(all,yr){
+  var out=[]; (all?years():[yr]).forEach(function(y){
+    CLASSES[y].top.forEach(function(p){ if(p&&p.tkr&&p.price>0) out.push({p:p,y:y,k:all?y+'|'+p.tkr:p.tkr}); });
   }); return out;
 }
-/* the price a player is trading at right now (after last night's games); null = cannot be bought */
-function live(it){ var e=null; try{ if(!LV.classOn(it.y)) return null; e=LV.entry(it.p.tkr,it.y); }catch(_){} return (e&&e.gp&&e.price!=null&&!e.intl)?e.price:null; }
-/* class / DSX index level: equal-weighted mean of live price over IPO price, every listed player with a live price */
+function items(){ return itemsFor(isAll(),PF.year); }
+function liveOf(y,k){ var e=null; try{ if(!LV.classOn(y)) return null; e=LV.entry(k,y); }catch(_){} return (e&&e.gp&&e.price!=null&&!e.intl)?e.price:null; }
+function rankOf(y,k){ var e=null; try{ e=LV.entry(k,y); }catch(_){} return (e&&e.gp)?e.rank:null; }
+function live(it){ return liveOf(it.y,it.p.tkr); }
 function lvl(all){ var s=0,n=0; all.forEach(function(it){ var l=live(it); if(l!=null){ s+=l/it.p.price; n++; } }); return n?s/n:null; }
 function usd(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+function usd2(n){ return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function sgn$(n){ if(Math.abs(n)<0.005) n=0; return (n>=0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function pc(r){ return r==null?'—':(r>=0?'+':'')+(r*100).toFixed(1)+'%'; }
+function pc2(r){ return r==null?'—':(r>=0?'+':'')+(r*100).toFixed(2)+'%'; }
 function rc(r){ return r==null?'mut':(r>=0?'up':'down'); }
 function dt(iso){ if(!iso) return ''; var d=new Date(iso); return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
-function fresh(){ return {cash:budget(),hold:{},i0:null,t0:null}; }
-/* a saved portfolio: {cash, hold:{key:{s:shares,c:cost,t:firstBuy}}, i0:index level at first buy, t0:first buy time} */
+function px2(v){ return typeof f2==='function'?f2(v):(+v).toFixed(2); }
+function sh4(v){ return (+v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}); }
+
+/* ---------------- daily price history (shared with the prospect-page chart and leagues) ---------------- */
+var HURL=(typeof LIVE_URL==='string'?LIVE_URL:'https://dsx-live.cory-grebe.workers.dev/live.json').replace(/live\.json(\?.*)?$/,'hist/');
+var H={}, HP={};
+function hget(y){
+  if(H[y]!==undefined) return Promise.resolve(H[y]);
+  if(HP[y]) return HP[y];
+  HP[y]=fetch(HURL+y+'.json').then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+    .then(function(j){ H[y]=(j&&j.dates&&j.p)?j:null; delete HP[y]; return H[y]; });
+  return HP[y];
+}
+function etDay(iso){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(iso?new Date(iso):new Date()); }catch(_){ return String(iso||new Date().toISOString()).slice(0,10); } }
+function liveDay(){ var s=''; try{ s=LV.stamp(); }catch(_){} return s?etDay(s):null; }
+/* [{d:'YYYY-MM-DD', p:price, r:rank}] for one player: the stored mornings + today's live price on top */
+function series(y,k){
+  var h=H[y], out=[];
+  if(h&&h.p&&h.p[k]){ var a=h.p[k]; for(var i=0;i<a.length;i++) if(a[i]&&a[i][0]!=null) out.push({d:h.dates[i],p:a[i][0],r:a[i][1]}); }
+  var l=liveOf(y,k), ld=liveDay();
+  if(l!=null&&ld){ var last=out[out.length-1]; if(!last||last.d<ld) out.push({d:ld,p:l,r:rankOf(y,k)}); else if(last.d===ld){ last.p=l; last.r=rankOf(y,k)||last.r; } }
+  return out;
+}
+function dchg(y,k){ var s=series(y,k); if(s.length<2) return null; var a=s[s.length-2].p,b=s[s.length-1].p; return {d:b-a,r:a>0?b/a-1:null,from:s[s.length-2].d}; }
+window.DSXH={get:hget,series:series,chg:dchg,loaded:function(y){ return H[y]!==undefined; },has:function(y){ return !!H[y]; },etDay:etDay,live:liveOf,rank:rankOf};
+
+/* ---------------- the chart (SVG line, hover / touch scrub, Robinhood style) ---------------- */
+function fmtDay(d){ var x=new Date(d+'T12:00:00Z'); return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}); }
+function rangeCut(pts,rg){
+  if(rg==='ALL'||rg==='SEASON'||rg==='CAREER'||!pts.length||!pts[0].d) return pts;
+  var days=rg==='1W'?7:30, last=new Date(pts[pts.length-1].d+'T12:00:00Z'), from=new Date(last.getTime()-days*864e5).toISOString().slice(0,10);
+  var i=0; while(i<pts.length-1&&pts[i+1].d<=from) i++;   /* keep the last point at/before the cut so the line starts at the left edge */
+  return pts.slice(i);
+}
+/* pts: [{p, d?:date, l?:label, r?:rank}] ; o: {ipo, empty, name, money} */
+function drawChart(box,pts,o){
+  o=o||{}; if(!box) return;
+  var n=pts.length, W=600, HH=170, P=10;
+  if(!n){ box.innerHTML='<div class="ch-empty">'+(o.empty||'No daily prices yet.')+'</div>'; return; }
+  var vals=pts.map(function(x){ return x.p; }); if(o.ipo!=null) vals.push(o.ipo);
+  var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals); if(hi-lo<1e-9){ hi+=Math.max(1,hi*.05); lo-=Math.max(1,lo*.05); }
+  var pad=(hi-lo)*.08; lo-=pad; hi+=pad;
+  function X(i){ return n===1?W/2:P+(W-2*P)*i/(n-1); } function Y(v){ return HH-P-(HH-2*P)*(v-lo)/(hi-lo); }
+  var up=pts[n-1].p>=pts[0].p, col=up?'var(--up)':'var(--down)';
+  var d=pts.map(function(x,i){ return (i?'L':'M')+X(i).toFixed(1)+' '+Y(x.p).toFixed(1); }).join(' ');
+  var area=n>1?'<path d="'+d+' L'+X(n-1).toFixed(1)+' '+HH+' L'+X(0).toFixed(1)+' '+HH+' Z" class="ch-area '+(up?'up':'down')+'"/>':'';
+  var ipo=o.ipo!=null?'<line x1="0" x2="'+W+'" y1="'+Y(o.ipo).toFixed(1)+'" y2="'+Y(o.ipo).toFixed(1)+'" class="ch-ipo" vector-effect="non-scaling-stroke"/>':'';
+  var line=n===1?'<line x1="'+(X(0)-8)+'" x2="'+(X(0)+8)+'" y1="'+Y(pts[0].p)+'" y2="'+Y(pts[0].p)+'" stroke="'+col+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'
+    :'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>';
+  box.innerHTML='<div class="ch-hd"><b class="ch-px"></b><span class="ch-ch"></span><span class="ch-dt"></span></div>'+
+    '<div class="ch-plot"><svg class="ch-svg" viewBox="0 0 '+W+' '+HH+'" preserveAspectRatio="none" role="img" aria-label="'+esc((o.name||'Price')+' chart, '+n+' points, from $'+px2(pts[0].p)+' to $'+px2(pts[n-1].p))+'">'+area+ipo+line+
+    '<line class="ch-x" x1="0" x2="0" y1="0" y2="'+HH+'" vector-effect="non-scaling-stroke" style="display:none"/></svg><i class="ch-dot" style="display:none"></i></div>'+
+    (o.ipo!=null?'<div class="ch-leg"><i></i>IPO PRICE $'+px2(o.ipo)+'</div>':'');
+  var hp=box.querySelector('.ch-px'), hc=box.querySelector('.ch-ch'), hd=box.querySelector('.ch-dt'), svg=box.querySelector('svg'), xl=box.querySelector('.ch-x'), dot=box.querySelector('.ch-dot');
+  function lab(x){ return x.l||(x.d?fmtDay(x.d):''); }
+  function show(i,hover){
+    var v=pts[i].p, base=pts[0].p, ch=v-base, r=base>0?v/base-1:null;
+    if(Math.abs(ch)<0.005){ ch=0; r=0; }
+    box.classList.toggle('hov',!!hover);
+    hp.textContent=o.money?usd2(v):'$'+px2(v);
+    hc.className='ch-ch '+(ch>=0?'up':'down'); hc.textContent=(n>1&&(hover||i>0)?sgn$(ch)+' ('+pc2(r)+')':'');
+    hd.textContent=(hover?lab(pts[i]):(n>1?'SINCE '+lab(pts[0]).toUpperCase():lab(pts[i])))+(pts[i].r&&!o.money?' · CLASS #'+pts[i].r:'');
+    if(hover){ var xx=X(i); xl.setAttribute('x1',xx); xl.setAttribute('x2',xx); xl.style.display=''; dot.style.display=''; dot.style.left=(xx/W*100)+'%'; dot.style.top=(Y(v)/HH*100)+'%'; dot.style.background=col; }
+    else { xl.style.display='none'; dot.style.display='none'; }
+  }
+  function at(ev){ var b=svg.getBoundingClientRect(), cx=(ev.touches&&ev.touches[0]?ev.touches[0].clientX:ev.clientX); var f=(cx-b.left)/b.width; f=Math.max(0,Math.min(1,f)); return n===1?0:Math.round((f*W-P)/(W-2*P)*(n-1)); }
+  function mv(ev){ var i=Math.max(0,Math.min(n-1,at(ev))); show(i,true); }
+  svg.addEventListener('mousemove',mv); svg.addEventListener('touchmove',mv,{passive:true}); svg.addEventListener('touchstart',mv,{passive:true});
+  svg.addEventListener('mouseleave',function(){ show(n-1,false); }); svg.addEventListener('touchend',function(){ show(n-1,false); });
+  show(n-1,false);
+}
+function rangeBar(list,cur,attr){ return '<div class="ch-rg" role="group" aria-label="Chart range">'+list.map(function(r){ return '<button type="button" '+attr+'="'+r+'" aria-pressed="'+(r===cur)+'">'+r+'</button>'; }).join('')+'</div>'; }
+window.DSXC={draw:drawChart,cut:rangeCut,bar:rangeBar,day:fmtDay,usd2:usd2,sgn:sgn$,pc:pc,pc2:pc2,rc:rc,esc:esc};
+
+/* ---------------- portfolio state ---------------- */
+function fresh(){ return {cash:budget(),hold:{},i0:null,t0:null,tx:[]}; }
+/* portfolios from before the trade log: one buy per holding at its average entry, on its first-buy day */
+function synthTx(s){ var tx=[]; Object.keys(s.hold||{}).forEach(function(k){ var h=s.hold[k]; if(h&&h.c>0&&h.s>0) tx.push({t:h.t||s.t0||new Date().toISOString(),k:k,a:h.sh?'SH':'B',d:h.c,p:h.c/h.s,syn:1}); }); tx.sort(function(a,b){ return a.t<b.t?-1:1; }); return tx; }
+function saveSt(st){ try{ var a=rd(KEY); a[sk()]=st; localStorage.setItem(KEY,JSON.stringify(a)); }catch(_){} }
+function save(){ saveSt(PF.st); }
 function load(){
   var a=rd(KEY), s=a[sk()];
-  if(s&&s.hold&&typeof s.cash==='number') return s;
-  /* v1 portfolios bought at the frozen IPO price: re-strike them at today's live price, once */
+  if(s&&s.hold&&typeof s.cash==='number'){ if(!Array.isArray(s.tx)) s.tx=synthTx(s); return s; }
   var o=rd(OLD)[sk()], st=fresh();
   if(o&&Object.keys(o).length){
     var P={}; items().forEach(function(it){ P[it.k]=it; });
@@ -9927,108 +10348,288 @@ function load(){
       var it=P[k], d=+o[k], l=it?live(it):null; if(!it||!(d>0)||l==null||tot+d>budget()) return;
       st.hold[k]={s:d/l,c:d,t:new Date().toISOString()}; tot+=d; n++;
     });
-    if(n){ st.cash=budget()-tot; st.i0=lvl(items()); st.t0=new Date().toISOString(); st.mig=1; try{ var a=rd(KEY); a[sk()]=st; localStorage.setItem(KEY,JSON.stringify(a)); }catch(_){} }
+    if(n){ st.cash=budget()-tot; st.i0=lvl(items()); st.t0=new Date().toISOString(); st.mig=1; st.tx=synthTx(st); saveSt(st); }
   }
   return st;
 }
-function save(){ try{ var a=rd(KEY); a[sk()]=PF.st; localStorage.setItem(KEY,JSON.stringify(a)); }catch(_){} }
+function posVal(h,l){ if(!h) return 0; if(h.sh) return l==null?h.c:Math.max(0,2*h.c-h.s*l); return l==null?h.c:h.s*l; }
+function itemMap(){ var M={}; items().forEach(function(it){ M[it.k]=it; }); return M; }
+function trimTx(){ var t=PF.st.tx; if(t.length>TXMAX) PF.st.tx=t.slice(t.length-TXMAX); }
+/* a short that has lost all its cash (price at 2x the average short price) is closed automatically */
+function forceCovers(){
+  var st=PF.st, M=itemMap(), hit=[];
+  Object.keys(st.hold).forEach(function(k){ var h=st.hold[k], it=M[k]; if(!h||!h.sh||!it) return; var l=live(it); if(l!=null&&2*h.c-h.s*l<=0.005){ st.tx.push({t:new Date().toISOString(),k:k,a:'CV',d:0,p:l,fc:1}); delete st.hold[k]; hit.push(it.p.tkr); } });
+  if(hit.length){ st.fc=hit; trimTx(); save(); }
+}
 function calc(){
   var all=items(), P={}; all.forEach(function(it){ P[it.k]=it; });
-  var st=PF.st, inv=0, val=0, rows=[], L=lvl(all);
+  var st=PF.st, inv=0, val=0, rows=[], L=lvl(all), today=0, todayOk=false;
   Object.keys(st.hold).forEach(function(k){
     var h=st.hold[k], it=P[k]; if(!it||!h||!(h.c>0)) return;
-    var l=live(it), v=l==null?h.c:h.s*l;
-    inv+=h.c; val+=v; rows.push({it:it,h:h,e:h.c/h.s,l:l,r:l==null?null:v/h.c-1,v:v});
+    var l=live(it), v=posVal(h,l), ch=l==null?null:dchg(it.y,it.p.tkr), td=null;
+    if(ch){ td=(h.sh?-1:1)*h.s*ch.d; today+=td; todayOk=true; }
+    inv+=h.c; val+=v; rows.push({it:it,h:h,e:h.c/h.s,l:l,r:v/h.c-1,v:v,td:td});
   });
   rows.sort(function(a,b){ return b.v-a.v; });
   var acct=st.cash+val, B=budget(), ret=st.t0?acct/B-1:null;
   var idx=(st.i0&&L!=null)?L/st.i0-1:null;
-  return {inv:inv,val:val,rows:rows,all:all,L:L,acct:acct,ret:ret,idx:idx,nlive:all.filter(function(it){ return live(it)!=null; }).length};
+  return {inv:inv,val:val,rows:rows,all:all,L:L,acct:acct,ret:ret,idx:idx,today:todayOk?today:null,nlive:all.filter(function(it){ return live(it)!=null; }).length};
 }
+/* account value per morning since the first trade: replay the trade log over the daily price history */
+function pvSeries(){
+  var st=PF.st; if(!st.t0||!st.tx||!st.tx.length) return [];
+  var M=itemMap(), ys={}, d0=etDay(st.t0), days={};
+  st.tx.forEach(function(t){ var it=M[t.k]; if(it) ys[it.y]=1; });
+  Object.keys(ys).forEach(function(y){ var h=H[y]; if(h) h.dates.forEach(function(d){ if(d>=d0) days[d]=1; }); });
+  var ld=liveDay(); if(ld&&ld>=d0) days[ld]=1;
+  var D=Object.keys(days).sort(); if(!D.length) return [];
+  var S={};
+  function pAt(k,d,fb){ var it=M[k]; if(!it) return fb; var s=S[k]||(S[k]=series(it.y,it.p.tkr)); var v=null; for(var i=0;i<s.length&&s[i].d<=d;i++) v=s[i].p; return v==null?fb:v; }
+  var tx=st.tx.slice().sort(function(a,b){ return a.t<b.t?-1:1; }), out=[];
+  D.forEach(function(d){
+    var cash=budget(), pos={};
+    tx.forEach(function(t){
+      if(etDay(t.t)>d) return; var q=pos[t.k]||(pos[t.k]={s:0,c:0,sh:t.a==='SH'||t.a==='CV'});
+      if(t.a==='B'||t.a==='SH'){ q.s+=t.d/t.p; q.c+=t.d; cash-=t.d; }
+      else if(t.a==='S'){ var shs=Math.min(q.s,t.d/t.p), f=q.s?shs/q.s:1; cash+=t.d; q.s-=shs; q.c-=q.c*f; }
+      else if(t.a==='CV'){ if(t.fc){ q.s=0; q.c=0; } else { var v=Math.max(0,2*q.c-q.s*t.p), fr=v?Math.min(1,t.d/v):1; cash+=t.d; q.s-=q.s*fr; q.c-=q.c*fr; } }
+    });
+    var v=cash; Object.keys(pos).forEach(function(k){ var q=pos[k]; if(q.s<=1e-9) return; var p=pAt(k,d,q.c/q.s); v+=q.sh?Math.max(0,2*q.c-q.s*p):q.s*p; });
+    out.push({d:d,p:v});
+  });
+  return out;
+}
+/* load the daily history this view needs; re-render once when something new arrives */
+function needHist(){
+  var ys={}; if(isAll()){ years().forEach(function(y){ ys[y]=1; }); } else if(PF.year) ys[PF.year]=1;
+  if(PF.tk&&PF.tk.y) ys[PF.tk.y]=1;
+  var miss=Object.keys(ys).filter(function(y){ return H[y]===undefined; });
+  if(!miss.length) return;
+  Promise.all(miss.map(hget)).then(function(){ if(currentRouteKey==='PF'&&PF.mode!=='lg'){ render(true); if(PF.tk) tkRender(); } });
+}
+
+/* ---------------- render ---------------- */
+function pfTabs(){
+  var m=PF.mode;
+  return '<div class="pf-tabs" role="group" aria-label="Portfolio type"><button type="button" data-pfmode="class" aria-pressed="'+(m==='class')+'">BY CLASS &middot; $5,000</button><button type="button" data-pfmode="all" aria-pressed="'+(m==='all')+'">ALL DSX &middot; $25,000</button><button type="button" data-pfmode="lg" aria-pressed="'+(m==='lg')+'">LEAGUES &middot; DRAFT WITH FRIENDS</button></div>';
+}
+window.pfTabs=pfTabs;
 function render(keep){
+  if(PF.mode==='lg'){ if(typeof window.lgRender==='function') window.lgRender(keep); return; }
+  forceCovers();
   var y=window.scrollY, c=calc(), st=PF.st, B=budget(), CAP=cap(), cash=st.cash;
   var vs=(c.ret!=null&&c.idx!=null)?c.ret-c.idx:null, q=PF.q.toLowerCase(), ALL=isAll(), asof=''; try{ asof=LV.when(); }catch(_){}
-  function btns(it,h,l){
-    var d=h?h.c:0;
-    return '<button type="button" class="pf-b" data-pf="sub" data-t="'+esc(it.k)+'" aria-label="Sell $'+STEP+' of '+esc(it.p.name)+'"'+(d>0?'':' disabled')+'>&minus;</button>'+
-      '<span class="pf-d">'+(d>0?usd(d):'&mdash;')+'</span>'+
-      '<button type="button" class="pf-b" data-pf="add" data-t="'+esc(it.k)+'" aria-label="Buy $'+STEP+' of '+esc(it.p.name)+' at $'+(l==null?'':f2(l))+'"'+((l==null||d+STEP>CAP||cash<STEP)?' disabled':'')+'>+</button>';
-  }
-  function sub(it,h){ return esc((ALL?it.y+' · ':'')+(it.p.pos||'')+(it.p.school?' · '+it.p.school:'')+(h&&h.t?' · added '+dt(h.t):'')); }
+  function sub(it,h){ return esc((ALL?it.y+' · ':'')+(it.p.pos||'')+(it.p.nba&&it.p.nba!=='—'?' · '+it.p.nba:(it.p.school?' · '+it.p.school:''))+(h&&h.t?' · added '+dt(h.t):'')); }
   function tile(l,v,k){ return '<div class="pf-t"><i>'+l+'</i><b class="'+(k||'')+'">'+v+'</b></div>'; }
+  function tdc(ch){ return ch?'<td class="'+rc(ch.d)+'">'+(ch.d>=0?'+':'')+(ch.r*100).toFixed(1)+'%</td>':'<td class="mut">—</td>'; }
+  function trbtn(it,lab){ return '<button type="button" class="pf-trade" data-pft="'+esc(it.k)+'" aria-label="'+(lab||'Trade')+' '+esc(it.p.name)+'">'+(lab||'TRADE')+'</button>'; }
   var hold=c.rows.length?c.rows.map(function(r){
-    return '<tr><td class="pl"><b>'+r.it.p.tkr+'</b> '+esc(r.it.p.name)+'<small>'+sub(r.it,r.h)+'</small></td><td>'+f2(r.e)+'</td><td>'+(r.l==null?'<span class="mut">NO LIVE PRICE</span>':f2(r.l))+'</td><td>'+usd(r.h.c)+'</td><td>'+usd(r.v)+'</td><td class="'+rc(r.r)+'">'+pc(r.r)+'</td><td class="al">'+btns(r.it,r.h,r.l)+'</td></tr>';
-  }).join(''):'<tr><td colspan="7" class="mut pf-empty">Nothing yet. Add players from the market below, $'+STEP+' at a time, at the price they trade at today.</td></tr>';
-  var list=c.all.filter(function(it){ return !q||(it.p.name+' '+it.p.tkr+' '+(it.p.school||'')+' '+it.y).toLowerCase().indexOf(q)>=0; });
-  list=list.map(function(it){ return {it:it,l:live(it)}; });
+    var it=r.it;
+    return '<tr class="pf-row" data-pft="'+esc(it.k)+'"><td class="pl"><b>'+it.p.tkr+'</b> '+esc(it.p.name)+(r.h.sh?' <span class="pf-shtag">SHORT</span>':'')+'<small>'+sub(it,r.h)+'</small></td>'+
+      '<td>'+sh4(r.h.s)+'</td><td>'+px2(r.e)+'</td><td>'+(r.l==null?'<span class="mut">NO LIVE PRICE</span>':px2(r.l))+'</td>'+
+      (r.td==null?'<td class="mut">—</td>':'<td class="'+rc(r.td)+'">'+sgn$(r.td)+'</td>')+
+      '<td>'+usd2(r.v)+'</td><td class="'+rc(r.r)+'">'+pc(r.r)+'</td><td class="al">'+trbtn(it)+'</td></tr>';
+  }).join(''):'<tr><td colspan="8" class="mut pf-empty">Nothing yet. Click any player in the market below to open a trade ticket.</td></tr>';
+  var list=c.all.filter(function(it){ return !q||(it.p.name+' '+it.p.tkr+' '+(it.p.school||'')+' '+(it.p.nba||'')+' '+it.y).toLowerCase().indexOf(q)>=0; });
+  list=list.map(function(it){ return {it:it,l:live(it),r:rankOf(it.y,it.p.tkr)}; });
   list.sort(function(a,b){
     if((a.l==null)!==(b.l==null)) return a.l==null?1:-1;
-    return ALL?((b.l||0)-(a.l||0)):((a.it.p.crank||999)-(b.it.p.crank||999));
+    return ALL?((b.l||0)-(a.l||0)):((a.r||a.it.p.crank||999)-(b.r||b.it.p.crank||999));
   });
   var total=list.length, cut=(ALL&&!q&&total>ALLN); if(cut) list=list.slice(0,ALLN);
   var mk=list.map(function(o,i){
-    var it=o.it, l=o.l;
-    return '<tr><td class="r">'+(ALL?i+1:(it.p.crank||''))+'</td><td class="pl"><b>'+it.p.tkr+'</b> '+esc(it.p.name)+'<small>'+sub(it)+'</small></td><td>'+(l==null?'<span class="mut">NO LIVE PRICE</span>':f2(l))+'</td><td class="al">'+btns(it,st.hold[it.k],l)+'</td></tr>';
+    var it=o.it, l=o.l, h=st.hold[it.k];
+    return '<tr class="pf-row" data-pft="'+esc(it.k)+'"><td class="r">'+(ALL?i+1:(o.r||'—'))+'</td><td class="pl"><b>'+it.p.tkr+'</b> '+esc(it.p.name)+(h?' <span class="pf-own">'+(h.sh?'SHORT':'OWNED')+'</span>':'')+'<small>'+sub(it)+'</small></td><td>'+(l==null?'<span class="mut">NO LIVE PRICE</span>':px2(l))+'</td>'+tdc(l==null?null:dchg(it.y,it.p.tkr))+'<td class="al">'+trbtn(it,l==null?'VIEW':'TRADE')+'</td></tr>';
   }).join('');
   var opts=years().map(function(yy){ return '<option value="'+yy+'"'+(yy===PF.year?' selected':'')+'>'+yy+' CLASS</option>'; }).join('');
   var scope=ALL?'every player in every class that has a live price (<b>'+c.nlive+'</b> of '+c.all.length+')':'the '+PF.year+' class';
+  var pv=pvSeries(), pvc=rangeCut(pv,PF.rg), pvd=pv.length>1?pv[pv.length-1].p-pv[pv.length-2].p:c.today;
   document.getElementById('main').innerHTML=
   '<div class="cmp pf">'+
     '<div class="cmp-title"><button type="button" id="pfBack" class="cmp-back">&larr; BACK TO THE BOARD</button><h1>PORTFOLIO BUILDER</h1>'+
-    '<p>You have <b>'+usd(B)+'</b> to invest in '+scope+'. Put up to <b>'+usd(CAP)+'</b> on any one player, in '+usd(STEP)+' steps. <b>You buy at the live price a player is trading at today</b>, not his IPO price. We record that entry price when you add him, and your return is how far his price moves from there, updated after each night&rsquo;s games. The benchmark is the '+(ALL?'DSX index':'class index')+' (every player with a live price, equal-weighted), measured from the day you made your first buy. Saved on this browser; account-synced portfolios and a leaderboard are next.</p></div>'+
-    '<div class="pf-tabs" role="group" aria-label="Portfolio type"><button type="button" data-pfmode="class" aria-pressed="'+(!ALL)+'">BY CLASS &middot; $5,000</button><button type="button" data-pfmode="all" aria-pressed="'+ALL+'">ALL DSX &middot; $25,000</button></div>'+
-    '<div class="cmp-bar">'+(ALL?'':'<label class="pf-sel">CLASS <select id="pfYear" aria-label="Portfolio class">'+opts+'</select></label> ')+'<button type="button" id="pfReset" class="cmp-back pf-reset">RESET PORTFOLIO</button></div>'+
+    '<p>You have <b>'+usd(B)+'</b> to invest in '+scope+'. <b>Click any player to open a trade ticket</b>: buy or sell any dollar amount, or short a player you think is overpriced. Up to <b>'+usd(CAP)+'</b> on any one player. Every trade fills at the <b>live price</b> as of last night&rsquo;s games, and your return is how far the price moves from your entry. The benchmark is the '+(ALL?'DSX index':'class index')+' (every player with a live price, equal-weighted), measured from your first trade. Saved on this browser.</p></div>'+
+    pfTabs()+
+    '<div class="cmp-bar">'+(ALL?'':'<label class="pf-sel">CLASS <select id="pfYear" aria-label="Portfolio class">'+opts+'</select></label> ')+'<button type="button" id="pfReset" class="cmp-back pf-reset">'+(PF.arm==='reset'?'CLICK AGAIN TO RESET':'RESET PORTFOLIO')+'</button></div>'+
     (st.mig?'<p class="pf-note">Portfolios now buy at the live price. Your earlier picks were re-struck at today&rsquo;s live prices, so your return starts from zero today.</p>':'')+
-    (asof?'<p class="pf-note">Live prices as of '+esc(asof)+' (games through last night).</p>':'')+
-    (c.nlive?'':'<p class="pf-note">No live prices for '+(ALL?'any class':'the '+PF.year+' class')+' yet, so nobody can be bought. Prices go live once the season is underway.</p>')+
-    '<div class="pf-tiles">'+tile('BUDGET',usd(B))+tile('INVESTED',usd(c.inv))+tile('CASH',usd(cash))+tile('VALUE OF HOLDINGS',usd(c.val))+tile('RETURN',pc(c.ret),rc(c.ret))+tile((ALL?'DSX INDEX':'CLASS INDEX')+(st.t0?' SINCE '+dt(st.t0).toUpperCase():''),pc(c.idx),rc(c.idx))+tile('VS INDEX',vs==null?'—':(vs>=0?'+':'')+(vs*100).toFixed(1)+' pts',rc(vs))+'</div>'+
-    '<h3 class="pf-h">YOUR HOLDINGS</h3><div class="pf-wrap"><table class="pf-tb"><thead><tr><th class="pl">PLAYER</th><th>ENTRY</th><th>NOW</th><th>INVESTED</th><th>VALUE</th><th>RETURN</th><th></th></tr></thead><tbody>'+hold+'</tbody></table></div>'+
-    '<h3 class="pf-h">THE MARKET &middot; '+(ALL?'ALL CLASSES':PF.year+' CLASS')+' &middot; PRICES AS OF LAST NIGHT</h3><input id="pfQ" class="pf-q" type="search" placeholder="Search player, ticker, school'+(ALL?' or class year':'')+'" value="'+esc(PF.q)+'" aria-label="Search players">'+
+    (st.fc&&st.fc.length?'<p class="pf-note pf-warn">Short closed automatically: '+esc(st.fc.join(', '))+'. The price doubled from your short price, which used up all the cash behind the short.</p>':'')+
+    (c.nlive?'':'<p class="pf-note">No live prices for '+(ALL?'any class':'the '+PF.year+' class')+' yet, so nobody can be traded. Prices go live once the season is underway.</p>')+
+    '<div class="pf-acct"><div class="pf-av"><i>ACCOUNT VALUE</i><b>'+usd2(c.acct)+'</b>'+
+      '<span class="'+rc(c.ret)+'">'+(c.ret==null?'No trades yet':sgn$(c.acct-B)+' ('+pc2(c.ret)+') ALL TIME')+'</span>'+
+      (pvd==null||!st.t0?'':'<span class="'+rc(pvd)+'">'+sgn$(pvd)+' TODAY</span>')+'</div>'+
+      '<div class="pf-pvc"><div id="pfPv" class="ch"></div>'+(pv.length>1?rangeBar(['1W','1M','ALL'],PF.rg,'data-pfrg'):'')+'</div></div>'+
+    '<div class="pf-tiles">'+tile('BUDGET',usd(B))+tile('INVESTED',usd(c.inv))+tile('CASH',usd2(cash))+tile('VALUE OF HOLDINGS',usd2(c.val))+tile('RETURN',pc(c.ret),rc(c.ret))+tile((ALL?'DSX INDEX':'CLASS INDEX')+(st.t0?' SINCE '+dt(st.t0).toUpperCase():''),pc(c.idx),rc(c.idx))+tile('VS INDEX',vs==null?'—':(vs>=0?'+':'')+(vs*100).toFixed(1)+' pts',rc(vs))+'</div>'+
+    '<h3 class="pf-h">YOUR HOLDINGS</h3><div class="pf-wrap"><table class="pf-tb"><thead><tr><th class="pl">PLAYER</th><th>SHARES</th><th>AVG ENTRY</th><th>NOW</th><th>TODAY</th><th>VALUE</th><th>RETURN</th><th></th></tr></thead><tbody>'+hold+'</tbody></table></div>'+
+    (asof?'<p class="pf-note">Live prices as of '+esc(asof)+' (games through last night). TODAY = the move since the previous morning&rsquo;s price.</p>':'')+
+    '<h3 class="pf-h">THE MARKET &middot; '+(ALL?'ALL CLASSES':PF.year+' CLASS')+' &middot; CLICK A PLAYER TO TRADE</h3><input id="pfQ" class="pf-q" type="search" placeholder="Search player, ticker, team'+(ALL?' or class year':'')+'" value="'+esc(PF.q)+'" aria-label="Search players">'+
     (cut?'<p class="pf-note">Showing the '+ALLN+' highest-priced of '+total+' players. Search to find any other player.</p>':'')+
-    '<div class="pf-wrap"><table class="pf-tb"><thead><tr><th class="r">#</th><th class="pl">PLAYER</th><th>PRICE TODAY</th><th></th></tr></thead><tbody>'+(mk||'<tr><td colspan="4" class="mut pf-empty">No match.</td></tr>')+'</tbody></table></div>'+
+    '<div class="pf-wrap"><table class="pf-tb"><thead><tr><th class="r">'+(ALL?'#':'RANK')+'</th><th class="pl">PLAYER</th><th>PRICE</th><th>TODAY</th><th></th></tr></thead><tbody>'+(mk||'<tr><td colspan="5" class="mut pf-empty">No match.</td></tr>')+'</tbody></table></div>'+
   '</div>';
+  drawChart(document.getElementById('pfPv'),pvc,{money:1,name:'Account value',empty:st.t0?'Your account chart fills in from the next morning&rsquo;s prices.':'Make your first trade and your account chart starts here.'});
   if(keep) window.scrollTo({top:y,behavior:'instant'});
+  needHist();
 }
+
+/* ---------------- trade ticket ---------------- */
+function tkItem(){ var t=PF.tk; if(!t) return null; var r=null; items().forEach(function(it){ if(it.k===t.k) r=it; }); return r; }
+function openTicket(k){
+  PF.tk={k:k,side:null,amt:'',err:'',msg:'',rg:'1M'};
+  var it=tkItem(); if(!it){ PF.tk=null; return; }
+  PF.tk.y=it.y; var h=PF.st.hold[k]; PF.tk.side=h?(h.sh?'COVER':'BUY'):'BUY';
+  PF.tk.from=document.activeElement;
+  tkRender(); needHist();
+  setTimeout(function(){ var i=document.getElementById('tkAmt'); if(i&&!(window.matchMedia&&window.matchMedia('(hover: none)').matches)) i.focus(); else { var x=document.querySelector('#tkOv .tk-x'); if(x) x.focus(); } },30);
+}
+function closeTicket(){ var f=PF.tk&&PF.tk.from; PF.tk=null; var o=document.getElementById('tkOv'); if(o) o.remove(); document.documentElement.classList.remove('tk-open'); try{ if(f&&f.focus&&document.body.contains(f)) f.focus(); }catch(_){} }
+window.pfCloseTicket=closeTicket;
+function tkLimits(it,side){
+  var st=PF.st, h=st.hold[it.k], l=live(it), basis=h?h.c:0, room=Math.max(0,cap()-basis);
+  if(side==='BUY'||side==='SHORT') return Math.max(0,Math.floor(Math.min(st.cash,room)*100)/100);
+  if(side==='SELL'||side==='COVER') return Math.floor(posVal(h,l)*100)/100;
+  return 0;
+}
+function tkProblem(it,side,d){
+  var st=PF.st, h=st.hold[it.k], l=live(it), nm=it.p.tkr;
+  if((side==='BUY'||side==='SHORT')&&l==null) return nm+' has no live price yet (no games this season), so he can&rsquo;t be traded.';
+  if(side==='SHORT'&&rankOf(it.y,it.p.tkr)===1&&l>=TOPPX-0.005) return nm+' is #1 in his class, so his price is already at the $1,000 top of the ladder and can&rsquo;t go up. Shorting him would be a free bet, so it&rsquo;s turned off.';
+  if(side==='BUY'&&h&&h.sh) return 'You are short '+nm+'. Cover the short before buying him.';
+  if(side==='SHORT'&&h&&!h.sh) return 'You own '+nm+'. Sell your shares before shorting him.';
+  if(!(d>0)) return 'Enter a dollar amount.';
+  if(d<1) return 'The smallest trade is $1.';
+  if(side==='BUY'||side==='SHORT'){
+    if(d>st.cash+0.004) return 'Not enough cash. You have '+usd2(st.cash)+'.';
+    if((h?h.c:0)+d>cap()+0.004) return 'That would put '+usd2((h?h.c:0)+d)+' on '+nm+'. The limit is '+usd(cap())+' per player.';
+  } else {
+    if(!h) return 'You don&rsquo;t have a position in '+nm+'.';
+    if(d>posVal(h,l)+0.004) return 'Your '+nm+' position is worth '+usd2(posVal(h,l))+'.';
+  }
+  return '';
+}
+function amtOf(t){ var v=parseFloat(String(t.amt).replace(/[$,\s]/g,'')); return isNaN(v)?0:Math.round(v*100)/100; }
+function tkExec(){
+  var t=PF.tk, it=tkItem(); if(!t||!it) return;
+  var d=amtOf(t), why=tkProblem(it,t.side,d);
+  if(why){ t.err=why; t.msg=''; tkRender(); return; }
+  var st=PF.st, h=st.hold[it.k], l=live(it), now=new Date().toISOString(), side=t.side, msg='';
+  if(side==='BUY'||side==='SHORT'){
+    if(!h){ h=st.hold[it.k]={s:0,c:0,t:now}; if(side==='SHORT') h.sh=1; }
+    var shs=d/l; h.s+=shs; h.c+=d; st.cash-=d;
+    st.tx.push({t:now,k:it.k,a:side==='BUY'?'B':'SH',d:d,p:l});
+    msg=(side==='BUY'?'Bought ':'Shorted ')+sh4(shs)+' shares of '+it.p.tkr+' at $'+px2(l)+' ('+usd2(d)+').';
+    if(!st.t0){ st.t0=now; st.i0=lvl(items()); }
+  } else if(side==='SELL'){
+    var px=l==null?h.c/h.s:l, s2=Math.min(h.s,d/px), f=s2/h.s; st.cash+=d; h.s-=s2; h.c-=h.c*f;
+    st.tx.push({t:now,k:it.k,a:'S',d:d,p:px}); msg='Sold '+sh4(s2)+' shares of '+it.p.tkr+' at $'+px2(px)+' ('+usd2(d)+').';
+  } else if(side==='COVER'){
+    var v=posVal(h,l), fr=v>0?Math.min(1,d/v):1, cs=h.s*fr, cpx=l==null?h.c/h.s:l; st.cash+=d; h.s-=cs; h.c-=h.c*fr;
+    st.tx.push({t:now,k:it.k,a:'CV',d:d,p:cpx}); msg='Covered '+sh4(cs)+' shares of '+it.p.tkr+' at $'+px2(cpx)+' ('+usd2(d)+' back to cash).';
+  }
+  if(h&&(h.s<1e-7||h.c<0.005||posVal(h,l)<0.005)) delete st.hold[it.k];
+  st.cash=Math.round(st.cash*100)/100;
+  delete st.mig; delete st.fc; trimTx(); save();
+  t.amt=''; t.err=''; t.msg=msg;
+  render(true); tkRender();
+}
+function tkRender(){
+  var t=PF.tk, it=tkItem(); if(!t||!it){ closeTicket(); return; }
+  var ov=document.getElementById('tkOv');
+  if(!ov){ ov=document.createElement('div'); ov.id='tkOv'; ov.className='tk-ov'; document.body.appendChild(ov); document.documentElement.classList.add('tk-open'); }
+  var p=it.p, l=live(it), h=PF.st.hold[it.k], ch=l==null?null:dchg(it.y,p.tkr), rk=rankOf(it.y,p.tkr);
+  var sides=h?(h.sh?['SHORT','COVER']:['BUY','SELL']):['BUY','SHORT'];
+  if(sides.indexOf(t.side)<0) t.side=sides[0];
+  var max=tkLimits(it,t.side), d=amtOf(t), est='';
+  if(d>0&&l!=null){
+    if(t.side==='BUY'||t.side==='SHORT') est='&asymp; '+sh4(d/l)+' shares at $'+px2(l)+' &middot; cash after '+usd2(PF.st.cash-d);
+    else if(t.side==='SELL') est='&asymp; '+sh4(Math.min(h?h.s:0,d/l))+' shares at $'+px2(l)+' &middot; cash after '+usd2(PF.st.cash+d);
+    else est='&asymp; '+sh4((h?h.s:0)*Math.min(1,d/Math.max(posVal(h,l),1e-9)))+' shares covered at $'+px2(l)+' &middot; cash after '+usd2(PF.st.cash+d);
+  }
+  var pos='';
+  if(h){ var v=posVal(h,l), r=v/h.c-1;
+    pos='<div class="tk-pos"><i>YOUR POSITION'+(h.sh?' &middot; SHORT':'')+'</i><span><b>'+sh4(h.s)+'</b> shares</span><span>avg '+(h.sh?'short price':'entry')+' <b>$'+px2(h.c/h.s)+'</b></span><span>value <b>'+usd2(v)+'</b></span><span class="'+rc(r)+'">'+pc(r)+'</span>'+
+      (h.sh?'<small>A short makes money when the price falls and loses when it rises. It closes automatically if the price reaches $'+px2(2*h.c/h.s)+' (double your short price).</small>':'')+'</div>'; }
+  var meta=[it.y+' CLASS',p.pos,p.nba&&p.nba!=='—'?p.nba:(p.school||''),rk?'CLASS RANK #'+rk:''].filter(Boolean).join(' &middot; ');
+  var why=d>0?tkProblem(it,t.side,d):'x', asof=''; try{ asof=LV.when(); }catch(_){}
+  ov.innerHTML='<div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkTitle">'+
+    '<button type="button" class="tk-x" data-tk="close" aria-label="Close the trade ticket">&times;</button>'+
+    '<div class="tk-hd"><div class="tk-t" id="tkTitle"><b>'+p.tkr+'</b> '+esc(p.name)+'</div><div class="tk-m">'+meta+'</div>'+
+      '<button type="button" class="tk-page" data-tk="page">PROSPECT PAGE &rarr;</button></div>'+
+    '<div class="tk-px"><b>'+(l==null?'NO LIVE PRICE':'$'+px2(l))+'</b>'+(ch?'<span class="'+rc(ch.d)+'">'+sgn$(ch.d)+' ('+pc2(ch.r)+') TODAY</span>':'')+'<span class="mut">IPO $'+px2(p.price)+'</span></div>'+
+    '<div class="tk-chart"><div id="tkCh" class="ch"></div>'+rangeBar(['1W','1M','ALL'],t.rg,'data-tkrg')+'</div>'+
+    pos+
+    '<div class="tk-sides" role="group" aria-label="Order type">'+sides.map(function(s){ return '<button type="button" data-tkside="'+s+'" aria-pressed="'+(s===t.side)+'" class="s-'+s.toLowerCase()+'">'+s+'</button>'; }).join('')+'</div>'+
+    '<label class="tk-amt"><span>AMOUNT</span><i>$</i><input id="tkAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="'+esc(t.amt)+'" aria-describedby="tkEst"></label>'+
+    '<div class="tk-chips">'+CHIPS.map(function(c){ return '<button type="button" data-tkamt="'+c+'"'+(c>max?' disabled':'')+'>$'+c.toLocaleString('en-US')+'</button>'; }).join('')+'<button type="button" data-tkamt="max"'+(max<1?' disabled':'')+'>MAX '+usd2(max)+'</button></div>'+
+    '<div class="tk-est" id="tkEst">'+(est||((t.side==='BUY'||t.side==='SHORT')?'Cash '+usd2(PF.st.cash)+' &middot; room left on '+p.tkr+' '+usd2(Math.max(0,cap()-(h?h.c:0))):'You can '+t.side.toLowerCase()+' up to '+usd2(max)+'.'))+'</div>'+
+    ((t.err||(d>0&&why))?'<div class="tk-err" role="alert">'+(t.err||why)+'</div>':'')+(t.msg?'<div class="tk-ok" role="status">'+esc(t.msg)+'</div>':'')+
+    '<button type="button" class="tk-go s-'+t.side.toLowerCase()+'" data-tk="go"'+(why?' aria-disabled="true"':'')+'>'+(d>0?t.side+' '+usd2(d)+' OF '+p.tkr:'ENTER AN AMOUNT')+'</button>'+
+    '<p class="tk-fine">Fills at the live price after last night&rsquo;s games'+(asof?' ('+esc(asof)+')':'')+'. '+(isAll()?'ALL DSX':it.y+' class')+' portfolio. Play money only.</p>'+
+  '</div>';
+  var pts=rangeCut(series(it.y,p.tkr),t.rg);
+  drawChart(document.getElementById('tkCh'),pts,{name:p.name,empty:H[it.y]===undefined?'Loading the price chart&hellip;':(l==null?'No live price this season yet.':'The daily chart starts with the first stored morning price.')});
+}
+document.addEventListener('input',function(e){ if(e.target&&e.target.id==='tkAmt'&&PF.tk){ var v=e.target.value.replace(/[^0-9.]/g,''); var i=v.indexOf('.'); if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2); PF.tk.amt=v; PF.tk.err=''; PF.tk.msg=''; tkRender(); var x=document.getElementById('tkAmt'); if(x){ x.focus(); try{ x.setSelectionRange(v.length,v.length); }catch(_){} } } });
+document.addEventListener('keydown',function(e){
+  if(!PF.tk) return;
+  if(e.key==='Escape'){ closeTicket(); return; }
+  if(e.key==='Enter'&&e.target&&e.target.id==='tkAmt'){ e.preventDefault(); tkExec(); return; }
+  if(e.key==='Tab'){ var f=document.querySelectorAll('#tkOv button:not([disabled]),#tkOv input'); if(!f.length) return; var a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } }
+});
+document.addEventListener('click',function(e){
+  var t=e.target; if(!t.closest||!PF.tk) return;
+  if(t.id==='tkOv'){ closeTicket(); return; }
+  if(!t.closest('#tkOv')) return;
+  var b=t.closest('[data-tk],[data-tkside],[data-tkamt],[data-tkrg]'); if(!b) return;
+  var it=tkItem(); if(!it) return;
+  if(b.dataset.tk==='close'){ closeTicket(); return; }
+  if(b.dataset.tk==='go'){ tkExec(); return; }
+  if(b.dataset.tk==='page'){ var y=it.y,k=it.p.tkr; closeTicket(); try{ if(CURCLASS!==y) setClass(y); route(k); window.scrollTo({top:0,behavior:'instant'}); }catch(err){ console.error(err); } return; }
+  if(b.dataset.tkside){ PF.tk.side=b.dataset.tkside; PF.tk.err=''; PF.tk.msg=''; PF.tk.amt=''; tkRender(); return; }
+  if(b.dataset.tkamt&&!b.disabled){ var m=tkLimits(it,PF.tk.side); PF.tk.amt=b.dataset.tkamt==='max'?String(m):String(Math.min(+b.dataset.tkamt,m)); PF.tk.err=''; PF.tk.msg=''; tkRender(); return; }
+  if(b.dataset.tkrg){ PF.tk.rg=b.dataset.tkrg; tkRender(); return; }
+});
+
+/* ---------------- routing ---------------- */
 function setYear(y){ PF.year=y; PF.st=load(); }
-function setMode(m){ PF.mode=m; PF.q=''; if(m!=='all'&&!PF.year) PF.year=pickYear(); PF.st=load(); }
+function setMode(m){ PF.mode=m; PF.q=''; PF.arm=''; if(m==='lg') return; if(m!=='all'&&!PF.year) PF.year=pickYear(); PF.st=load(); }
+function hashSet(h){ try{ if(location.hash!==h) history.replaceState(history.state,'',location.pathname+location.search+h); }catch(_){} }
+window.pfHash=hashSet;
 window.portfolio=function(){
+  if(PF.mode==='lg'){ render(false); return; }
   if(!PF.year) PF.year=pickYear();
   if(PF.auto&&!isAll()) PF.year=pickYear();
   PF.st=load();
-  try{ if(location.hash!=='#portfolio') history.replaceState(history.state,'',location.pathname+location.search+'#portfolio'); }catch(_){}
+  hashSet('#portfolio');
   render(false);
 };
-window.pfRefresh=function(){ if(currentRouteKey!=='PF') return; if(PF.auto&&!isAll()){ var y=pickYear(); if(y!==PF.year) setYear(y); } if(!PF.st) PF.st=load(); render(true); };
-window.pfClearHash=function(){ try{ if(/^#portfolio/.test(location.hash)) history.replaceState(history.state,'',location.pathname+location.search); }catch(_){} };
-function loadHash(){ if(!/^#portfolio/.test(location.hash)) return; if(currentRouteKey!=='PF') route('PF'); else window.portfolio(); }
-function act(k,dir){
-  var it=null; items().forEach(function(x){ if(x.k===k) it=x; }); if(!it) return;
-  var st=PF.st, h=st.hold[k], l=live(it);
-  if(dir>0){
-    if(l==null||st.cash<STEP||(h?h.c:0)+STEP>cap()) return;
-    if(!h) h=st.hold[k]={s:0,c:0,t:new Date().toISOString()};
-    h.s+=STEP/l; h.c+=STEP; st.cash-=STEP;
-    if(!st.t0){ st.t0=new Date().toISOString(); st.i0=lvl(items()); }
-  } else {
-    if(!h||!(h.c>0)) return;
-    var sh=l==null?h.s*Math.min(1,STEP/h.c):Math.min(h.s,STEP/l), f=sh/h.s;
-    st.cash+=l==null?h.c*f:sh*l; h.s-=sh; h.c-=h.c*f;
-    if(h.s<1e-9||h.c<0.5) delete st.hold[k];
-  }
-  delete st.mig; save(); render(true);
+window.pfRefresh=function(){ if(currentRouteKey!=='PF') return; if(PF.mode==='lg'){ render(true); return; } if(PF.auto&&!isAll()){ var y=pickYear(); if(y!==PF.year) setYear(y); } if(!PF.st) PF.st=load(); render(true); if(PF.tk) tkRender(); };
+window.pfClearHash=function(){ closeTicket(); try{ if(/^#portfolio/.test(location.hash)) history.replaceState(history.state,'',location.pathname+location.search); }catch(_){} };
+function loadHash(){
+  var m=/^#portfolio(?:\/(leagues|league|join)(?:\/([A-Za-z0-9_-]+))?)?/.exec(location.hash); if(!m) return;
+  if(m[1]){ PF.mode='lg'; if(typeof window.lgFromHash==='function') window.lgFromHash(m[1],m[2]||''); }
+  if(currentRouteKey!=='PF') route('PF'); else window.portfolio();
 }
 document.addEventListener('click',function(e){
   var t=e.target; if(!t.closest) return;
   if(t.closest('#pfBtn')){ if(currentRouteKey==='PF') route('MKT'); else { route('PF'); window.scrollTo({top:0,behavior:'instant'}); } return; }
-  if(currentRouteKey!=='PF') return;
+  if(currentRouteKey!=='PF'||PF.tk) return;
   if(t.closest('#pfBack')){ route('MKT'); return; }
-  if(t.closest('#pfReset')){ PF.st=fresh(); save(); render(true); return; }
-  var m=t.closest('[data-pfmode]'); if(m){ if(m.dataset.pfmode!==PF.mode){ setMode(m.dataset.pfmode); render(true); } return; }
-  var b=t.closest('[data-pf]'); if(b&&!b.disabled) act(b.dataset.t,b.dataset.pf==='add'?1:-1);
+  if(t.closest('#pfReset')){ if(PF.arm!=='reset'){ PF.arm='reset'; render(true); return; } PF.arm=''; PF.st=fresh(); save(); render(true); return; }
+  var m=t.closest('[data-pfmode]'); if(m){ if(m.dataset.pfmode!==PF.mode){ setMode(m.dataset.pfmode); if(PF.mode==='lg'&&typeof window.lgEnter==='function') window.lgEnter(); else hashSet('#portfolio'); render(true); } return; }
+  var rg=t.closest('[data-pfrg]'); if(rg){ PF.rg=rg.dataset.pfrg; render(true); return; }
+  if(PF.mode==='lg') return;
+  var r=t.closest('[data-pft]'); if(r){ openTicket(r.dataset.pft); return; }
+  if(PF.arm){ PF.arm=''; render(true); }
 });
 document.addEventListener('change',function(e){ if(e.target&&e.target.id==='pfYear'&&currentRouteKey==='PF'){ PF.auto=false; setYear(e.target.value); PF.q=''; render(true); } });
 document.addEventListener('input',function(e){ if(e.target&&e.target.id==='pfQ'&&currentRouteKey==='PF'){ PF.q=e.target.value; render(true); var i=document.getElementById('pfQ'); if(i){ i.focus(); try{ i.setSelectionRange(PF.q.length,PF.q.length); }catch(_){} } } });
 window.addEventListener('hashchange',loadHash);
+/* open a ticket from anywhere on the site (the TRADE button on a prospect page) */
+window.pfTrade=function(y,tkr){
+  PF.mode='class'; PF.auto=false; PF.year=y; PF.q=''; PF.st=load();
+  if(currentRouteKey!=='PF') route('PF'); else render(false);
+  window.scrollTo({top:0,behavior:'instant'});
+  openTicket(tkr);
+};
 try{ loadHash(); }catch(err){ console.error(err); }
 })();
 /*PF-JS-END*/
