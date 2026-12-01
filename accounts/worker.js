@@ -77,6 +77,8 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS boards3_year ON boards3(year, updated)`,
   `CREATE TABLE IF NOT EXISTS class_lock(year INTEGER PRIMARY KEY, lock_at INTEGER)`,
   `CREATE TABLE IF NOT EXISTS ratelimit(k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)`,
+  // BOARD HISTORY (Dec 1 2026): the last save of each day, per board, so analysts can see how their board moved
+  `CREATE TABLE IF NOT EXISTS board_snaps(user_id TEXT NOT NULL, year INTEGER NOT NULL, slot INTEGER NOT NULL, day TEXT NOT NULL, picks TEXT NOT NULL, tiers TEXT, PRIMARY KEY(user_id, year, slot, day))`,
   // LEAGUES (Dec 1 2026): private friend groups that enter the rookie drafts they really held; the site scores each team IPO -> live
   `CREATE TABLE IF NOT EXISTS leagues(id TEXT PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL, owner TEXT NOT NULL, years TEXT NOT NULL, locked INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS leagues_code ON leagues(code)`,
@@ -92,7 +94,7 @@ function init(env) {
 }
 /* columns added after launch (ALTER TABLE has no IF NOT EXISTS; a race with another isolate just fails "duplicate column") */
 async function addCols(env) {
-  const want = [['boards3', 'share', 'INTEGER'], ['users', 'private', 'INTEGER']];
+  const want = [['boards3', 'share', 'INTEGER'], ['users', 'private', 'INTEGER'], ['boards3', 'meta', 'TEXT'], ['notes', 'tags', 'TEXT']];
   for (const [t, c, ty] of want) {
     const have = ((await env.DB.prepare(`PRAGMA table_info(${t})`).all()).results || []).map(r => r.name);
     if (!have.includes(c)) { try { await env.DB.prepare(`ALTER TABLE ${t} ADD COLUMN ${c} ${ty}`).run(); } catch (e) { if (!/duplicate/i.test(String(e && e.message))) throw e; } }
@@ -209,6 +211,32 @@ const cleanNote = t => t.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace
 const isOwner = (env, id) => String(env.OWNER_IDS || '').split(',').map(x => x.trim()).filter(Boolean).includes(id);
 const isPublic = (b, priv) => !priv && (b.share === 1 || (b.share == null && !!b.main));
 
+
+/* ---------- board meta (Dec 1 2026): tier breaks + watch list ----------
+   tiers: [{at, name}] -- a break ABOVE the board's player number at+1 (at = players above the break; at 0 = the name of tier 1)
+   watch: [TKR] -- the analyst's own watch list (never shown on The Floor) */
+const NOTE_TAGS = ['SHOOTER', 'DEFENDER', 'PLAYMAKER', 'SLASHER', 'RIM PROTECTOR', 'REBOUNDER', 'ATHLETE', 'MOTOR', 'HIGH IQ', 'UPSIDE', 'RAW', 'MEDICAL', 'NEED FILM'];
+const TIER_MAX = 30, WATCH_MAX = 80;
+function parseMeta(t) { try { const m = JSON.parse(t || '{}') || {}; return { tiers: Array.isArray(m.tiers) ? m.tiers : [], watch: Array.isArray(m.watch) ? m.watch : [] }; } catch (_) { return { tiers: [], watch: [] }; } }
+/* returns {meta} or {err} */
+function cleanMeta(year, meta, n) {
+  if (!meta || typeof meta !== 'object') return { err: 'bad meta' };
+  const R = ROSTER[year] || {}, tiers = [], seen = new Set();
+  for (const t of (Array.isArray(meta.tiers) ? meta.tiers : [])) {
+    if (!t || typeof t !== 'object') return { err: 'bad tier' };
+    const at = t.at, name = typeof t.name === 'string' ? t.name.trim().replace(/\s+/g, ' ') : '';
+    if (!Number.isInteger(at) || at < 0 || at >= Math.max(1, n) || seen.has(at)) continue;   // drop breaks the board no longer has room for
+    if (name && (!BOARD_NAME_RE.test(name) || dirty(name))) return { err: 'Tier names are up to 30 letters, numbers and simple punctuation.' };
+    seen.add(at); tiers.push({ at, name });
+  }
+  if (tiers.length > TIER_MAX) return { err: 'Up to ' + TIER_MAX + ' tiers.' };
+  tiers.sort((a, b) => a.at - b.at);
+  const watch = [];
+  for (const k of (Array.isArray(meta.watch) ? meta.watch : [])) { if (typeof k === 'string' && Object.prototype.hasOwnProperty.call(R, k) && !watch.includes(k)) watch.push(k); }
+  if (watch.length > WATCH_MAX) return { err: 'Up to ' + WATCH_MAX + ' players on a watch list.' };
+  return { meta: { tiers, watch } };
+}
+const utcDay = t => new Date(t).toISOString().slice(0, 10);
 
 /* ---------- leagues helpers (Dec 1 2026) ---------- */
 const LG_YEARS = Object.keys(LROSTER).map(Number).sort((a, b) => b - a);
@@ -348,9 +376,9 @@ async function classInfo(env) {
   return out;
 }
 async function userBoards(env, uid, year, priv) {
-  const rs = await env.DB.prepare('SELECT slot, name, main, picks, updated, share FROM boards3 WHERE user_id=? AND year=? ORDER BY slot').bind(uid, year).all();
+  const rs = await env.DB.prepare('SELECT slot, name, main, picks, updated, share, meta FROM boards3 WHERE user_id=? AND year=? ORDER BY slot').bind(uid, year).all();
   return (rs.results || []).map(r => ({ slot: r.slot, name: r.name, main: !!r.main, picks: JSON.parse(r.picks), updated: r.updated,
-    share: r.share == null ? null : !!r.share, public: isPublic(r, priv) }));
+    share: r.share == null ? null : !!r.share, public: isPublic(r, priv), meta: parseMeta(r.meta) }));
 }
 function boardsOut(year, boards, info) {
   const m = boards.find(b => b.main) || null;
@@ -406,16 +434,16 @@ async function handle(req, env) {
       return json(req, env, { year, boards, classes: await classInfo(env) });
     }
     const slot = +a[3];
-    const row = await env.DB.prepare(`SELECT u.id, u.name, u.created, b.slot, b.name bname, b.main, b.picks, b.updated FROM boards3 b JOIN users u ON u.id=b.user_id
+    const row = await env.DB.prepare(`SELECT u.id, u.name, u.created, b.slot, b.name bname, b.main, b.picks, b.updated, b.meta FROM boards3 b JOIN users u ON u.id=b.user_id
       WHERE u.name_key=? AND b.year=? AND b.slot=? AND ${PUB}`).bind(a[2], year, slot).first();
     if (!row) return json(req, env, { error: 'notfound', message: 'That board is private or does not exist.' }, 404);
     const picks = JSON.parse(row.picks), on = new Set(picks);
-    const ns = await env.DB.prepare('SELECT tkr, text, updated FROM notes WHERE user_id=? AND year=?').bind(row.id, year).all();
-    const notes = {}; (ns.results || []).forEach(r => { if (on.has(r.tkr)) notes[r.tkr] = { text: r.text, updated: r.updated }; });
+    const ns = await env.DB.prepare('SELECT tkr, text, updated, tags FROM notes WHERE user_id=? AND year=?').bind(row.id, year).all();
+    const notes = {}; (ns.results || []).forEach(r => { if (on.has(r.tkr)) notes[r.tkr] = { text: r.text, updated: r.updated, tags: r.tags ? JSON.parse(r.tags) : [] }; });
     const others = await env.DB.prepare(`SELECT b.slot, b.name bname, b.main, b.picks FROM boards3 b JOIN users u ON u.id=b.user_id WHERE u.id=? AND b.year=? AND ${PUB} ORDER BY b.slot`).bind(row.id, year).all();
     return json(req, env, {
       year, analyst: { name: row.name, key: a[2], since: row.created, official: isOwner(env, row.id) },
-      board: { slot: row.slot, name: row.bname, main: !!row.main, picks, updated: row.updated }, notes,
+      board: { slot: row.slot, name: row.bname, main: !!row.main, picks, updated: row.updated, tiers: parseMeta(row.meta).tiers }, notes,
       boards: (others.results || []).map(r => ({ slot: r.slot, name: r.bname, main: !!r.main, count: JSON.parse(r.picks).length })),
       classes: await classInfo(env),
     });
@@ -453,6 +481,7 @@ async function handle(req, env) {
       env.DB.prepare('DELETE FROM boards WHERE user_id=?').bind(user.id),
       env.DB.prepare('DELETE FROM boards3 WHERE user_id=?').bind(user.id),
       env.DB.prepare('DELETE FROM notes WHERE user_id=?').bind(user.id),
+      env.DB.prepare('DELETE FROM board_snaps WHERE user_id=?').bind(user.id),
       env.DB.prepare('DELETE FROM sessions WHERE user_id=?').bind(user.id),
       env.DB.prepare('DELETE FROM identities WHERE user_id=?').bind(user.id),
       env.DB.prepare('DELETE FROM users WHERE id=?').bind(user.id),
@@ -468,9 +497,9 @@ async function handle(req, env) {
   if ((a = /^\/notes\/(20\d\d)(?:\/([A-Z0-9]{2,8}))?$/.exec(path))) {
     const year = +a[1], tkr = a[2] || null;
     if (m === 'GET' && !tkr) {
-      const rs = await env.DB.prepare('SELECT tkr, text, updated FROM notes WHERE user_id=? AND year=?').bind(user.id, year).all();
-      const notes = {}; (rs.results || []).forEach(r => { notes[r.tkr] = { text: r.text, updated: r.updated }; });
-      return json(req, env, { year, notes, max: NOTE_MAX });
+      const rs = await env.DB.prepare('SELECT tkr, text, updated, tags FROM notes WHERE user_id=? AND year=?').bind(user.id, year).all();
+      const notes = {}; (rs.results || []).forEach(r => { notes[r.tkr] = { text: r.text, updated: r.updated, tags: r.tags ? JSON.parse(r.tags) : [] }; });
+      return json(req, env, { year, notes, max: NOTE_MAX, tags: NOTE_TAGS });
     }
     if (m === 'PUT' && tkr) {
       if (!ROSTER[year] || !Object.prototype.hasOwnProperty.call(ROSTER[year], tkr)) return json(req, env, { error: 'bad', message: 'That player is not in this class.' }, 400);
@@ -482,11 +511,20 @@ async function handle(req, env) {
       if (why) return json(req, env, { error: 'note', message: why }, 400);
       if (!(await limit(env, 'save:' + user.id, SAVES_PER_HOUR, 3600e3))) return json(req, env, { error: 'busy', message: 'Too many saves this hour. Try again shortly.' }, 429);
       const text = cleanNote(body.text), t = now();
-      if (!text) { await env.DB.prepare('DELETE FROM notes WHERE user_id=? AND year=? AND tkr=?').bind(user.id, year, tkr).run(); return json(req, env, { year, tkr, text: '', updated: null }); }
-      await env.DB.prepare('INSERT INTO notes(user_id,year,tkr,text,updated) VALUES(?,?,?,?,?) ON CONFLICT(user_id,year,tkr) DO UPDATE SET text=excluded.text, updated=excluded.updated')
-        .bind(user.id, year, tkr, text, t).run();
-      return json(req, env, { year, tkr, text, updated: t });
+      const tags = [];
+      if (body.tags !== undefined) {
+        if (!Array.isArray(body.tags) || body.tags.length > 5) return json(req, env, { error: 'note', message: 'Up to 5 tags per player.' }, 400);
+        for (const g of body.tags) { if (!NOTE_TAGS.includes(g)) return json(req, env, { error: 'note', message: 'Unknown tag.' }, 400); if (!tags.includes(g)) tags.push(g); }
+      }
+      if (!text && !tags.length) { await env.DB.prepare('DELETE FROM notes WHERE user_id=? AND year=? AND tkr=?').bind(user.id, year, tkr).run(); return json(req, env, { year, tkr, text: '', tags: [], updated: null }); }
+      await env.DB.prepare('INSERT INTO notes(user_id,year,tkr,text,updated,tags) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,year,tkr) DO UPDATE SET text=excluded.text, updated=excluded.updated, tags=excluded.tags')
+        .bind(user.id, year, tkr, text, t, JSON.stringify(tags)).run();
+      return json(req, env, { year, tkr, text, tags, updated: t });
     }
+  }
+  if ((a = /^\/boards\/(20\d\d)\/(\d)\/history$/.exec(path)) && m === 'GET') {
+    const rs = await env.DB.prepare('SELECT day, picks, tiers FROM board_snaps WHERE user_id=? AND year=? AND slot=? ORDER BY day DESC LIMIT 200').bind(user.id, +a[1], +a[2]).all();
+    return json(req, env, { year: +a[1], slot: +a[2], days: (rs.results || []).map(r => ({ day: r.day, picks: JSON.parse(r.picks), tiers: r.tiers ? JSON.parse(r.tiers) : [] })) });
   }
   if ((a = /^\/boards\/(20\d\d)(?:\/(\d))?$/.exec(path))) {
     const year = +a[1], info = classes[year], slotArg = a[2] ? +a[2] : null;
@@ -508,14 +546,20 @@ async function handle(req, env) {
       const slot = slotArg !== null ? slotArg : ((boards.find(x => x.main) || boards[0] || { slot: 1 }).slot);
       const cur = boards.find(x => x.slot === slot);
       const wantPicks = body.picks !== undefined, wantName = body.name !== undefined, wantMain = body.main === true;
-      const wantShare = body.share !== undefined;
+      const wantShare = body.share !== undefined, wantMeta = body.meta !== undefined;
       if (wantShare && !(body.share === true || body.share === false || body.share === null)) return json(req, env, { error: 'bad' }, 400);
-      if (!wantPicks && !wantName && !wantMain && !wantShare) return json(req, env, { error: 'bad' }, 400);
-      if (locked && (wantPicks || wantMain || !cur)) return lockedRes();
+      if (!wantPicks && !wantName && !wantMain && !wantShare && !wantMeta) return json(req, env, { error: 'bad' }, 400);
+      if (locked && (wantPicks || wantMain || wantMeta || !cur)) return lockedRes();
       let picks = null;
       if (wantPicks) {
         picks = cleanPicks(year, body.picks);
         if (!picks) return json(req, env, { error: 'bad', message: 'That board has a player who is not in this class, or a duplicate.' }, 400);
+      }
+      let meta = null;
+      if (wantMeta) {
+        const n = (picks || (cur && cur.picks) || []).length, r = cleanMeta(year, body.meta, n);
+        if (r.err) return json(req, env, { error: 'bad', message: r.err }, 400);
+        meta = r.meta;
       }
       let name = null;
       if (wantName) {
@@ -533,16 +577,22 @@ async function handle(req, env) {
       if (!cur) {
         const main = boards.length === 0 || wantMain ? 1 : 0;
         if (main && boards.length) stmts.push(env.DB.prepare('UPDATE boards3 SET main=0 WHERE user_id=? AND year=?').bind(user.id, year));
-        stmts.push(env.DB.prepare('INSERT INTO boards3(user_id,year,slot,name,main,picks,created,updated,share) VALUES(?,?,?,?,?,?,?,?,?)')
-          .bind(user.id, year, slot, name, main, JSON.stringify(picks || []), t, t, wantShare && body.share !== null ? (body.share ? 1 : 0) : null));
+        stmts.push(env.DB.prepare('INSERT INTO boards3(user_id,year,slot,name,main,picks,created,updated,share,meta) VALUES(?,?,?,?,?,?,?,?,?,?)')
+          .bind(user.id, year, slot, name, main, JSON.stringify(picks || []), t, t, wantShare && body.share !== null ? (body.share ? 1 : 0) : null, JSON.stringify(meta || { tiers: [], watch: [] })));
       } else {
         if (picks) stmts.push(env.DB.prepare('UPDATE boards3 SET picks=?, updated=? WHERE user_id=? AND year=? AND slot=?').bind(JSON.stringify(picks), t, user.id, year, slot));
         if (name) stmts.push(env.DB.prepare('UPDATE boards3 SET name=? WHERE user_id=? AND year=? AND slot=?').bind(name, user.id, year, slot));
+        if (meta) stmts.push(env.DB.prepare('UPDATE boards3 SET meta=?, updated=? WHERE user_id=? AND year=? AND slot=?').bind(JSON.stringify(meta), t, user.id, year, slot));
         if (wantShare) stmts.push(env.DB.prepare('UPDATE boards3 SET share=? WHERE user_id=? AND year=? AND slot=?').bind(body.share === null ? null : (body.share ? 1 : 0), user.id, year, slot));
         if (wantMain && !cur.main) {
           stmts.push(env.DB.prepare('UPDATE boards3 SET main=0 WHERE user_id=? AND year=?').bind(user.id, year));
           stmts.push(env.DB.prepare('UPDATE boards3 SET main=1 WHERE user_id=? AND year=? AND slot=?').bind(user.id, year, slot));
         }
+      }
+      if (picks || meta || !cur) {   // today's snapshot of this board (the last save of the day wins)
+        const sp = picks || (cur && cur.picks) || [], st = meta ? meta.tiers : (cur && cur.meta ? cur.meta.tiers : []);
+        stmts.push(env.DB.prepare('INSERT INTO board_snaps(user_id,year,slot,day,picks,tiers) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,year,slot,day) DO UPDATE SET picks=excluded.picks, tiers=excluded.tiers')
+          .bind(user.id, year, slot, utcDay(t), JSON.stringify(sp), JSON.stringify(st || [])));
       }
       if (stmts.length) await env.DB.batch(stmts);
       const out = boardsOut(year, await userBoards(env, user.id, year, user.private), info);
@@ -554,7 +604,8 @@ async function handle(req, env) {
       const cur = boards.find(x => x.slot === slotArg);
       if (!cur) return json(req, env, boardsOut(year, boards, info));
       if (locked) return lockedRes();
-      const stmts = [env.DB.prepare('DELETE FROM boards3 WHERE user_id=? AND year=? AND slot=?').bind(user.id, year, slotArg)];
+      const stmts = [env.DB.prepare('DELETE FROM boards3 WHERE user_id=? AND year=? AND slot=?').bind(user.id, year, slotArg),
+        env.DB.prepare('DELETE FROM board_snaps WHERE user_id=? AND year=? AND slot=?').bind(user.id, year, slotArg)];
       const rest = boards.filter(x => x.slot !== slotArg);
       if (cur.main && rest.length) stmts.push(env.DB.prepare('UPDATE boards3 SET main=1 WHERE user_id=? AND year=? AND slot=?').bind(user.id, year, rest[0].slot));
       await env.DB.batch(stmts);
