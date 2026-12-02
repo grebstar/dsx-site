@@ -431,7 +431,11 @@ async function handle(req, env) {
         WHERE b.year=? AND ${PUB} AND b.picks<>'[]' ORDER BY b.updated DESC LIMIT 500`).bind(year).all();
       const boards = (rs.results || []).map(r => { const pk = JSON.parse(r.picks);
         return { analyst: r.name, key: r.name_key, official: isOwner(env, r.id), slot: r.slot, name: r.bname, main: !!r.main, count: pk.length, top: pk.slice(0, 5), updated: r.updated }; });
-      return json(req, env, { year, boards, classes: await classInfo(env) });
+      // counts only: private boards add to the totals but never send a name, board name or rank
+      const ct = await env.DB.prepare(`SELECT COUNT(*) n, COUNT(DISTINCT b.user_id) a, SUM(CASE WHEN ${PUB} THEN 1 ELSE 0 END) p FROM boards3 b JOIN users u ON u.id=b.user_id
+        WHERE b.year=? AND b.picks<>'[]' AND u.name IS NOT NULL`).bind(year).first();
+      const privateBoards = Math.max(0, ((ct && ct.n) || 0) - ((ct && ct.p) || 0)), analysts = (ct && ct.a) || 0;
+      return json(req, env, { year, boards, privateBoards, analysts, classes: await classInfo(env) });
     }
     const slot = +a[3];
     const row = await env.DB.prepare(`SELECT u.id, u.name, u.created, b.slot, b.name bname, b.main, b.picks, b.updated, b.meta FROM boards3 b JOIN users u ON u.id=b.user_id
