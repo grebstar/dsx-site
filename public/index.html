@@ -106,6 +106,8 @@ tr.ghost:hover>td{background:#14161C}
 @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tape-item{display:inline-flex;align-items:center;gap:8px;padding:0 16px;height:30px;font-size:11.5px;border-right:1px solid var(--line)}
 .tape-item .tk{color:var(--amber);font-weight:600;letter-spacing:.06em}
+.crk{font-family:var(--mono);font-size:.55em;font-weight:600;letter-spacing:.06em;color:var(--lbl);margin-left:.45em;vertical-align:.15em}
+.tape-item .crk,.tile .crk{font-size:.8em;vertical-align:0}
 
 .shell{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - var(--chrome,68px))}
 .rail{border-right:1px solid var(--line);background:#0A0C11;padding:8px 0;position:sticky;top:var(--chrome,68px);align-self:start;max-height:calc(100vh - var(--chrome,68px));overflow-y:auto}
@@ -2202,7 +2204,7 @@ html.dk2-open{overflow:hidden}
 /* trade ticket */
 html.tk-open{overflow:hidden}
 .tk-ov{position:fixed;inset:0;z-index:9000;background:rgba(3,4,6,.72);display:flex;justify-content:flex-end}
-.tk{position:relative;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-left:1px solid var(--amber-d);padding:18px 18px 26px;box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+.tk-ov>.tk{position:relative;width:min(440px,100%);height:100%;overflow-y:auto;background:var(--panel);border-left:1px solid var(--amber-d);padding:18px 18px 26px;box-shadow:-12px 0 40px rgba(0,0,0,.5)}
 .tk-x{position:absolute;top:8px;right:8px;width:38px;height:38px;background:transparent;border:1px solid var(--line2);color:var(--ink);font-size:22px;cursor:pointer;line-height:1}
 .tk-hd{padding-right:44px}.tk-t{font-family:var(--cond);font-size:20px;color:var(--ink)}.tk-t b{color:var(--amber);margin-right:6px}
 .tk-m{font-size:10px;letter-spacing:.1em;color:var(--lbl);margin:4px 0 6px}
@@ -2222,7 +2224,7 @@ html.tk-open{overflow:hidden}
 .tk-go{width:100%;border:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;padding:14px 10px;cursor:pointer;min-height:48px}
 .tk-go.s-buy,.tk-go.s-cover{background:var(--up);color:#06130C}.tk-go.s-sell,.tk-go.s-short{background:var(--down);color:#1A0507}.tk-go[aria-disabled="true"]{opacity:.45}
 .tk-fine{font-size:10.5px;color:var(--mute);line-height:1.5;margin:10px 0 0}
-@media (max-width:640px){.tk-ov{align-items:flex-end}.tk{width:100%;height:auto;max-height:94vh;border-left:none;border-top:1px solid var(--amber-d)}.tk-px b{font-size:32px}}
+@media (max-width:640px){.tk-ov{align-items:flex-end}.tk-ov>.tk{width:100%;height:auto;max-height:94vh;border-left:none;border-top:1px solid var(--amber-d)}.tk-px b{font-size:32px}}
 /* prospect page */
 .pch-card .pch{padding:4px 2px 2px}.pch-trade{margin-top:12px;background:var(--amber-g);border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;padding:9px 14px;cursor:pointer;min-height:38px}.pch-trade:hover{background:var(--amber);color:#14100A}
 .tradebtn{display:inline-flex;align-items:center;justify-content:center;margin-left:8px;background:transparent;border:1.5px solid var(--up);color:var(--up);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;padding:9px 14px;cursor:pointer;min-height:38px;align-self:center}.tradebtn:hover{background:var(--up);color:#06130C}
@@ -3225,8 +3227,9 @@ const LV = (function(){
 })();
 /*LIVE-JS-END*/
 
+function crk(n){ return n==null?'':`<span class="crk" title="Class rank ${n}">(${n})</span>`; }
 function renderTape(){
-  const one=D.map(p=>`<span class="tape-item"><span class="tk">${p.tkr}</span><span>${f2(px(p))}</span>`+
+  const one=D.map(p=>`<span class="tape-item"><span class="tk">${p.tkr}</span><span>${f2(px(p))}${crk(p.crank)}</span>`+
     (chg(p)==null?'<span class="mut">\u2014</span>':`<span class="${cls(chg(p))}">${arw(chg(p))} ${pct(chg(p))}</span>`)+`</span>`).join('');
   document.getElementById('tape').innerHTML=one+one;
 }
@@ -3866,13 +3869,13 @@ function player(p){
     ${typeof filmBtn==='function'?filmBtn(p):''}${typeof tradeBtn==='function'?tradeBtn(p):''}</div><!--/qact-->
     <div class="jumpbar" aria-label="Jump to a section"></div>
     ${HASS(p)?`<div class="qpx settled">
-      <div class="chain">${[{l:'IPO',v:px(p)}].concat(p.seasons.map((S,si)=>
-          ({l:si===p.seasons.length-1?'LAST SEASON CLOSE &middot; '+S.label:S.label, v:spx(p,S)})))
+      <div class="chain">${[{l:'IPO',v:px(p),r:p.crank}].concat(p.seasons.map((S,si)=>
+          ({l:si===p.seasons.length-1?'LAST SEASON CLOSE &middot; '+S.label:S.label, v:spx(p,S), r:S.crank})))
         .map((s,i,a)=>`${i?'<span class="arrow">&rarr;</span>':''}<span class="stp${i===a.length-1?' now':''}">`+
-             `<span class="sl">${s.l}</span><span class="sv">$${f2(s.v)}</span></span>`).join('')}</div>
+             `<span class="sl">${s.l}</span><span class="sv">$${f2(s.v)}${crk(s.r)}</span></span>`).join('')}</div>
       <div data-lvret="${p.tkr}">${retBlock(p)}</div>
       <div class="lbl">IPO #${p.crank} &rarr; ${lastS(p).label} CLOSE #${lastS(p).crank} &middot; UNIVERSE #${p.U} ${p.tier!=null?'&middot; TIER '+p.tier:''}</div>${typeof navShareBtn==='function'?navShareBtn(p):''}</div>`
-    :(p.watch?`<div class="qpx"><div class="p" style="font-size:34px">UNRANKED</div><div class="c mut">NO IPO PRICE</div><div class="lbl">ON ${p.cov} OF ${CM().nb} BOARDS &middot; NEEDS 3 TO RANK</div>${typeof navShareBtn==='function'?navShareBtn(p):''}</div>`:`<div class="qpx"><div class="p">$${f2(px(p))}</div>
+    :(p.watch?`<div class="qpx"><div class="p" style="font-size:34px">UNRANKED</div><div class="c mut">NO IPO PRICE</div><div class="lbl">ON ${p.cov} OF ${CM().nb} BOARDS &middot; NEEDS 3 TO RANK</div>${typeof navShareBtn==='function'?navShareBtn(p):''}</div>`:`<div class="qpx"><div class="p">$${f2(px(p))}${crk(p.crank)}</div>
       <div data-lvret26="${p.tkr}">${ret26(p)}</div>
       <div class="c ${p.pop==null?'mut':cls(p.pop)}">${p.pop==null?'NO SUMMER LEAGUE DATA':arw(p.pop)+' '+pct(p.pop)+' <span class="mut">POST-VEGAS</span>'}</div>
       <div class="lbl">COMPOSITE #${p.crank} &middot; UNIVERSE #${p.U} ${p.tier!=null?'&middot; TIER '+p.tier:''}</div>${typeof navShareBtn==='function'?navShareBtn(p):''}</div>`)}
@@ -4626,7 +4629,7 @@ function market(){
   <div class="card tcard"><h3 role="button" tabindex="0" aria-expanded="false" onclick="tcardToggle(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tcardToggle(this)}">ALL LISTINGS <em>CLICK A TILE</em></h3><div class="pad">
     <div class="heat">${D.map(p=>`<button class="tile" data-k="${p.tkr}">
       <div class="tk">${p.tkr}</div><div class="nm">${p.name.toUpperCase()}</div>
-      <div class="px">$${f2(px(p))}</div>
+      <div class="px">$${f2(px(p))}${crk(p.crank)}</div>
       <div class="q" style="color:${QCOL[p.quad]}">${p.quad}</div>
       <div class="fill" style="width:${px(p)/px(D[0])*100}%"></div></button>`).join('')}</div>
     <div class="legend">Bar width = offer price relative to the top listing. Colour = opportunity/upside quadrant.</div>
