@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script id="nocount">
+/* owner opt-out from Cloudflare Web Analytics: open /?nocount=1 once per device (/?nocount=0 undoes it) */
+(function(){try{
+var m=/[?&]nocount=([01])(&|$)/.exec(location.search),on=m?m[1]==='1':/(^|; )dsx_nocount=1/.test(document.cookie);
+if(!m&&!on)return;
+/* shortcut: iPhone browsers cap script-set cookies at 7 days, so it is renewed on every visit; after a week away reopen the link (a server-set cookie would lift the cap) */
+document.cookie='dsx_nocount=1; domain=thedraftstockexchange.com; path=/; secure; samesite=lax; max-age='+(on?31536000:0);
+if(m){history.replaceState(history.state,'',location.pathname+location.search.replace(/[?&]nocount=[01]/,'').replace(/^&/,'?')+location.hash);
+document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.setAttribute('role','status');
+d.textContent=on?'This device is no longer counted in site traffic.':'This device is counted in site traffic again.';
+d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px;background:#E0B24A;color:#07080A;font:600 14px sans-serif;text-align:center';
+document.body.appendChild(d);setTimeout(function(){d.remove()},6000)});}
+if(!on)return;
+/* the Cloudflare beacon posts to /cdn-cgi/rum by sendBeacon or XHR; swallow only those */
+var rum=function(u){return String(u).indexOf('/cdn-cgi/rum')>=0},sb=navigator.sendBeacon,o=XMLHttpRequest.prototype.open,s=XMLHttpRequest.prototype.send;
+if(sb)navigator.sendBeacon=function(u){return rum(u)||sb.apply(navigator,arguments)};
+XMLHttpRequest.prototype.open=function(a,u){this._nc=rum(u);return o.apply(this,arguments)};
+XMLHttpRequest.prototype.send=function(){if(!this._nc)return s.apply(this,arguments)};
+}catch(e){}})();
+</script>
 <title>The Draft Stock Exchange</title>
 <meta name="description" content="Prospect valuation and market analysis. NBA draft classes priced like an IPO board.">
 
