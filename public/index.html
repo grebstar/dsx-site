@@ -6593,7 +6593,7 @@ function cmpLive(e){
   const o={st:'none', lg:pre?'NCAA':'NBA', team:'', gp:0, pg:null, price:null};
   if(pre && !M.liveSrc){ o.st='predraft'; return o; }
   const le=LV.entry(LV.key(p),y);
-  const G=(typeof GNOW!=='undefined')?GNOW[y]:null, ge=(G&&G.players&&p.tkr)?G.players[p.tkr]:null;
+  const G=(typeof GNOW!=='undefined')?GNOW[y]:null, ge=(G&&G.players)?(G.players[p.tkr]||G.players[LV.key(p)]||null):null;
   if(ge){ o.team=ge.sc||ge.tm||''; if(ge.pro){ o.pro=1; o.lg='PRO'; o.lgs=(ge.lg||[]).join(' / '); } if(ge.nadv) o.nadv=ge.nadv; }
   if(le && le.intl){ o.pro=1; o.lg='PRO'; }
   if(le && le.gp && !le.intl && lvOn(y)){ o.price=lvpx(p,y); o.rank=le.rank; o.sm=!!le.sm; }
