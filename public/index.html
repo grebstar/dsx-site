@@ -6328,7 +6328,8 @@ function secShareHash(sec){
   if(sec==='analyst-desk'){ const d=h.replace(/\?.*$/,''); return /^#desk(\/|$)/.test(d)?d:'#desk'; } /*DESKSHARE*/
   return '';
 }
-function secShareUrl(sec){ return 'https://thedraftstockexchange.com/'+sec+secShareHash(sec); }
+function secShareUrl(sec){ if(sec==='analyst-desk'){ const u=deskShareUrl(); if(u) return u; }
+  return 'https://thedraftstockexchange.com/'+sec+secShareHash(sec); }
 document.addEventListener('click',function(ev){
   const b=ev.target.closest && ev.target.closest('[data-share-sec]'); if(!b) return;
   const sec=b.dataset.shareSec, u=secShareUrl(sec);
@@ -9673,7 +9674,13 @@ function deskKeep(){
   desk(); window.scrollTo(0,y);
   if(id){ const b=document.getElementById(id); if(b && b!==document.activeElement){ try{ b.focus({preventScroll:true}); if(s0!=null) b.setSelectionRange(s0,s1); }catch(_){} } }
 }
-function deskBoardUrl(key,slot){ return location.origin+location.pathname+'#desk/floor/'+key+'/'+slot; }
+/*DESKCARD*/ function deskBoardUrl(key,slot){ return 'https://thedraftstockexchange.com/desk/'+DESK_YEAR+'/'+key+'/'+slot; }
+/* the board on screen, if anyone may see it: another analyst's, or your own public one */
+function deskShareUrl(){
+  const V=deskView(); if(V.v==='fboard') return deskBoardUrl(V.key,V.slot);
+  const u=DESK.me&&DESK.me.user, b=V.v==='mine'&&u&&u.key&&!u.private&&DESK.boards&&deskCur();
+  return b&&b.public&&(b.picks||[]).length ? deskBoardUrl(u.key,b.slot) : '';
+}
 function deskCopy(u,btn){
   const done=function(){ if(btn){ const t=btn.textContent; btn.textContent='LINK COPIED'; setTimeout(function(){ if(btn.isConnected) btn.textContent=t; },1800); } };
   const coarse=window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
