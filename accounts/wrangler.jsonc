@@ -13,7 +13,8 @@
   ],
   "triggers": { "crons": ["17 9 * * *"] },
   "routes": [
-    { "pattern": "api.thedraftstockexchange.com", "custom_domain": true }
+    { "pattern": "api.thedraftstockexchange.com", "custom_domain": true },
+    { "pattern": "thedraftstockexchange.com/desk/*", "zone_name": "thedraftstockexchange.com" }
   ],
   "observability": { "enabled": true }
 }
